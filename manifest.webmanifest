@@ -1,0 +1,19 @@
+{
+  "name": "퍼즐이랑 놀자!",
+  "short_name": "퍼즐이랑 놀자",
+  "description": "조각을 돌리고 뒤집어 판을 꽉 채우는 공간 퍼즐 놀이",
+  "lang": "ko",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#5B3A1E",
+  "theme_color": "#5B3A1E",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

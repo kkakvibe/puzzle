@@ -1,0 +1,1479 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#5B3A1E">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="퍼즐이랑 놀자">
+<meta name="description" content="조각을 돌리고 뒤집어 판을 꽉 채우는 공간 퍼즐 놀이">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>퍼즐이랑 놀자!</title>
+<style>
+:root{
+  --W:100vw; --H:100dvh;
+  --bg:#F6ECDD; --deep:#5B3A1E; --ink:#2F2620; --muted:#6B5D50; --line:#E3D2BA;
+  --chip:#5B3A1E; --soft:#FFF1CC; --lock:#EADFCF;
+  --acc:#E0702A; --pri:#E0702A; --prish:#A84D14; --btn:#FFD54A; --btnsh:#C9A21E;
+  --mid:#F5B700; --wood:#C8935A; --woodd:#8B5A2B; --paper:#FFFBF4; --red:#D7263D; --cellc:#FFF7E3;
+  --ui:"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  --cell:56px; --tc:34px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--ui);-webkit-tap-highlight-color:transparent;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body{background-image:radial-gradient(rgba(139,90,43,.09) 1.6px,transparent 1.8px);background-size:22px 22px}
+button,input{font:inherit;color:inherit}
+input{-webkit-user-select:text;user-select:text}
+button{cursor:pointer;border:none;background:none;padding:0;touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#app{max-width:640px;margin:0 auto;min-height:100%;height:var(--H);display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) 16px 0}
+.scroll{flex:1;overflow:auto;padding-bottom:16px;display:flex;flex-direction:column;gap:12px}
+.hd{display:flex;align-items:center;gap:8px;min-height:56px;flex:none;margin-bottom:8px}
+.hd .ttl{font-size:20px;font-weight:700;color:var(--deep);flex:1;letter-spacing:-.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hd .ttl b{font-weight:900}
+.me-btn{border-radius:50%;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--line);flex:none}
+.pill{display:inline-flex;align-items:center;gap:4px;background:var(--chip);border-radius:999px;padding:6px 11px;font-weight:700;font-size:clamp(15px,calc(var(--W) * 0.024),19px);color:#FFD54A;flex:none}
+.pill.st{color:#FF9AA6}
+.orientbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:44px;height:48px;border-radius:12px;background:var(--paper);border:1.5px solid var(--line);color:var(--deep);padding:2px 6px;flex:none}
+.orientbtn small{font-size:11px;font-weight:800;line-height:1}
+.olist{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:14px 16px;border-radius:16px;border:2px solid var(--line);background:#fff}
+.olist b{font-size:18px}.olist small{color:var(--muted);font-size:14px}
+.olist.on{border-color:var(--pri);background:var(--soft)}
+.olist.lockd{opacity:.55}
+.btn{height:clamp(54px,calc(var(--W) * 0.074),68px);border-radius:16px;font-size:clamp(17px,calc(var(--W) * 0.028),22px);font-weight:900;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 14px}
+.btn.pri{background:var(--pri);color:#fff;box-shadow:0 4px 0 var(--prish)}
+.btn.soft{background:var(--btn);color:#3D2E00;box-shadow:0 4px 0 var(--btnsh)}
+.btn.line{background:#fff;color:var(--ink);border:1.5px solid var(--line);font-weight:700}
+.btn.dis{background:var(--lock);color:#6B6553;box-shadow:none;font-weight:700;font-size:15px}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.btn[disabled]{opacity:.5}
+.sq{width:clamp(54px,calc(var(--W) * 0.074),68px);flex:none;padding:0}
+.tabs{display:flex;justify-content:space-around;align-items:center;gap:4px;height:76px;margin:0 -16px;padding-left:8px;padding-right:8px;padding-bottom:env(safe-area-inset-bottom);background:var(--deep);flex:none}
+.tabs button{flex:1 1 auto;white-space:nowrap;font-size:clamp(15px,calc(var(--W) * 0.044),18px);font-weight:800;padding:12px 4px;border-radius:12px;color:#F1DEC8}
+.tabs button.on{background:#FFD54A;color:var(--deep)}
+.tabs .off{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:4px;padding:12px 4px;color:#FF9AA6;white-space:nowrap;flex:0 1 auto}
+.tabs .off svg{width:22px;height:22px;flex:none}
+@media (max-width:400px){.tabs .off span{display:none}.tabs{gap:2px}}
+.card{background:#fff;border:2px solid var(--line);border-radius:22px;padding:16px}
+h2{font-size:17px;margin:4px 0 0}
+.muted{color:var(--muted)}
+.dim{position:fixed;inset:0;background:rgba(60,35,15,.45);display:flex;align-items:flex-end;justify-content:center;z-index:10}
+.sheet{position:relative;width:100%;max-width:560px;max-height:calc(var(--H) * 0.88);overflow:auto;background:#fff;border-radius:26px 26px 0 0;border:3px solid var(--pri);border-bottom:none;padding:18px 18px max(16px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+.sheet.anim{animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.say{font-size:17px;line-height:1.55;background:#FBF1DE;border-radius:14px;padding:11px 13px}
+.say b{color:var(--prish)}
+.big{font-size:24px;font-weight:900;text-align:center}
+.row{display:flex;align-items:center;gap:10px}
+.center{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+
+/* ---------- 퍼즐판 ---------- */
+.lvbar{display:flex;align-items:center;gap:8px;flex:none;margin-bottom:10px}
+.lvpick{display:flex;align-items:center;gap:6px;flex:none;height:48px;padding:0 12px;border-radius:14px;background:var(--deep);color:#FFD54A;font-weight:900;font-size:16px;box-shadow:0 3px 0 #3A2412}
+.lvpick small{color:#F1DEC8;font-weight:700;font-size:13px}
+.lvpick.td{background:#E0702A;color:#fff;box-shadow:0 3px 0 var(--prish)}
+.ask{flex:1;min-width:0;font-size:16px;font-weight:700;line-height:1.35;color:var(--deep)}
+.spk{width:48px;height:48px;border-radius:14px;background:var(--btn);color:#3D2E00;box-shadow:0 3px 0 var(--btnsh);display:flex;align-items:center;justify-content:center;flex:none}
+.play{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:12px;position:relative}
+.bw{flex:1 1 0;min-height:150px;display:grid;place-items:center;border-radius:20px;border:8px solid var(--woodd);
+  background-color:var(--wood);background-image:repeating-linear-gradient(8deg,rgba(255,255,255,.07) 0 3px,transparent 3px 19px),repeating-linear-gradient(-3deg,rgba(90,50,20,.08) 0 2px,transparent 2px 27px);
+  box-shadow:inset 0 0 24px rgba(60,30,10,.35);padding:10px;position:relative}
+.board{position:relative;flex:none}
+.board>svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.pc{position:absolute;touch-action:none;cursor:grab;line-height:0}
+.pc svg{display:block;overflow:visible;transition:transform .16s ease-out;transform-origin:50% 50%}
+.pc.spin svg{transform:rotate(90deg)}
+.pc.flipx svg{transform:scaleX(-1)}
+.pc.sel svg{filter:drop-shadow(0 0 0 #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 0 2px #E0702A)}
+.pc.gone{visibility:hidden}
+/* 판 위 조각은 칠해진 칸만 잡히게 (옆 조각의 빈 귀퉁이를 잡지 않게) */
+.board .pc{pointer-events:none}.board .pc svg *{pointer-events:visiblePainted}
+.pc.shake{animation:shake .4s 2}
+.pc.pulse svg{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.won .board .pc{animation:hop .55s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes hop{40%{transform:translateY(-14px)}}
+.float{position:absolute;z-index:30;pointer-events:none;line-height:0;filter:drop-shadow(0 10px 10px rgba(60,30,10,.35))}
+.tray{flex:none;position:relative;display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:center;align-items:center;align-content:center;padding:12px;min-height:calc(var(--tc) * 3 + 36px);border:2.5px dashed #DDB884;border-radius:20px;background:#FFF8EC;touch-action:none}
+.tray .pc{position:relative;padding:6px}
+.tray .empty{color:var(--muted);font-weight:700;font-size:15px}
+.tools{display:flex;gap:10px;flex:none;padding:14px 0 12px}
+.tools .btn{flex:1;height:58px;font-size:18px;padding:0 6px;gap:5px;white-space:nowrap;min-width:0}
+.tools .btn small{font-size:13px;font-weight:800;opacity:.8}
+.hintn{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:11px;background:#fff;color:var(--prish);font-size:13px;font-weight:900;padding:0 5px}
+.boardnote{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:rgba(60,35,15,.72);color:#fff;font-weight:700;font-size:14px;border-radius:12px;padding:4px 10px;white-space:nowrap;pointer-events:none}
+.tdone{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+/* 가로 화면(태블릿): 퍼즐판은 왼쪽, 조각 상자는 오른쪽 */
+@media (orientation:landscape) and (min-width:760px){
+  #app.v-play,#app.v-today{max-width:1180px}
+  .play{flex-direction:row;gap:18px}
+  .bw{flex:1.35 1 0}
+  .tray{flex:1 1 0;min-height:0;align-content:center}
+}
+
+/* ---------- 도장·별 ---------- */
+.stamp{position:relative;border-radius:50%;border:3px solid var(--red);color:var(--red);display:flex;align-items:center;justify-content:center;font-weight:700;aspect-ratio:1/1;background:#fff}
+.stamp.gold{background:#FFF3CC;border-color:#D9A21E}
+.stamp.big{width:150px;border-width:6px;flex-direction:column;line-height:1;animation:stampIn .55s cubic-bezier(.2,.9,.3,1.3) both .2s;gap:0}
+.stamp.big small{font-size:13px;font-weight:900;letter-spacing:2px;position:relative;z-index:1;margin-top:-4px}
+.stamp.big::before{content:"";position:absolute;inset:9px;border:2px solid currentColor;border-radius:50%;opacity:.6}
+@keyframes stampIn{0%{transform:scale(2.3) rotate(-30deg);opacity:0}60%{transform:scale(.9) rotate(-12deg);opacity:1}100%{transform:scale(1) rotate(-10deg)}}
+.sgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.sgrid .stamp{padding:2px}.sgrid .stamp svg{width:92%;height:92%}
+.sgrid .empty{border:2px dashed var(--line);border-radius:50%;aspect-ratio:1/1}
+.star-row{display:flex;gap:4px;align-items:center}
+.book{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px 4px}
+.book div{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px;color:var(--muted);text-align:center;line-height:1.2}
+.book .no{width:44px;height:44px;border-radius:50%;background:var(--lock);display:flex;align-items:center;justify-content:center;font-weight:900;color:#A39C86;font-size:18px}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px}
+.bdg{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 2px 6px;border-radius:12px}
+.bdg span{font-size:11.5px;font-weight:700;text-align:center;line-height:1.2;color:var(--muted)}.bdg.on span{color:var(--ink)}.bdg:not(.on){opacity:.6}
+.reward{background:var(--deep);margin:calc(-1 * max(12px,env(safe-area-inset-top))) -16px 0;padding:28px 18px 18px;flex:1;display:flex;flex-direction:column;align-items:center;gap:14px;color:#fff}
+.tier{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:10px 12px;border:2px solid var(--line)}
+.tier.cur{border-color:var(--pri)}.tier.lockd{opacity:.55}
+.bar8{height:8px;border-radius:4px;background:#fff;overflow:hidden;margin-top:6px}.bar8 i{display:block;height:100%;background:var(--mid)}
+
+/* ---------- 사람 ---------- */
+.who-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.who-card{background:#fff;border:3px solid var(--line);border-radius:22px;padding:16px 8px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 4px 0 var(--line)}
+.who-card b{font-size:22px}.who-card small{font-size:13px;font-weight:700;color:var(--prish);text-align:center}
+.who-card.add{background:transparent;border-style:dashed;border-color:#D2BC9C;box-shadow:none;justify-content:center;min-height:190px}
+.av-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.av{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border-radius:16px;border:3px solid transparent;background:#fff;font-size:13px;font-weight:700;color:var(--muted)}
+.av.on{border-color:var(--pri);background:var(--soft)}
+.av.locked{border:2px dashed var(--line);background:transparent}
+.av .qm{width:64px;height:64px;border-radius:50%;background:var(--lock);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#A39C86}
+.sw-row{display:flex;justify-content:space-between;gap:4px}
+.sw{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--muted)}
+.sw span{width:38px;height:38px;border-radius:50%;border:2px solid var(--line)}
+.sw.on span{border:3px solid var(--pri)}
+.field{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700;color:var(--muted)}
+.field input{height:48px;border-radius:12px;border:2px solid #D2BC9C;padding:0 12px;font-size:20px;font-weight:900;color:var(--ink);width:100%;background:#fff}
+.imp{display:flex;gap:8px;flex-wrap:wrap}
+.imp button{display:flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:4px 12px 4px 4px;font-weight:800}
+
+/* ---------- 부모님 ---------- */
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;min-width:56px;min-height:44px;border-radius:12px;background:#fff;border:2px solid var(--line);font-weight:700;font-size:14px;padding:6px 8px}
+.seg button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.seg button.on small{color:#FFF1E2}
+.set{display:flex;flex-direction:column;gap:8px;padding:12px 0;border-top:1.5px solid var(--line)}
+.set:first-child{border-top:none;padding-top:0}
+.set b{font-size:15px}.set small{font-size:13px;color:var(--muted);line-height:1.5}
+.set ol{margin:0;padding-left:20px;font-size:13px;line-height:1.6;color:var(--muted)}
+.set details summary{font-weight:800;font-size:14px;color:var(--prish);cursor:pointer;padding:4px 0}
+.toggle{width:58px;height:34px;border-radius:999px;background:var(--lock);position:relative;flex:none}
+.toggle::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .15s}
+.toggle.on{background:var(--pri)}.toggle.on::after{left:28px}
+.tlmini{flex:none;display:flex;align-items:center;gap:4px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:3px 8px 3px 4px;font-weight:800;font-size:14px;white-space:nowrap}
+.tlmini svg{flex:none}
+.tlbody{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;align-items:center;margin-top:6px}
+.tlbody.off{opacity:.45;pointer-events:none}
+.tldial{width:220px;height:220px;touch-action:none;cursor:grab;border-radius:36px}
+.tlinfo{display:grid;gap:10px}
+.tlbig{font-size:26px;font-weight:900}.tlbig b{color:#E0362C}
+.tlchips{display:flex;gap:8px;flex-wrap:wrap}
+.tlchips button{min-height:44px;padding:4px 14px;border-radius:999px;background:var(--soft);color:var(--deep);font-weight:800}
+.tlchips button.on{background:var(--ink);color:#fff}
+.tlmode{grid-column:1/-1;display:flex;flex-direction:column;gap:6px}
+@media (max-width:620px){.tlbody{grid-template-columns:1fr;justify-items:center}.tlinfo{justify-items:center;text-align:center}.tlmode{align-self:stretch}}
+#toast{pointer-events:none;position:fixed;left:50%;bottom:90px;transform:translateX(-50%);max-width:min(calc(var(--W) * 0.9),460px);background:var(--deep);color:#fff;border-radius:14px;padding:12px 16px;font-size:15px;font-weight:700;line-height:1.45;z-index:40;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.splash{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:var(--deep);color:#fff;cursor:pointer;padding:24px}
+.splash .sp-in{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+.splash h1{margin:0;font-size:clamp(34px,calc(var(--W) * 0.06),54px);font-weight:900}
+.splash .sp-go{display:inline-flex;align-items:center;justify-content:center;min-height:68px;min-width:240px;padding:12px 36px;border-radius:999px;background:#FFD54A;color:#3D2E00;font-size:24px;font-weight:900;box-shadow:0 6px 0 #C9A21E}
+.splash small{opacity:.85;font-weight:600;font-size:15px}
+.splash .sp-ver{position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));text-align:center;color:#fff;font-size:.9rem;font-weight:600;opacity:.75}
+.sp-art{background:var(--wood);border:8px solid var(--woodd);border-radius:20px;padding:14px;line-height:0}
+.sp-dots{display:flex;gap:10px;height:24px;align-items:center}
+.sp-dots i{width:12px;height:12px;border-radius:50%;background:#FFD54A;animation:blink 1s infinite}
+.sp-dots i:nth-child(2){animation-delay:.2s}.sp-dots i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+.credit{flex:none;text-align:center;color:#8A7A6A;font-size:12px;font-weight:600;padding:0 0 6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app" aria-live="polite"></div>
+<div id="toast" role="status" hidden></div>
+<script>
+'use strict';
+const VERSION = 'v26.12.15.11.00';
+/* ========== 퍼즐 엔진 (화면과 따로, 시험할 수 있게) ========== */
+/*ENGINE*/
+// 조각 21가지: 1~5칸으로 만들 수 있는 모양 전부 (돌리거나 뒤집어서 같은 모양은 하나로 셈)
+// face: 얼굴이 그려질 칸 번호
+const PIECES = [
+  { id: 'o1', name: '콩', n: 1, cells: [[0, 0]], face: 0, color: '#F2A33A' },
+  { id: 'd2', name: '짝꿍', n: 2, cells: [[0, 0], [1, 0]], face: 0, color: '#8E6CCF' },
+  { id: 'i3', name: '꼬마 막대', n: 3, cells: [[0, 0], [1, 0], [2, 0]], face: 1, color: '#3FA7D6' },
+  { id: 'v3', name: '꺾쇠', n: 3, cells: [[0, 0], [0, 1], [1, 1]], face: 1, color: '#E86FA6' },
+  { id: 'I4', name: '기차', n: 4, cells: [[0, 0], [1, 0], [2, 0], [3, 0]], face: 1, color: '#2FB5A3' },
+  { id: 'O4', name: '네모', n: 4, cells: [[0, 0], [1, 0], [0, 1], [1, 1]], face: 0, color: '#F5B700' },
+  { id: 'T4', name: '버섯', n: 4, cells: [[0, 0], [1, 0], [2, 0], [1, 1]], face: 1, color: '#9A6CD6' },
+  { id: 'L4', name: '장화', n: 4, cells: [[0, 0], [0, 1], [0, 2], [1, 2]], face: 0, color: '#F08A5D' },
+  { id: 'S4', name: '번개', n: 4, cells: [[1, 0], [2, 0], [0, 1], [1, 1]], face: 0, color: '#6BBF59' },
+  { id: 'F5', name: '바람개비', n: 5, cells: [[1, 0], [2, 0], [0, 1], [1, 1], [1, 2]], face: 3, color: '#E8615A' },
+  { id: 'I5', name: '긴 기차', n: 5, cells: [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0]], face: 2, color: '#5C7CFA' },
+  { id: 'L5', name: '하키채', n: 5, cells: [[0, 0], [0, 1], [0, 2], [0, 3], [1, 3]], face: 0, color: '#F6A04D' },
+  { id: 'N5', name: '뱀', n: 5, cells: [[0, 0], [1, 0], [2, 0], [2, 1], [3, 1]], face: 0, color: '#3EB489' },
+  { id: 'P5', name: '깃발', n: 5, cells: [[0, 0], [1, 0], [0, 1], [1, 1], [0, 2]], face: 0, color: '#E05A9A' },
+  { id: 'T5', name: '망치', n: 5, cells: [[0, 0], [1, 0], [2, 0], [1, 1], [1, 2]], face: 1, color: '#7A5CD6' },
+  { id: 'U5', name: '컵', n: 5, cells: [[0, 0], [2, 0], [0, 1], [1, 1], [2, 1]], face: 3, color: '#FFB020' },
+  { id: 'V5', name: '부메랑', n: 5, cells: [[0, 0], [0, 1], [0, 2], [1, 2], [2, 2]], face: 2, color: '#34A0E0' },
+  { id: 'W5', name: '계단', n: 5, cells: [[0, 0], [0, 1], [1, 1], [1, 2], [2, 2]], face: 2, color: '#C6559F' },
+  { id: 'X5', name: '더하기', n: 5, cells: [[1, 0], [0, 1], [1, 1], [2, 1], [1, 2]], face: 2, color: '#E84A5F' },
+  { id: 'Y5', name: '나뭇가지', n: 5, cells: [[1, 0], [0, 1], [1, 1], [2, 1], [3, 1]], face: 2, color: '#4CAF50' },
+  { id: 'Z5', name: '지그재그', n: 5, cells: [[0, 0], [1, 0], [1, 1], [1, 2], [2, 2]], face: 2, color: '#FF7F3F' },
+];
+const PIECE = Object.fromEntries(PIECES.map(p => [p.id, p]));
+
+// 모양 바꾸기: f=1이면 좌우로 뒤집고, r번 시계 방향으로 돌림. 왼쪽 위가 (0,0)이 되게 맞춤 (칸 순서는 그대로)
+function shapeOf(t, r = 0, f = 0) {
+  let cs = PIECE[t].cells.map(([x, y]) => [f ? -x : x, y]);
+  for (let i = 0; i < ((r % 4) + 4) % 4; i++) cs = cs.map(([x, y]) => [-y, x]);
+  const mx = Math.min(...cs.map(c => c[0])), my = Math.min(...cs.map(c => c[1]));
+  return cs.map(([x, y]) => [x - mx, y - my]);
+}
+const sigOf = cs => cs.map(c => c[0] + ',' + c[1]).sort().join(' ');
+const sizeOf = cs => [Math.max(...cs.map(c => c[0])) + 1, Math.max(...cs.map(c => c[1])) + 1];
+// 지금 모양을 좌우로 뒤집은 상태: 뒤집기 뒤에는 도는 방향이 거꾸로라서 r도 바뀜
+const flipState = (r, f) => ({ r: (4 - r) % 4, f: 1 - f });
+
+// 나올 수 있는 방향들 (모양이 같은 것은 하나만). flip이 거짓이면 돌리기만
+const ORI_CACHE = {};
+function orientsOf(t, flip) {
+  const k = t + (flip ? 'F' : 'R');
+  if (ORI_CACHE[k]) return ORI_CACHE[k];
+  const seen = new Set(), out = [];
+  for (const f of flip ? [0, 1] : [0]) for (let r = 0; r < 4; r++) {
+    const cs = shapeOf(t, r, f), s = sigOf(cs);
+    if (seen.has(s)) continue;
+    seen.add(s);
+    const order = cs.map((c, i) => i).sort((a, b) => cs[a][1] - cs[b][1] || cs[a][0] - cs[b][0]);
+    out.push({ r, f, cs, sig: s, first: cs[order[0]] });
+  }
+  return (ORI_CACHE[k] = out);
+}
+const isChiral = t => orientsOf(t, true).length > orientsOf(t, false).length;
+
+// 단계: n 조각 수, pool 쓸 조각, rot 돌려야 하는지, flip 뒤집기 있는지, extra 남는 조각 수, W·H 판 크기 한도
+const PLEVELS = [null,
+  { n: 1, name: '조각 2개 · 그대로 놓기', short: '조각 2개', need: 0, k: [2, 2], pool: ['d2', 'i3', 'v3', 'O4', 'T4', 'L4', 'I4'], rot: false, flip: false, W: 4, H: 3, fill: .6, help: true },
+  { n: 2, name: '조각 2개 · 돌려서 맞추기', short: '돌려서 맞추기', need: 2, k: [2, 2], pool: ['i3', 'v3', 'T4', 'L4', 'S4', 'I4'], rot: true, flip: false, W: 4, H: 4, fill: .6, help: true },
+  { n: 3, name: '조각 3개', short: '조각 3개', need: 5, k: [3, 3], pool: ['d2', 'i3', 'v3', 'O4', 'T4', 'L4', 'S4', 'I4'], rot: true, flip: false, W: 5, H: 4, fill: .66, help: true },
+  { n: 4, name: '네 칸 조각 모두', short: '네 칸 조각', need: 9, k: [3, 4], pool: ['v3', 'O4', 'T4', 'L4', 'S4', 'I4'], rot: true, flip: false, W: 5, H: 4, fill: .68, help: false },
+  { n: 5, name: '뒤집기 등장', short: '뒤집기', need: 14, k: [3, 3], pool: ['v3', 'T4', 'L4', 'S4', 'L5', 'N5', 'P5', 'F5'], rot: true, flip: true, W: 5, H: 4, fill: .66, help: false, wantFlip: .65 },
+  { n: 6, name: '다섯 칸 조각', short: '다섯 칸 조각', need: 20, k: [3, 4], pool: ['O4', 'T4', 'L4', 'S4', 'I4', 'F5', 'L5', 'N5', 'P5', 'T5', 'U5', 'V5', 'W5', 'Y5', 'Z5'], rot: true, flip: true, W: 6, H: 5, fill: .64, help: false, big: 1, leaves: 3 },
+  { n: 7, name: '골라 쓰기', short: '골라 쓰기', need: 27, k: [3, 4], pool: ['v3', 'O4', 'T4', 'L4', 'S4', 'I4', 'F5', 'L5', 'N5', 'P5', 'T5', 'U5', 'V5', 'W5', 'Y5', 'Z5'], rot: true, flip: true, W: 6, H: 5, fill: .64, help: false, extra: 2, leaves: 3 },
+];
+const MAX_LV = PLEVELS.length - 1;
+
+// 씨앗이 같으면 같은 퍼즐 (오늘의 퍼즐)
+function seeded(seed) {
+  let h = 1779033703 ^ String(seed).length;
+  for (const ch of String(seed)) { h = Math.imul(h ^ ch.charCodeAt(0), 3432918353); h = (h << 13) | (h >>> 19); }
+  let a = h >>> 0;
+  return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+
+/* 풀이기: 빈 칸 중 가장 위·왼쪽 칸을 덮을 조각을 차례로 넣어 봄.
+   target: 채울 칸 ['x,y', …], items: [{ t, oris }], fixed: 이미 놓은 칸 Set, limit: 풀이 몇 개까지 셀지 */
+function solve(target, items, opt = {}) {
+  const tset = new Set(target), cover = new Set(opt.fixed || []), order = target.slice().sort((a, b) => { const [ax, ay] = a.split(',').map(Number), [bx, by] = b.split(',').map(Number); return ay - by || ax - bx; });
+  const used = items.map(() => false), stack = [], sols = [], limit = opt.limit || 1;
+  let steps = 0;
+  const rec = () => {
+    if (++steps > (opt.maxSteps || 200000)) return true;
+    const cell = order.find(c => !cover.has(c));
+    if (!cell) { sols.push(stack.slice()); return sols.length >= limit; }
+    const [cx, cy] = cell.split(',').map(Number), tried = new Set();
+    for (let i = 0; i < items.length; i++) {
+      if (used[i] || tried.has(items[i].t)) continue;
+      tried.add(items[i].t);
+      for (const o of items[i].oris) {
+        const ox = cx - o.first[0], oy = cy - o.first[1], ks = o.cs.map(([x, y]) => (x + ox) + ',' + (y + oy));
+        if (!ks.every(k => tset.has(k) && !cover.has(k))) continue;
+        used[i] = true; ks.forEach(k => cover.add(k)); stack.push({ i, t: items[i].t, r: o.r, f: o.f, x: ox, y: oy });
+        if (rec()) return true;
+        stack.pop(); ks.forEach(k => cover.delete(k)); used[i] = false;
+      }
+    }
+    return false;
+  };
+  rec();
+  return sols;
+}
+
+// 구멍이 있는지: 판 둘레 바깥에서 물을 부어 닿지 않는 빈칸이 있으면 구멍
+function hasHole(set, w, h) {
+  const out = new Set(), q = [[-1, -1]];
+  out.add('-1,-1');
+  while (q.length) {
+    const [x, y] = q.pop();
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const nx = x + dx, ny = y + dy, k = nx + ',' + ny;
+      if (nx < -1 || ny < -1 || nx > w || ny > h || out.has(k) || set.has(k)) continue;
+      out.add(k); q.push([nx, ny]);
+    }
+  }
+  return (w + 2) * (h + 2) - out.size - set.size > 0;
+}
+
+// 놓인 조각 칸 목록
+const placedKeys = p => shapeOf(p.t, p.r, p.f).map(([x, y]) => (x + p.x) + ',' + (y + p.y));
+const pick = (a, rnd) => a[Math.floor(rnd() * a.length)];
+function shuffle(a, rnd) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+/* 퍼즐 만들기: 조각을 하나씩 맞붙여 모양을 만들고, 구멍 없고 너무 길쭉하지 않은 것만 씀 */
+function makePuzzle(lv, rnd = Math.random) {
+  const L = PLEVELS[lv], want = L.wantFlip != null ? rnd() < L.wantFlip : null;
+  for (let attempt = 0; attempt < 600; attempt++) {
+    const k = L.k[0] + Math.floor(rnd() * (L.k[1] - L.k[0] + 1));
+    let types = shuffle(L.pool, rnd).slice(0, k);
+    if (L.big && !types.some(t => PIECE[t].n === 5)) continue;
+    types = types.sort((a, b) => PIECE[b].n - PIECE[a].n);
+    const cover = new Set(), sol = [];
+    let ok = true;
+    for (const t of types) {
+      const cands = [];
+      for (const o of orientsOf(t, L.flip)) {
+        if (!cover.size) { cands.push({ o, x: 0, y: 0 }); continue; }
+        const spots = new Set();
+        cover.forEach(c => { const [x, y] = c.split(',').map(Number); [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dx, dy]) => { const s = (x + dx) + ',' + (y + dy); if (!cover.has(s)) spots.add(s); }); });
+        spots.forEach(s => { const [sx, sy] = s.split(',').map(Number); o.cs.forEach(([px, py]) => cands.push({ o, x: sx - px, y: sy - py })); });
+      }
+      const good = cands.filter(c => {
+        const ks = c.o.cs.map(([x, y]) => (x + c.x) + ',' + (y + c.y));
+        if (ks.some(k2 => cover.has(k2))) return false;
+        const all = [...cover, ...ks].map(s => s.split(',').map(Number)), xs = all.map(a => a[0]), ys = all.map(a => a[1]);
+        const w = Math.max(...xs) - Math.min(...xs) + 1, h = Math.max(...ys) - Math.min(...ys) + 1;
+        return w <= L.W && h <= L.H;
+      });
+      if (!good.length) { ok = false; break; }
+      // 더 오밀조밀한 자리를 조금 더 자주 고름
+      const scored = good.map(c => { const ks = c.o.cs.map(([x, y]) => (x + c.x) + ',' + (y + c.y)); let touch = 0; ks.forEach(s => { const [x, y] = s.split(',').map(Number); [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dx, dy]) => { if (cover.has((x + dx) + ',' + (y + dy))) touch++; }); }); return { c, w: 1 + touch * touch }; });
+      let sum = scored.reduce((s, x) => s + x.w, 0), at = rnd() * sum, ch = scored[0].c;
+      for (const s of scored) { at -= s.w; if (at <= 0) { ch = s.c; break; } }
+      const ks = ch.o.cs.map(([x, y]) => (x + ch.x) + ',' + (y + ch.y));
+      ks.forEach(s => cover.add(s));
+      sol.push({ t, r: ch.o.r, f: ch.o.f, x: ch.x, y: ch.y });
+    }
+    if (!ok) continue;
+    // 왼쪽 위를 (0,0)으로
+    const pts = [...cover].map(s => s.split(',').map(Number)), mx = Math.min(...pts.map(p => p[0])), my = Math.min(...pts.map(p => p[1]));
+    const cells = pts.map(([x, y]) => [x - mx, y - my]).sort((a, b) => a[1] - b[1] || a[0] - b[0]);
+    sol.forEach(s => { s.x -= mx; s.y -= my; });
+    const [w, h] = sizeOf(cells), set = new Set(cells.map(c => c[0] + ',' + c[1]));
+    if (w < 2 || h < 2) continue;
+    if (cells.length / (w * h) < L.fill) continue;
+    if (hasHole(set, w, h)) continue;
+    // 한 칸만 삐죽 튀어나온 곳이 많으면 지저분해 보여서 빼요
+    const leaves = cells.filter(([x, y]) => [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([dx, dy]) => set.has((x + dx) + ',' + (y + dy))).length === 1).length;
+    if (leaves > (L.leaves ?? 2)) continue;
+    // 상자에 보여 줄 방향
+    const target = [...set];
+    const tray = sol.map(s => {
+      if (!L.rot) return { t: s.t, r: s.r, f: s.f };
+      const base = L.flip ? 0 : s.f; // 뒤집기 단계에서는 늘 뒤집지 않은 모양으로 보여 줌
+      const rs = orientsOf(s.t, false).map(o => o.r);
+      const solSig = sigOf(shapeOf(s.t, s.r, s.f));
+      const others = rs.filter(r => sigOf(shapeOf(s.t, r, base)) !== solSig);
+      return { t: s.t, r: others.length ? pick(others, rnd) : pick(rs, rnd), f: base };
+    });
+    let extra = [];
+    if (L.extra) {
+      extra = shuffle(L.pool.filter(t => !types.includes(t)), rnd).slice(0, L.extra).map(t => ({ t, r: Math.floor(rnd() * 4), f: 0 }));
+    }
+    // 2단계: 돌리지 않고는 안 들어가야 함
+    if (lv === 2) {
+      const still = solve(target, tray.map(p => ({ t: p.t, oris: [orientsOf(p.t, true).find(o => o.sig === sigOf(shapeOf(p.t, p.r, p.f)))] })));
+      if (still.length) continue;
+    }
+    // 뒤집어야 풀리는지
+    const noFlip = L.flip ? solve(target, itemsOf(tray.concat(extra).map(p => p.t), false)) : [1];
+    const needFlip = L.flip && !noFlip.length;
+    if (want != null && want !== needFlip && attempt < 500) continue;
+    const pieces = shuffle(tray.concat(extra), rnd);
+    return { lv, w, h, cells, pieces, sol, needFlip, extra: extra.length, key: lv + ':' + cells.map(c => c.join('.')).join('|') + ':' + types.slice().sort().join('') };
+  }
+  return null;
+}
+function firstOf(cs) { return cs.slice().sort((a, b) => a[1] - b[1] || a[0] - b[0])[0]; }
+
+// 풀이기에 줄 조각 목록 (단계에 맞는 방향만)
+const itemsOf = (types, flip) => types.map(t => ({ t, oris: orientsOf(t, flip) }));
+
+/* 힌트: 아이가 놓은 조각을 그대로 두고 풀 수 있으면 남은 조각 하나의 자리를,
+   막혀 있으면 옮겨야 할 조각 하나와 그 조각이 갈 자리를 알려 줌 */
+function hintFor(pz, placed, flip) {
+  const target = pz.cells.map(c => c.join(','));
+  const fixed = new Set(); placed.forEach(p => placedKeys(p).forEach(k => fixed.add(k)));
+  const left = pz.pieces.map((p, i) => i).filter(i => !placed.some(q => q.i === i));
+  const items = left.map(i => ({ t: pz.pieces[i].t, oris: orientsOf(pz.pieces[i].t, flip), i }));
+  const s1 = solve(target, items, { fixed, limit: 1 });
+  if (s1.length) {
+    const st = s1[0].map(x => Object.assign({}, x, { i: items[x.i].i })).sort((a, b) => PIECE[b.t].n - PIECE[a.t].n)[0];
+    return st ? { kind: 'place', i: st.i, t: st.t, r: st.r, f: st.f, x: st.x, y: st.y } : null;
+  }
+  // 처음부터 풀어서 지금 놓인 것과 가장 많이 같은 풀이를 고름
+  const all = pz.pieces.map((p, i) => ({ t: p.t, oris: orientsOf(p.t, flip), i }));
+  const sols = solve(target, all, { limit: 300 });
+  if (!sols.length) return null;
+  const same = (a, b) => a.t === b.t && placedKeys(a).sort().join(' ') === placedKeys(b).sort().join(' ');
+  let best = sols[0], bs = -1;
+  sols.forEach(s => { const n = placed.filter(p => s.some(x => same(x, p))).length; if (n > bs) { bs = n; best = s; } });
+  const wrong = placed.find(p => !best.some(x => same(x, p)));
+  if (!wrong) return null;
+  const goal = best.find(x => x.t === wrong.t);
+  return goal ? { kind: 'move', i: wrong.i, t: goal.t, r: goal.r, f: goal.f, x: goal.x, y: goal.y } : { kind: 'out', i: wrong.i };
+}
+
+// 판이 다 찼는지 (조각이 서로 겹치지 않고, 판 밖으로 나가지 않았다고 가정)
+function isSolved(pz, placed) {
+  const n = placed.reduce((s, p) => s + PIECE[p.t].n, 0);
+  return n === pz.cells.length;
+}
+/*/ENGINE*/
+
+/* ========== 저장 (기기 안에만, 'puzzle.' 이름으로 시작: 같은 주소의 계산·한자 앱과 섞이지 않게) ========== */
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('puzzle.' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('puzzle.' + k, JSON.stringify(v)); return true; } catch (e) { toast('기기에 저장하지 못했어요. 저장 공간을 확인해 주세요.'); return false; } },
+  del(k) { try { localStorage.removeItem('puzzle.' + k); } catch (e) {} },
+};
+const dkey = d => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+const today = () => dkey(new Date());
+const range = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+const MAX_PROFILES = 6, GOLD_RATE = 0.1, TODAY_BONUS = 2;
+const PACES = { fast: [0, 3, 8, 15], normal: [0, 5, 15, 30], slow: [0, 10, 25, 50] };
+const PACE_NAMES = [['fast', '빨리 크기'], ['normal', '보통'], ['slow', '천천히 크기']];
+const TITLES = [
+  { name: '새싹 퍼즐꾼', acc: ['sprout'] }, { name: '꼬마 조각꾼', acc: ['block'] },
+  { name: '척척 퍼즐왕', acc: ['glasses', 'block'] }, { name: '퍼즐 박사', acc: ['cap', 'glasses'] },
+];
+const FRIENDS = [
+  { id: 'frog', name: '개구리' }, { id: 'turtle', name: '거북이' }, { id: 'dino', name: '아기 공룡' },
+  { id: 'caterpillar', name: '애벌레' }, { id: 'croc', name: '악어' }, { id: 'chameleon', name: '카멜레온' },
+  { id: 'parrot', name: '앵무새', meet: 3 }, { id: 'cactus', name: '선인장', meet: 8 },
+];
+const BGS = [['#FFE7A3', '노랑'], ['#FFE0C7', '살구'], ['#FAD4DA', '분홍'], ['#E5DAF7', '보라'], ['#CFE3FA', '하늘'], ['#D4EFD9', '연두']];
+const LV_SAY = [null,
+  '조각 2개로 밝은 칸을 꽉 채워 봐요!',
+  '조각을 톡 누르면 돌아가요. 돌려서 맞춰 봐요!',
+  '조각 3개로 밝은 칸을 꽉 채워 봐요!',
+  '네 칸 조각들로 꽉 채워 봐요!',
+  '뒤집기 버튼을 누르면 조각이 뒤집혀요!',
+  '다섯 칸 조각도 있어요. 꽉 채워 봐요!',
+  '조각이 남아요. 필요한 조각만 골라서 채워 봐요!',
+];
+
+let R = store.get('root', { profiles: [], current: null });
+let G = Object.assign({ voice: true, sfx: true, orient: 'portrait' }, store.get('global', {}));
+const newProfileData = () => ({ book: { round: 0, got: [] }, badges: {}, kinds: {}, solvedTotal: 0, soloTotal: 0, todayTotal: 0, log: {},
+  tlOn: false, tlMin: 30, tlMode: 'rest', tlRun: null, wallet: 0, starsTotal: 0, stamps: [], titleMax: 0, pace: 'normal',
+  dailyCap: 30, rate: 10, startLv: 1, lv: 1, daily: { d: '', stars: 0, done: [] }, cur: null, tday: null });
+const loadP = id => Object.assign(newProfileData(), store.get('p.' + id, {}));
+let P = R.current ? loadP(R.current) : null;
+const saveP = () => R.current && P && store.set('p.' + R.current, P);
+const saveR = () => store.set('root', R);
+const cur = () => R.profiles.find(p => p.id === R.current);
+// 시작 단계부터 도장이 모일수록 다음 단계가 열림
+const lvNeed = (n, p = P) => Math.max(0, PLEVELS[n].need - PLEVELS[p.startLv || 1].need);
+const unlocked = (p = P) => PLEVELS.filter(Boolean).reduce((m, l) => (l.n > m && p.stamps.length >= lvNeed(l.n, p) ? l.n : m), p.startLv || 1);
+const tierOf = (p = P) => { const th = PACES[p.pace] || PACES.normal; let t = 0; th.forEach((n, i) => { if (p.stamps.length >= n) t = i; }); return Math.max(t, p.titleMax || 0); };
+const met = f => !f.meet || (P && P.stamps.length >= f.meet);
+const daily = () => { if (P.daily.d !== today()) P.daily = { d: today(), stars: 0, done: [] }; return P.daily; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// 조사 고르기 (바람개비를, 기차를, 컵을 …)
+function josa(x, base) {
+  const t = String(x), c = t.charCodeAt(t.length - 1) - 0xAC00;
+  const b = /\d$/.test(t) ? ('2459'.includes(t.slice(-1)) ? 0 : '178'.includes(t.slice(-1)) ? 2 : 1) : c < 0 || c > 11171 ? 0 : c % 28 === 0 ? 0 : c % 28 === 8 ? 2 : 1;
+  if (base === '으로') return b === 1 ? '으로' : '로';
+  const T = { '은': ['는', '은'], '을': ['를', '을'], '이': ['가', '이'], '과': ['와', '과'], '이에요': ['예요', '이에요'] };
+  return T[base][b ? 1 : 0];
+}
+
+/* ========== 소리 ========== */
+let AC = null;
+function tone(seq) {
+  if (!G.sfx) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const t0 = AC.currentTime;
+    seq.forEach(([f, at, d, type = 'sine', vol = .12]) => {
+      const o = AC.createOscillator(), g = AC.createGain();
+      o.type = type; o.frequency.value = f; o.connect(g); g.connect(AC.destination);
+      g.gain.setValueAtTime(vol, t0 + at); g.gain.exponentialRampToValueAtTime(.0001, t0 + at + d);
+      o.start(t0 + at); o.stop(t0 + at + d + .02);
+    });
+  } catch (e) {}
+}
+const SFX = {
+  tap: () => tone([[880, 0, .05, 'sine', .05]]),
+  turn: () => tone([[520, 0, .06, 'triangle', .07], [700, .05, .06, 'triangle', .06]]),
+  snap: () => tone([[300, 0, .07, 'square', .05], [600, .04, .1, 'sine', .09]]),
+  ok: () => tone([[660, 0, .12], [880, .1, .18]]),
+  bad: () => tone([[220, 0, .2, 'triangle', .1]]),
+  win: () => tone([[523, 0, .18], [659, .15, .18], [784, .3, .18], [1047, .45, .6]]),
+};
+const canSpeak = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+let koVoice = null;
+function pickVoice() { try { const vs = speechSynthesis.getVoices(); koVoice = vs.find(v => /^ko[-_]KR/i.test(v.lang)) || vs.find(v => /^ko/i.test(v.lang)) || null; } catch (e) {} }
+if (canSpeak) { pickVoice(); try { speechSynthesis.onvoiceschanged = pickVoice; } catch (e) {} }
+function speak(html, force) {
+  if (!canSpeak || (!G.voice && !force) || !html) return;
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(String(html).replace(/<[^>]+>/g, '')); u.lang = 'ko-KR'; if (koVoice) u.voice = koVoice; u.rate = .92; speechSynthesis.speak(u); } catch (e) {}
+}
+const hush = () => { try { canSpeak && speechSynthesis.cancel(); } catch (e) {} };
+
+/* ========== 캐릭터 그림 (계산이랑 놀자와 같은 초록 동물 친구들, SVG) ========== */
+const INK = '#1E4D33', BLUSH = '#F6C9CF';
+const BODY = {
+  frog: ['<ellipse cx="60" cy="96" rx="34" ry="20" fill="#7FC491"/><ellipse cx="60" cy="68" rx="38" ry="30" fill="#8FD19E"/><circle cx="40" cy="42" r="14" fill="#8FD19E"/><circle cx="80" cy="42" r="14" fill="#8FD19E"/><ellipse cx="60" cy="98" rx="20" ry="12" fill="#D9F2DF"/>', 13, 43, 76],
+  turtle: ['<ellipse cx="60" cy="98" rx="40" ry="18" fill="#5A9E73"/><path d="M26 98 q34 -36 68 0z" fill="#6FB487"/><path d="M46 92 l14 -10 14 10" stroke="#4E8C66" stroke-width="2.5" fill="none"/><circle cx="60" cy="56" r="28" fill="#A6D8B2"/>', 11, 54, 68],
+  dino: ['<path d="M34 34 l6 -12 6 10 7 -14 7 14 7 -14 7 14 6 -10 6 12z" fill="#6FB487"/><ellipse cx="60" cy="100" rx="32" ry="18" fill="#8BCB9A"/><ellipse cx="60" cy="62" rx="34" ry="30" fill="#9ED6A9"/><ellipse cx="60" cy="100" rx="16" ry="10" fill="#D9F2DF"/>', 13, 58, 74],
+  caterpillar: ['<circle cx="22" cy="96" r="12" fill="#A6D8A0"/><circle cx="40" cy="100" r="14" fill="#B5E2B0"/><circle cx="60" cy="102" r="14" fill="#A6D8A0"/><circle cx="80" cy="100" r="13" fill="#B5E2B0"/><path d="M48 34 q-6 -16 -12 -18 M72 34 q6 -16 12 -18" stroke="#5A9E73" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="36" cy="16" r="4" fill="#5A9E73"/><circle cx="84" cy="16" r="4" fill="#5A9E73"/><circle cx="60" cy="60" r="28" fill="#C2E8BC"/>', 11, 56, 70],
+  croc: ['<ellipse cx="60" cy="100" rx="34" ry="18" fill="#6CB582"/><path d="M26 60 q0 -30 34 -30 q34 0 34 30 v14 q0 18 -34 18 q-34 0 -34 -18z" fill="#7FC491"/><path d="M34 84 l4 6 4 -6 4 6 4 -6 4 6 4 -6 4 6 4 -6 4 6 4 -6 4 6 4 -6" stroke="#fff" stroke-width="2.4" fill="none"/><circle cx="44" cy="34" r="11" fill="#7FC491"/><circle cx="76" cy="34" r="11" fill="#7FC491"/>', 16, 36, 74],
+  chameleon: ['<path d="M92 98 q20 -4 16 -20 q-4 -12 -14 -6 q-6 6 2 10" stroke="#8ACB9A" stroke-width="8" fill="none" stroke-linecap="round"/><ellipse cx="56" cy="98" rx="34" ry="18" fill="#97D3A6"/><path d="M28 66 q0 -36 32 -36 q32 0 32 36 q0 22 -32 22 q-32 0 -32 -22z" fill="#A8DDB4"/><path d="M40 34 q20 -14 40 0" stroke="#7FC491" stroke-width="4" fill="none"/>', 13, 58, 74],
+  parrot: ['<ellipse cx="60" cy="100" rx="30" ry="22" fill="#7FC491"/><path d="M50 26 q4 -16 14 -18 q-2 10 4 14 q4 -10 12 -10 q-4 8 -2 16z" fill="#6FB487"/><circle cx="60" cy="56" r="30" fill="#8FD19E"/><path d="M54 60 q6 -4 12 0 q-2 10 -6 12 q-4 -2 -6 -12z" fill="#E8F0D8" stroke="#4E8C66" stroke-width="2"/>', 14, 50, 80],
+  cactus: ['<rect x="30" y="94" width="60" height="26" rx="6" fill="#D9F2DF"/><path d="M26 54 q-8 0 -8 10 v8 q0 8 8 8 h8" stroke="#8FD19E" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M94 46 q8 0 8 10 v6 q0 8 -8 8 h-8" stroke="#8FD19E" stroke-width="12" fill="none" stroke-linecap="round"/><rect x="34" y="24" width="52" height="74" rx="26" fill="#8FD19E"/><path d="M42 40 l-4 -3 M78 40 l4 -3 M40 86 l-4 2 M80 86 l4 2 M60 30 v-5" stroke="#5A9E73" stroke-width="2.4" stroke-linecap="round"/>', 12, 52, 70],
+};
+function face(ex, ey, my, expr) {
+  let o = '';
+  const eye = (x, y) => `<circle cx="${x}" cy="${y}" r="4.6" fill="${INK}"/><circle cx="${x + 1.5}" cy="${y - 1.6}" r="1.5" fill="#fff"/>`;
+  if (expr === 'happy') [-1, 1].forEach(s => { o += `<path d="M${60 + s * ex - 5} ${ey + 1} q5 -7 10 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>`; });
+  else [-1, 1].forEach(s => { o += eye(60 + s * ex, ey); });
+  [-1, 1].forEach(s => { o += `<ellipse cx="${60 + s * (ex + 9)}" cy="${my - 3}" rx="6" ry="3.6" fill="${BLUSH}"/>`; });
+  o += expr === 'happy' ? `<path d="M51 ${my - 1} q9 13 18 0z" fill="${INK}"/>` : `<path d="M53 ${my} q7 7 14 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  return o;
+}
+const ACC = {
+  sprout: '<path d="M60 26 v-12" stroke="#4E8C66" stroke-width="3"/><path d="M60 16 q-14 -2 -16 -12 q12 0 16 12z M60 16 q14 -4 16 -14 q-12 0 -16 14z" fill="#7FC491"/>',
+  // 손에 든 작은 조각 (버섯 모양 네 칸)
+  block: '<g transform="rotate(-18 96 44)"><rect x="80" y="30" width="11" height="11" rx="2" fill="#9A6CD6" stroke="#5C3F96" stroke-width="1.6"/><rect x="91" y="30" width="11" height="11" rx="2" fill="#9A6CD6" stroke="#5C3F96" stroke-width="1.6"/><rect x="102" y="30" width="11" height="11" rx="2" fill="#9A6CD6" stroke="#5C3F96" stroke-width="1.6"/><rect x="91" y="41" width="11" height="11" rx="2" fill="#9A6CD6" stroke="#5C3F96" stroke-width="1.6"/></g>',
+  cap: '<path d="M22 22 l38 -14 38 14 -38 14z" fill="#5B3A1E"/><rect x="42" y="24" width="36" height="12" fill="#5B3A1E"/><path d="M90 25 v18" stroke="#FFD54A" stroke-width="3"/><circle cx="90" cy="45" r="4" fill="#FFD54A"/>',
+};
+function avatarSVG(animal, size, bg, expr = 'smile', acc = [], label) {
+  const [b, ex, ey, my] = BODY[animal] || BODY.frog;
+  const gl = acc.includes('glasses') ? `<circle cx="${60 - ex}" cy="${ey}" r="9" fill="none" stroke="${INK}" stroke-width="2.6"/><circle cx="${60 + ex}" cy="${ey}" r="9" fill="none" stroke="${INK}" stroke-width="2.6"/><path d="M${60 - ex + 9} ${ey} h${2 * ex - 18}" stroke="${INK}" stroke-width="2.6"/>` : '';
+  const top = acc.map(k => ACC[k] || '').join('');
+  const name = (FRIENDS.find(f => f.id === animal) || FRIENDS[0]).name;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 120 120" role="img" aria-label="${esc(label || name + ' 캐릭터')}" style="display:block;flex:none;border-radius:50%;overflow:hidden"><circle cx="60" cy="60" r="60" fill="${bg || '#FFE7A3'}"/>${b}${face(ex, ey, my, expr)}${gl}${top}</svg>`;
+}
+const myAvatar = (size, expr) => { const p = cur(); return avatarSVG(p.animal, size, p.bg, expr, TITLES[tierOf()].acc, `${p.name}의 ${TITLES[tierOf()].name}`); };
+const STAR = (s, c = '#F5B700') => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .9-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.9z" fill="${c}"/></svg>`;
+const SPK = `<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>`;
+const LOCK = `<svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M4 8V5.5a4 4 0 0 1 8 0V8" fill="none" stroke="#A39C86" stroke-width="2"/><rect x="2" y="8" width="12" height="9" rx="2" fill="#A39C86"/></svg>`;
+const BACK = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>`;
+const ICON = {
+  hint: '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>',
+  reset: '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4.5h4.5"/></svg>',
+  next: '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>',
+  flip: '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18" stroke-dasharray="2 2.5"/><path d="M9 6L3 18h6z" fill="currentColor" fill-opacity=".25"/><path d="M15 6l6 12h-6z"/></svg>',
+  down: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+};
+
+/* ========== 조각 그리기 ========== */
+const shade = (h, f) => '#' + [1, 3, 5].map(i => Math.max(0, Math.min(255, Math.round(parseInt(h.slice(i, i + 2), 16) * f))).toString(16).padStart(2, '0')).join('');
+// 조각 하나: 칸마다 둥근 네모를 그리고 이웃 칸 사이를 메워 한 덩어리로. 1칸 = 1 단위
+function pieceShapes(cs, g = .06) {
+  const has = new Set(cs.map(c => c.join(',')));
+  let s = '';
+  cs.forEach(([x, y]) => {
+    s += `<rect x="${x + g}" y="${y + g}" width="${1 - 2 * g}" height="${1 - 2 * g}" rx=".2"/>`;
+    if (has.has((x + 1) + ',' + y)) s += `<rect x="${x + .5}" y="${y + g}" width="1" height="${1 - 2 * g}"/>`;
+    if (has.has(x + ',' + (y + 1))) s += `<rect x="${x + g}" y="${y + .5}" width="${1 - 2 * g}" height="1"/>`;
+    if (has.has((x + 1) + ',' + y) && has.has(x + ',' + (y + 1)) && has.has((x + 1) + ',' + (y + 1))) s += `<rect x="${x + .5}" y="${y + .5}" width="1" height="1"/>`;
+  });
+  return s;
+}
+function faceAt(x, y, dark) {
+  const cx = x + .5, cy = y + .5;
+  return `<ellipse cx="${cx - .19}" cy="${cy - .04}" rx=".085" ry=".1" fill="#2A1C12"/><ellipse cx="${cx + .19}" cy="${cy - .04}" rx=".085" ry=".1" fill="#2A1C12"/>`
+    + `<circle cx="${cx - .165}" cy="${cy - .075}" r=".03" fill="#fff"/><circle cx="${cx + .215}" cy="${cy - .075}" r=".03" fill="#fff"/>`
+    + `<ellipse cx="${cx - .3}" cy="${cy + .12}" rx=".07" ry=".045" fill="#fff" opacity=".45"/><ellipse cx="${cx + .3}" cy="${cy + .12}" rx=".07" ry=".045" fill="#fff" opacity=".45"/>`
+    + `<path d="M${cx - .1} ${cy + .1} q.1 .12 .2 0" stroke="#2A1C12" stroke-width=".05" fill="none" stroke-linecap="round"/>`;
+}
+// t 조각, r 돌림, f 뒤집음, u 한 칸 크기(px). opt.face 얼굴, opt.color 색
+function pieceSVG(t, r, f, u, opt = {}) {
+  const cs = shapeOf(t, r, f), [w, h] = sizeOf(cs), c = opt.color || PIECE[t].color, d = shade(c, .66);
+  const fc = cs[PIECE[t].face];
+  const hl = cs.map(([x, y]) => `<rect x="${x + .17}" y="${y + .13}" width=".66" height=".13" rx=".065"/>`).join('');
+  return `<svg width="${w * u}" height="${h * u}" viewBox="0 0 ${w} ${h}" aria-hidden="true">`
+    + `<g fill="${d}" transform="translate(0 .07)">${pieceShapes(cs)}</g><g fill="${c}">${pieceShapes(cs)}</g>`
+    + `<g fill="#fff" opacity=".32">${hl}</g>${opt.face ? faceAt(fc[0], fc[1], d) : ''}</svg>`;
+}
+
+/* ========== 조각 친구 (도장 캐릭터) ==========
+   도장을 받을 때마다 아직 못 만난 조각 친구가 찍혀요. 21명을 다 모으면 색이 바뀐 다음 판, 가끔 반짝 도장 */
+const ROUND_THEMES = [['', ''], ['하늘', '#4FA3E0'], ['딸기', '#E8586B'], ['풀잎', '#58B368'], ['보라', '#9A6CD6'], ['귤', '#F2994A'], ['밤하늘', '#3B4A8C'], ['민트', '#3CC2B0']];
+const roundColor = (t, r) => (r % 8 ? ROUND_THEMES[r % 8][1] : PIECE[t].color);
+const roundName = r => (r % 8 ? ROUND_THEMES[r % 8][0] + ' ' : '') + (r >= 8 ? `★${Math.floor(r / 8) + 1} ` : '');
+const friendName = (t, r = 0) => `${roundName(r)}${PIECE[t].name}`;
+function friendSVG(t, size, r = 0, gold = false) {
+  const cs = shapeOf(t, 0, 0), [w, h] = sizeOf(cs), m = Math.max(w, h, 2.6), sc = 62 / m, ox = 50 - w * sc / 2, oy = 50 - h * sc / 2;
+  const c = roundColor(t, r), d = shade(c, .66), fc = cs[PIECE[t].face];
+  const spark = (x, y, s) => `<path d="M${x} ${y - s} L${x + s * .3} ${y - s * .3} L${x + s} ${y} L${x + s * .3} ${y + s * .3} L${x} ${y + s} L${x - s * .3} ${y + s * .3} L${x - s} ${y} L${x - s * .3} ${y - s * .3}z" fill="#F5B700"/>`;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true">${gold ? spark(18, 22, 8) + spark(82, 78, 7) + spark(84, 20, 5) : ''}<g transform="translate(${ox} ${oy}) scale(${sc})">`
+    + `<g fill="${d}" transform="translate(0 .07)">${pieceShapes(cs)}</g><g fill="${c}">${pieceShapes(cs)}</g>${faceAt(fc[0], fc[1], d)}</g></svg>`;
+}
+function drawFriend(rnd = Math.random) {
+  const b = P.book, left = PIECES.map(p => p.id).filter(t => !b.got.includes(t));
+  const t = left[Math.floor(rnd() * left.length)], r = b.round;
+  b.got.push(t);
+  let done = false;
+  if (b.got.length >= PIECES.length) { b.round++; b.got = []; done = true; }
+  return { t, r, done, gold: rnd() < GOLD_RATE };
+}
+// 도장으로 만난 조각 친구는 퍼즐 조각에도 얼굴이 생겨요
+const metPieces = () => new Set(P.stamps.map(s => s.f[0]));
+
+/* ========== 배지 ========== */
+const kd = k => P => !!P.kinds[k];
+const BADGES = [
+  ['첫걸음', 'first', '첫 퍼즐', '1', '#E0702A', '퍼즐 하나를 꽉 채우기', P => P.solvedTotal >= 1],
+  ['첫걸음', 'stamp1', '첫 도장', '★', '#F5B700', '도장 1개 받기', P => P.stamps.length >= 1],
+  ['첫걸음', 'solo1', '혼자 풀기', '○', '#E8615A', '힌트 없이 퍼즐 풀기', P => P.soloTotal >= 1],
+  ['퍼즐 성공', 'rot', '돌려서 맞추기', '↻', '#3FA7D6', '조각을 돌려야 하는 퍼즐 풀기 (2단계부터)', kd('rot')],
+  ['퍼즐 성공', 'three', '조각 3개', '3개', '#6BBF59', '조각 3개로 채우는 퍼즐 풀기', kd('p3')],
+  ['퍼즐 성공', 'four', '조각 4개', '4개', '#2FB5A3', '조각 4개로 채우는 퍼즐 풀기', kd('p4')],
+  ['퍼즐 성공', 'flip', '뒤집어서 맞추기', '⇋', '#9A6CD6', '조각을 뒤집어야만 풀리는 퍼즐 풀기', kd('flip')],
+  ['퍼즐 성공', 'five', '다섯 칸 조각', '5칸', '#F08A5D', '다섯 칸 조각이 든 퍼즐 풀기', kd('five')],
+  ['퍼즐 성공', 'pick', '골라 쓰기', '골라', '#E86FA6', '조각이 남는 퍼즐 풀기 (7단계)', kd('pick')],
+  ['꾸준함', 'days3', '3일 연속', '3일', '#5C7CFA', '3일 연속으로 퍼즐 풀기', P => dayStreak(P) >= 3],
+  ['꾸준함', 'days7', '7일 연속', '7일', '#5C7CFA', '7일 연속으로 퍼즐 풀기', P => dayStreak(P) >= 7],
+  ['꾸준함', 'days14', '14일 연속', '14일', '#5C7CFA', '14일 연속으로 퍼즐 풀기', P => dayStreak(P) >= 14],
+  ['꾸준함', 'solve30', '퍼즐 30개', '30', '#5C7CFA', '퍼즐을 모두 30개 풀기', P => P.solvedTotal >= 30],
+  ['꾸준함', 'solve100', '퍼즐 100개', '100', '#5C7CFA', '퍼즐을 모두 100개 풀기', P => P.solvedTotal >= 100],
+  ['꾸준함', 'solo10', '혼자 풀기 10번', '○10', '#E8615A', '힌트 없이 퍼즐 10개 풀기', P => P.soloTotal >= 10],
+  ['꾸준함', 'solo50', '혼자 풀기 50번', '○50', '#E8615A', '힌트 없이 퍼즐 50개 풀기', P => P.soloTotal >= 50],
+  ['꾸준함', 'ten-a-day', '하루 10개', '10개', '#5C7CFA', '하루에 퍼즐 10개 풀기', P => Object.values(P.log).some(x => x.n >= 10)],
+  ['오늘의 퍼즐', 'today1', '오늘의 퍼즐', '오늘', '#E0702A', '오늘의 퍼즐 풀기', P => P.todayTotal >= 1],
+  ['오늘의 퍼즐', 'today7', '오늘의 퍼즐 7번', '7번', '#E0702A', '오늘의 퍼즐을 7번 풀기', P => P.todayTotal >= 7],
+  ['오늘의 퍼즐', 'today30', '오늘의 퍼즐 30번', '30번', '#E0702A', '오늘의 퍼즐을 30번 풀기', P => P.todayTotal >= 30],
+  ['조각 친구', 'gold1', '반짝 친구', '반짝', '#D9A21E', '반짝 도장 받기', P => P.stamps.some(s => s.g)],
+  ['조각 친구', 'book1', '첫 판 완성', '21명', '#F5B700', '조각 친구 21명을 다 모으기', P => P.book.round >= 1],
+  ['조각 친구', 'book2', '두 번째 판', '2판', '#4FA3E0', '하늘 조각 친구까지 다 모으기', P => P.book.round >= 2],
+  ['조각 친구', 'stamp10', '도장 10개', '10', '#D7263D', '도장 10개 모으기', P => P.stamps.length >= 10],
+  ['조각 친구', 'stamp30', '도장 30개', '30', '#D7263D', '도장 30개 모으기', P => P.stamps.length >= 30],
+  ['조각 친구', 'stamp50', '도장 50개', '50', '#D7263D', '도장 50개 모으기', P => P.stamps.length >= 50],
+  ['조각 친구', 'stamp100', '도장 100개', '100', '#D7263D', '도장 100개 모으기', P => P.stamps.length >= 100],
+  ['단계·칭호', 'tier1', TITLES[1].name, '칭1', '#5B3A1E', `${TITLES[1].name} 칭호 받기`, P => P.titleMax >= 1],
+  ['단계·칭호', 'tier2', TITLES[2].name, '칭2', '#5B3A1E', `${TITLES[2].name} 칭호 받기`, P => P.titleMax >= 2],
+  ['단계·칭호', 'tier3', TITLES[3].name, '칭3', '#5B3A1E', `${TITLES[3].name} 칭호 받기`, P => P.titleMax >= 3],
+  ['단계·칭호', 'lv7', '7단계 열기', '7', '#5B3A1E', '7단계까지 열기', P => unlocked(P) >= 7],
+].map(([group, id, name, sym, color, desc, test]) => ({ group, id, name, sym, color, desc, test }));
+function dayStreak(P) {
+  let n = 0; const d = new Date();
+  if (!(P.log[dkey(d)] && P.log[dkey(d)].n)) d.setDate(d.getDate() - 1); // 오늘 아직 안 했으면 어제까지 셈
+  for (;;) { const k = dkey(d); if (!(P.log[k] && P.log[k].n)) break; n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function checkBadges() {
+  const got = [];
+  BADGES.forEach(b => { if (P.badges[b.id]) return; let ok = false; try { ok = !!b.test(P); } catch (e) {} if (ok) { P.badges[b.id] = today(); got.push(b); } });
+  return got;
+}
+function medal(b, size = 56) {
+  const on = !!P.badges[b.id], c = on ? b.color : '#CFC5B4', fs = b.sym.length > 2 ? 12 : b.sym.length > 1 ? 15 : 19;
+  return `<svg width="${size}" height="${size * 58 / 52}" viewBox="0 0 52 58" aria-hidden="true"><path d="M16 40 l-6 16 9-4 5 6 4-14z M36 40 l6 16-9-4-5 6-4-14z" fill="${c}" opacity=".7"/><circle cx="26" cy="24" r="21" fill="${c}"/><circle cx="26" cy="24" r="16" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/><text x="26" y="${24 + fs * .36}" text-anchor="middle" font-size="${fs}" font-weight="900" fill="#fff">${esc(b.sym)}</text></svg>`;
+}
+
+/* ========== 화면 ========== */
+const app = document.getElementById('app');
+const ORIENTS = [['portrait', '세로로 고정', '태블릿을 눕혀도 세로 화면 그대로예요'], ['landscape', '가로로 고정', '태블릿을 세워도 가로 화면 그대로예요'], ['auto', '태블릿 설정대로', '자동 회전을 켜 두면 돌리는 대로 바뀌어요']];
+const ORIENT_SHORT = { auto: '자동', portrait: '세로', landscape: '가로' }, ORIENT_NAME = { auto: '태블릿 설정대로', portrait: '세로로 고정', landscape: '가로로 고정' };
+const ROT_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="16" rx="2"/><path d="M11 16h2"/><path d="M3.5 12a8.5 8.5 0 0 0 4 7.2"/><path d="M5.6 20.4l1.9-1.2-1.2-1.9"/><path d="M20.5 12a8.5 8.5 0 0 0-4-7.2"/><path d="M18.4 3.6l-1.9 1.2 1.2 1.9"/></svg>';
+const POWER_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>';
+let view = 'play', GM = null, lastReward = null, editId = null, edit = null, parentOk = false, installEvt = null, orientOpen = false, offStep = '', lvOpen = false;
+
+function toast(msg, ms = 2800) {
+  const t = document.getElementById('toast'); t.innerHTML = msg; t.hidden = false;
+  clearTimeout(toast.h); toast.h = setTimeout(() => { t.hidden = true; }, ms);
+}
+function go(v) { hush(); if (v !== 'parent') parentOk = false; view = v; render(); try { app.querySelector('.scroll')?.scrollTo(0, 0); } catch (e) {} }
+
+function header() {
+  const p = cur();
+  return `<div class="hd"><button class="me-btn" data-act="me" aria-label="내 캐릭터 보기">${myAvatar(50)}</button>
+  <div class="ttl"><b>${esc(p.name)}</b>, 퍼즐이랑 놀자!</div>
+  ${P.tlOn ? `<div class="tlmini" id="tlMini" role="timer" aria-label="남은 놀이 시간">${tlMiniHTML()}</div>` : ''}<button class="orientbtn" data-act="orient-pick" aria-label="화면 방향, 지금은 ${ORIENT_NAME[G.orient]}">${ROT_SVG}<small>${ORIENT_SHORT[G.orient]}</small></button>
+  <span class="pill" aria-label="모은 별 ${P.starsTotal}개">${STAR(16)}${P.starsTotal}</span>
+  <span class="pill st" aria-label="도장 ${P.stamps.length}개"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#FF9AA6" stroke-width="2.5"/><circle cx="12" cy="12" r="4" fill="#FF9AA6"/></svg>${P.stamps.length}</span></div>`;
+}
+function tabs() {
+  const tdNew = !(P.tday && P.tday.d === today() && P.tday.done);
+  const t = [['play', '퍼즐 놀이'], ['today', '오늘의 퍼즐'], ['stamps', '도장판'], ['parent', '부모님']];
+  return `<nav class="tabs" aria-label="메뉴">${t.map(([k, n]) => `<button class="${view === k ? 'on' : ''}" data-act="tab" data-v="${k}" ${view === k ? 'aria-current="page"' : ''}>${n}${k === 'today' && tdNew && view !== 'today' ? '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#FF6B6B;margin-left:3px;vertical-align:top"></span>' : ''}</button>`).join('')}<button class="off" data-act="off-ask" aria-label="끄기">${POWER_SVG}<span>끄기</span></button></nav>`;
+}
+
+function render() {
+  if (!R.profiles.length) { if (view !== 'pedit') startEdit(null); }
+  else if (!cur()) { R.current = R.profiles[0].id; saveR(); P = loadP(R.current); }
+  if (P && view !== 'play' && view !== 'today') GM = null;
+  const V = { who: vWho, pedit: vEdit, play: vPlay, today: vPlay, stamps: vStamps, parent: vParent, me: vMe, reward: vReward }[view] || vPlay;
+  app.className = 'v-' + view;
+  app.innerHTML = V();
+  if (lvOpen && view === 'play') app.insertAdjacentHTML('beforeend', vLvSheet());
+  if (orientOpen) app.insertAdjacentHTML('beforeend', vOrient());
+  if (offStep) app.insertAdjacentHTML('beforeend', vOff());
+  if (tlUpOpen) app.insertAdjacentHTML('beforeend', vTlUp());
+  if ((view === 'play' || view === 'today') && GM) drawPlay();
+}
+
+/* ========== 퍼즐 놀이 ========== */
+function newGame(lv, rnd, mode) {
+  const pz = makePuzzle(lv, rnd) || makePuzzle(lv, Math.random);
+  return { pz, ps: pz.pieces.map(p => ({ r: p.r, f: p.f, x: null, y: null })), hints: 0, rots: 0, flips: 0, hint: null, sel: null, won: false, mode };
+}
+function ensureGame() {
+  if (view === 'today') {
+    if (!P.tday || P.tday.d !== today()) { const lv = unlocked(); P.tday = { d: today(), lv, done: false, g: newGame(lv, seeded(today() + '|' + lv), 'today') }; saveP(); }
+    GM = P.tday.done ? null : P.tday.g;
+  } else {
+    P.lv = Math.max(1, Math.min(P.lv || 1, unlocked()));
+    if (!P.cur || P.cur.pz.lv !== P.lv) { P.cur = newGame(P.lv, Math.random, 'play'); saveP(); }
+    GM = P.cur;
+  }
+}
+function vPlay() {
+  ensureGame();
+  const isT = view === 'today';
+  if (!GM) return `${header()}<div class="scroll">${todayDoneHTML()}</div>${tabs()}`;
+  if (GM.won && !GM.paid) { const g = GM; setTimeout(() => finishPuzzle(g), 600); } // 축하 중에 앱을 껐다 켰을 때
+  const lv = GM.pz.lv, L = PLEVELS[lv];
+  const lvBtn = isT ? `<div class="lvpick td">오늘의 퍼즐 <small style="color:#FFE7CF">${lv}단계</small></div>`
+    : `<button class="lvpick" data-act="lv-open" aria-label="단계 고르기, 지금 ${lv}단계 ${esc(L.name)}">${lv}단계 <small>${L.short}</small>${ICON.down}</button>`;
+  return `${header()}
+  <div class="lvbar">${lvBtn}<div class="ask">${isT ? `오늘만 나오는 퍼즐! 다 채우면 별 ${TODAY_BONUS}개 더 받아요` : esc(LV_SAY[lv])}</div><button class="spk" data-act="say" aria-label="다시 듣기">${SPK}</button></div>
+  <div class="play${GM.won ? ' won' : ''}" id="play">
+    <div class="bw" id="bw"><div class="board" id="board"></div></div>
+    <div class="tray" id="tray" aria-label="조각 상자"></div>
+  </div>
+  <div class="tools" id="tools">${toolsHTML()}</div>${tabs()}`;
+}
+function toolsHTML() {
+  const L = PLEVELS[GM.pz.lv], v = (act, ic, txt, aria) => `<button class="btn line" style="flex:0 0 ${L.flip ? 64 : 74}px;flex-direction:column;gap:0;font-size:${L.flip ? 12 : 13}px;font-weight:800" data-act="${act}" aria-label="${aria || txt}">${ic}<span>${txt}</span></button>`;
+  return `<button class="btn soft" data-act="hint" ${GM.won ? 'disabled' : ''}>${ICON.hint}힌트${GM.hints ? ` <span class="hintn">${GM.hints}</span>` : ''}</button>
+    ${L.flip ? `<button class="btn pri" data-act="flip" ${GM.won ? 'disabled' : ''}>${ICON.flip}뒤집기</button>` : ''}
+    ${v('reset', ICON.reset, '처음부터', '조각을 모두 상자로')}
+    ${view === 'play' ? v('newpz', ICON.next, '다른 퍼즐') : ''}`;
+}
+function todayDoneHTML() {
+  const t = P.tday;
+  return `<div class="card tdone" style="margin-top:10px"><div class="big">오늘의 퍼즐을 풀었어요!</div>
+    ${t && t.g ? miniBoard(t.g.pz, t.g.ps.map((p, i) => Object.assign({ t: t.g.pz.pieces[i].t }, p)).filter(p => p.x != null), 30) : ''}
+    <div class="muted" style="font-weight:700">내일은 새 퍼즐이 나와요. 내일 또 만나요!</div>
+    <button class="btn pri" style="width:100%" data-act="tab" data-v="play">퍼즐 놀이 하러 가기</button></div>`;
+}
+// 다 채운 퍼즐을 작게 그림 (보상 화면, 오늘의 퍼즐)
+function miniBoard(pz, placed, u) {
+  const ms = metPieces();
+  const bg = pz.cells.map(([x, y]) => `<rect x="${x + .04}" y="${y + .04}" width=".92" height=".92" rx=".14"/>`).join('');
+  const pcs = placed.map(p => { const cs = shapeOf(p.t, p.r, p.f), c = PIECE[p.t].color, fc = cs[PIECE[p.t].face]; return `<g transform="translate(${p.x} ${p.y})"><g fill="${shade(c, .66)}" transform="translate(0 .07)">${pieceShapes(cs)}</g><g fill="${c}">${pieceShapes(cs)}</g>${ms.has(p.t) ? faceAt(fc[0], fc[1]) : ''}</g>`; }).join('');
+  return `<div style="background:var(--wood);border:6px solid var(--woodd);border-radius:14px;padding:8px;line-height:0"><svg width="${pz.w * u}" height="${pz.h * u}" viewBox="0 0 ${pz.w} ${pz.h + .07}" role="img" aria-label="다 채운 퍼즐"><g fill="#FFF7E3">${bg}</g>${pcs}</svg></div>`;
+}
+
+/* --- 판 그리기 --- */
+let CELL = 56, TC = 32, busy = false;
+const placedList = () => GM.ps.map((p, i) => ({ i, t: GM.pz.pieces[i].t, r: p.r, f: p.f, x: p.x, y: p.y })).filter(p => p.x != null);
+function canPlace(i, r, f, x, y) {
+  const tset = new Set(GM.pz.cells.map(c => c.join(','))), occ = new Set();
+  placedList().forEach(p => { if (p.i !== i) placedKeys(p).forEach(k => occ.add(k)); });
+  return shapeOf(GM.pz.pieces[i].t, r, f).every(([cx, cy]) => { const k = (cx + x) + ',' + (cy + y); return tset.has(k) && !occ.has(k); });
+}
+const isLand = () => matchMedia('(orientation:landscape) and (min-width:760px)').matches;
+function drawPlay() {
+  const bd = document.getElementById('board'), tr = document.getElementById('tray'), bw = document.getElementById('bw'), pl = document.getElementById('play');
+  if (!bd || !tr || !GM) return;
+  const ms = metPieces(), hi = GM.hint;
+  // 세로: 상자 칸 크기를 먼저 정해야 판 크기를 잴 수 있음. 가로: 판과 상자가 나란히라 판 칸 크기에 맞춰 키움
+  const land = isLand();
+  if (land) { const { w, h } = GM.pz; TC = Math.max(32, Math.min(60, Math.round(Math.min((bw.clientWidth - 20) / w, (bw.clientHeight - 20) / h, 84) * .7))); } else TC = 32;
+  pl.style.setProperty('--tc', TC + 'px');
+  const left = GM.ps.map((p, i) => i).filter(i => GM.ps[i].x == null);
+  tr.innerHTML = left.length ? left.map(i => { const p = GM.ps[i], t = GM.pz.pieces[i].t, cls = (GM.sel === i ? ' sel' : '') + (hi && hi.i === i ? ' pulse' : '');
+    return `<div class="pc${cls}" data-i="${i}" role="button" aria-label="${esc(PIECE[t].name)} 조각, 누르면 돌아가요">${pieceSVG(t, p.r, p.f, TC, { face: ms.has(t) })}</div>`; }).join('')
+    : `<div class="empty">${GM.won ? '다 됐다!' : '조각을 다 놓았어요'}</div>`;
+  const { w, h } = GM.pz;
+  CELL = Math.max(26, Math.min(84, Math.floor(Math.min((bw.clientWidth - 20) / w, (bw.clientHeight - 20) / h))));
+  pl.style.setProperty('--cell', CELL + 'px');
+  bd.style.width = w * CELL + 'px'; bd.style.height = h * CELL + 'px';
+  const bg = GM.pz.cells.map(([x, y]) => `<rect x="${x + .04}" y="${y + .04}" width=".92" height=".92" rx=".14"/>`).join('');
+  let s = `<svg width="${w * CELL}" height="${h * CELL}" viewBox="0 0 ${w} ${h}"><g fill="#6B4220" opacity=".35" transform="translate(0 .05)">${bg}</g><g fill="#FFF7E3">${bg}</g></svg>`;
+  if (hi && hi.kind !== 'out') {
+    const cs = shapeOf(hi.t, hi.r, hi.f), c = PIECE[hi.t].color;
+    s += `<svg width="${w * CELL}" height="${h * CELL}" viewBox="0 0 ${w} ${h}" class="hintsvg"><g fill="${c}" fill-opacity=".28" stroke="${shade(c, .7)}" stroke-width=".06" stroke-dasharray=".14 .1">${cs.map(([x, y]) => `<rect x="${x + hi.x + .1}" y="${y + hi.y + .1}" width=".8" height=".8" rx=".12"/>`).join('')}<animate attributeName="fill-opacity" values=".15;.5;.15" dur="1.2s" repeatCount="indefinite"/></g></svg>`;
+  }
+  s += `<svg width="${w * CELL}" height="${h * CELL}" viewBox="0 0 ${w} ${h}" id="ghost"></svg>`;
+  s += placedList().map(p => { const cls = (GM.sel === p.i && !GM.won ? ' sel' : '') + (hi && hi.i === p.i && hi.kind !== 'place' ? ' shake' : '');
+    return `<div class="pc${cls}" data-i="${p.i}" style="left:${p.x * CELL}px;top:${p.y * CELL}px;animation-delay:${p.i * 70}ms" role="button" aria-label="${esc(PIECE[p.t].name)} 조각">${pieceSVG(p.t, p.r, p.f, CELL, { face: ms.has(p.t) })}</div>`; }).join('');
+  bd.innerHTML = s;
+  pl.classList.toggle('won', !!GM.won);
+  const tl = document.getElementById('tools'); if (tl) tl.innerHTML = toolsHTML();
+}
+
+/* --- 끌어다 놓기 · 톡 눌러 돌리기 --- */
+let DR = null;
+const localIn = (el, cx, cy) => { const r = el.getBoundingClientRect(), s = r.width / (el.offsetWidth || r.width) || 1; return [(cx - r.left) / s, (cy - r.top) / s, s]; };
+app.addEventListener('pointerdown', e => {
+  const el = e.target.closest && e.target.closest('.pc[data-i]');
+  if (!el || !GM || GM.won || busy || DR || e.button > 0) return;
+  e.preventDefault();
+  const i = +el.dataset.i, svg = el.querySelector('svg'), sr = svg.getBoundingClientRect();
+  DR = { i, el, onBoard: GM.ps[i].x != null, x0: e.clientX, y0: e.clientY, fx: (e.clientX - sr.left) / sr.width, fy: (e.clientY - sr.top) / sr.height, moved: false, id: e.pointerId, touch: e.pointerType !== 'mouse', gx: null, gy: null, valid: false };
+  try { el.setPointerCapture(e.pointerId); } catch (er) {}
+  if (GM.sel !== i) { GM.sel = i; document.querySelectorAll('.pc.sel').forEach(x => x.classList.remove('sel')); el.classList.add('sel'); }
+});
+app.addEventListener('pointermove', e => {
+  if (!DR || e.pointerId !== DR.id) return;
+  if (!DR.moved) {
+    if (Math.hypot(e.clientX - DR.x0, e.clientY - DR.y0) < 9) return;
+    DR.moved = true;
+    const p = GM.ps[DR.i], t = GM.pz.pieces[DR.i].t, pl = document.getElementById('play');
+    DR.fl = document.createElement('div'); DR.fl.className = 'float';
+    DR.fl.innerHTML = pieceSVG(t, p.r, p.f, CELL, { face: metPieces().has(t) });
+    pl.appendChild(DR.fl); DR.el.classList.add('gone');
+    [DR.w, DR.h] = sizeOf(shapeOf(t, p.r, p.f));
+  }
+  moveFloat(e.clientX, e.clientY);
+});
+function moveFloat(cx, cy) {
+  const pl = document.getElementById('play'), bd = document.getElementById('board'); if (!pl || !bd) return;
+  const [lx, ly] = localIn(pl, cx, cy), lift = DR.touch ? Math.min(CELL * .6, 40) : 0;
+  const left = lx - DR.fx * DR.w * CELL, top = ly - DR.fy * DR.h * CELL - lift;
+  DR.fl.style.left = left + 'px'; DR.fl.style.top = top + 'px';
+  const [bx, by] = localIn(bd, ...(() => { const r = pl.getBoundingClientRect(), s = r.width / (pl.offsetWidth || r.width) || 1; return [r.left + left * s, r.top + top * s]; })());
+  const gx = Math.round(bx / CELL), gy = Math.round(by / CELL), p = GM.ps[DR.i];
+  const near = gx > -DR.w && gy > -DR.h && gx < GM.pz.w && gy < GM.pz.h;
+  DR.gx = gx; DR.gy = gy; DR.valid = near && canPlace(DR.i, p.r, p.f, gx, gy);
+  const gh = document.getElementById('ghost'); if (!gh) return;
+  if (!near) { gh.innerHTML = ''; return; }
+  const help = PLEVELS[GM.pz.lv].help, col = help ? (DR.valid ? '#4CC46B' : '#F06A6A') : '#FFFFFF', op = help ? .5 : .55;
+  gh.innerHTML = shapeOf(GM.pz.pieces[DR.i].t, p.r, p.f).map(([x, y]) => `<rect x="${x + gx + .08}" y="${y + gy + .08}" width=".84" height=".84" rx=".14" fill="${col}" fill-opacity="${op}" stroke="${col}" stroke-width=".05"/>`).join('');
+}
+function endDrag(e, cancel) {
+  if (!DR || (e && e.pointerId !== DR.id)) return;
+  const d = DR; DR = null;
+  if (!d.moved && !cancel) { turnPiece(d.i); return; }
+  d.fl && d.fl.remove();
+  if (cancel) { drawPlay(); return; }
+  const p = GM.ps[d.i];
+  if (d.valid) {
+    p.x = d.gx; p.y = d.gy; SFX.snap();
+    if (GM.hint && GM.hint.i === d.i) GM.hint = null;
+  } else {
+    const bw = document.getElementById('bw').getBoundingClientRect(), inBoard = e.clientX >= bw.left && e.clientX <= bw.right && e.clientY >= bw.top && e.clientY <= bw.bottom;
+    if (d.onBoard && !inBoard) { p.x = p.y = null; SFX.tap(); }
+    else if (inBoard) SFX.bad();
+  }
+  saveP(); drawPlay(); checkWin();
+}
+app.addEventListener('pointerup', e => endDrag(e));
+app.addEventListener('pointercancel', e => endDrag(e, true));
+// 판 위 조각을 돌리거나 뒤집을 때: 가운데를 지키며, 안 맞으면 둘레 한 칸까지 찾아보고 그래도 안 되면 상자로
+function reshape(i, r, f) {
+  const p = GM.ps[i], t = GM.pz.pieces[i].t;
+  if (p.x != null) {
+    const [w, h] = sizeOf(shapeOf(t, p.r, p.f)), [nw, nh] = sizeOf(shapeOf(t, r, f));
+    const bx = Math.round(p.x + w / 2 - nw / 2), by = Math.round(p.y + h / 2 - nh / 2);
+    const spot = [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]].map(([dx, dy]) => [bx + dx, by + dy]).find(([x, y]) => canPlace(i, r, f, x, y));
+    if (spot) [p.x, p.y] = spot; else { p.x = p.y = null; }
+  }
+  p.r = r; p.f = f;
+}
+function animate(i, cls, then) {
+  const el = document.querySelector(`.pc[data-i="${i}"]`);
+  busy = true; el && el.classList.add(cls);
+  setTimeout(() => { busy = false; then(); saveP(); drawPlay(); checkWin(); }, 170);
+}
+function turnPiece(i) {
+  if (!GM || GM.won) return;
+  GM.sel = i; SFX.turn();
+  animate(i, 'spin', () => { const p = GM.ps[i]; reshape(i, (p.r + 1) % 4, p.f); GM.rots++; dayLog().rot++; });
+}
+function flipPiece() {
+  if (!GM || GM.won || busy) return;
+  const i = GM.sel;
+  if (i == null) { toast('뒤집을 조각을 먼저 만져 봐요'); speak('뒤집을 조각을 먼저 만져 봐요'); return; }
+  SFX.turn();
+  animate(i, 'flipx', () => { const p = GM.ps[i], n = flipState(p.r, p.f); reshape(i, n.r, n.f); GM.flips++; });
+}
+function checkWin() {
+  if (!GM || GM.won || !isSolved(GM.pz, placedList())) return;
+  const g = GM;
+  g.won = true; g.sel = null; g.hint = null; saveP();
+  drawPlay(); SFX.win(); speak('다 됐다!');
+  setTimeout(() => finishPuzzle(g), 1500);
+}
+function useHint() {
+  if (!GM || GM.won || busy) return;
+  const h = hintFor(GM.pz, placedList(), PLEVELS[GM.pz.lv].flip);
+  if (!h) { toast('조금만 더 생각해 봐요!'); return; }
+  GM.hints++; dayLog().hint++; GM.hint = h;
+  const msg = h.kind === 'place' ? '반짝이는 자리에 흔들리는 조각이 들어가요. 모양을 맞춰 봐요!' : h.kind === 'move' ? '흔들리는 조각을 반짝이는 자리로 옮겨 봐요!' : '흔들리는 조각은 이 퍼즐에 안 써요. 상자로 돌려보내요!';
+  toast(msg, 3500); speak(msg); saveP(); drawPlay();
+}
+
+/* --- 다 채웠을 때: 별·도장 --- */
+function dayLog() { const k = today(); P.log[k] = Object.assign({ n: 0, solo: 0, ms: 0, rot: 0, hint: 0, lv: {} }, P.log[k] || {}); const ks = Object.keys(P.log); if (ks.length > 40) ks.slice(0, ks.length - 40).forEach(x => delete P.log[x]); return P.log[k]; }
+function recordSolve(g) {
+  const lg = dayLog(), pz = g.pz, solo = g.hints === 0, K = P.kinds;
+  P.solvedTotal++; if (solo) P.soloTotal++;
+  lg.n++; if (solo) lg.solo++;
+  const lv = lg.lv[pz.lv] = lg.lv[pz.lv] || [0, 0]; lv[0]++; if (solo) lv[1]++;
+  if (pz.lv >= 2) K.rot = 1;
+  if (pz.sol.length >= 3) K.p3 = 1;
+  if (pz.sol.length >= 4) K.p4 = 1;
+  if (pz.needFlip) K.flip = 1;
+  if (pz.sol.some(s => PIECE[s.t].n === 5)) K.five = 1;
+  if (pz.extra) K.pick = 1;
+}
+// 축하하는 동안 다른 탭으로 가도, 앱을 껐다 켜도 별은 꼭 받게: 끝낸 퍼즐(g)을 직접 받아 한 번만 셈
+function finishPuzzle(g) {
+  if (!g || !g.won || g.paid) return;
+  g.paid = true;
+  const pz = g.pz, isT = g.mode === 'today', dy = daily(), cap = P.dailyCap || 0, rate = P.rate || 10;
+  const earned = g.hints === 0 ? 3 : g.hints === 1 ? 2 : 1, bonus = isT ? TODAY_BONUS : 0;
+  let give = earned + bonus, why = '';
+  if (dy.done.includes(pz.key)) { give = 0; why = '이 퍼즐은 오늘 벌써 별을 받았어요. 다른 퍼즐로 해 볼까요?'; }
+  else if (cap && dy.stars + give > cap) { give = Math.max(0, cap - dy.stars); if (!give) why = '오늘 받을 수 있는 별을 다 받았어요. 내일 또 만나요!'; }
+  const tierBefore = tierOf(), lvBefore = unlocked(), metBefore = FRIENDS.filter(met).length, newFriends = [];
+  if (give) {
+    dy.done.push(pz.key); dy.stars += give; P.starsTotal += give; P.wallet += give;
+    while (P.wallet >= rate) { P.wallet -= rate; const fr = drawFriend(); P.stamps.push(Object.assign({ d: today(), e: `${isT ? '오늘의 퍼즐 · ' : ''}${pz.lv}단계`, f: [fr.t, fr.r] }, fr.gold ? { g: 1 } : {})); newFriends.push(fr); }
+  }
+  recordSolve(g);
+  P.titleMax = Math.max(P.titleMax || 0, tierOf());
+  const lvUp = unlocked() > lvBefore ? unlocked() : 0;
+  if (lvUp) P.lv = lvUp;
+  const placed = g.ps.map((p, i) => ({ i, t: pz.pieces[i].t, r: p.r, f: p.f, x: p.x, y: p.y })).filter(p => p.x != null);
+  if (isT) { if (P.tday && P.tday.g === g) P.tday.done = true; P.todayTotal++; } else if (P.cur === g) P.cur = null;
+  const newBadges = checkBadges();
+  saveP();
+  lastReward = { mode: g.mode, pz, placed, earned, give, why, hints: g.hints, newFriends, newBadges, lvUp,
+    tierUp: tierOf() > tierBefore ? TITLES[tierOf()].name : '', friend: FRIENDS.filter(met).length > metBefore ? FRIENDS.filter(met).slice(-1)[0].name : '' };
+  GM = null; lvOpen = false; view = 'reward'; render();
+  speak((give ? `딩동댕! 별 ${give}개를 받았어요.${newFriends.length ? ' 도장을 받았어요!' : ''}` : '다 채웠어요! ' + why) + (newBadges.length ? ` 새 배지 ${newBadges.map(b => b.name).join(', ')}!` : ''));
+}
+function vReward() {
+  const r = lastReward, cap = P.dailyCap || 0, rate = P.rate || 10, main = r.give ? Math.min(r.earned, r.give) : 0, bonus = r.give - main;
+  return `<div class="reward" style="overflow:auto">
+    <div style="color:#FFD54A;font-size:15px;font-weight:700">${r.mode === 'today' ? '오늘의 퍼즐' : `${r.pz.lv}단계 퍼즐`} · ${r.hints ? `힌트 ${r.hints}번` : '혼자 풀었어요!'}</div>
+    ${miniBoard(r.pz, r.placed, 26)}
+    <div style="font-size:30px;font-weight:900">${r.give ? `딩동댕! 별 ${r.give}개` : '다 채웠어요!'}</div>
+    <div class="star-row" style="align-items:flex-end">${range(3, i => STAR(i === 1 ? 60 : 48, i < main ? '#FFD54A' : '#7A5A3E')).join('')}</div>
+    ${bonus > 0 ? `<div style="font-weight:900;color:#FFD54A">+ 오늘의 퍼즐 보너스 별 ${bonus}개</div>` : ''}
+    ${!r.hints && r.give ? '' : r.give ? `<div style="font-size:14px;color:#F1DEC8">힌트 없이 풀면 별 3개를 받아요</div>` : ''}
+    ${r.why ? `<div class="card" style="color:var(--ink);text-align:center;font-weight:700">${r.why}</div>` : ''}
+    <div class="card center" style="width:100%;color:var(--ink)">
+      ${r.newFriends.length ? r.newFriends.map(f => `<div class="stamp big${f.gold ? ' gold' : ''}">${friendSVG(f.t, 96, f.r, f.gold)}<small>${f.gold ? '반짝!' : '참 잘했어요'}</small></div>
+        <div style="font-size:18px;font-weight:900">${f.gold ? '반짝 도장! ' : ''}새 조각 친구 <b>${esc(friendName(f.t, f.r))}</b>${josa(PIECE[f.t].name, '을')} 만났어요!</div>
+        <div class="muted" style="font-size:14px;font-weight:700">이제 퍼즐에서 ${esc(PIECE[f.t].name)} 조각에 얼굴이 생겨요</div>
+        ${f.done ? `<div class="muted" style="font-weight:700">조각 친구 21명을 다 모았어요! 다음은 <b>${esc(roundName(f.r + 1).trim())}</b> 친구들이에요</div>` : ''}`).join('')
+        : `<div style="font-weight:900">도장까지 별 ${rate - P.wallet}개 남았어요</div>`}
+      <div class="star-row" style="flex-wrap:wrap;justify-content:center" aria-label="별 지갑 ${P.wallet} / ${rate}">${range(rate, i => STAR(rate > 10 ? 18 : 24, i < P.wallet ? '#F5B700' : '#E8DCCB')).join('')}</div>
+      <div class="muted" style="font-size:13px">도장 ${P.stamps.length}개 · 오늘 받은 별 ${daily().stars}${cap ? ' / ' + cap : ''}</div>
+    </div>
+    ${r.tierUp ? `<div class="card" style="width:100%;color:var(--ink);text-align:center;font-weight:900">새 칭호를 받았어요: ${r.tierUp}</div>` : ''}
+    ${r.newBadges.map(b => `<div class="card row" style="width:100%;color:var(--ink)">${medal(b, 48)}<div style="flex:1"><b>새 배지: ${esc(b.name)}</b><div class="muted" style="font-size:13px">${esc(b.desc)}</div></div></div>`).join('')}
+    ${r.lvUp ? `<div class="card" style="width:100%;color:var(--ink);text-align:center;font-weight:900">${r.lvUp}단계가 열렸어요: ${PLEVELS[r.lvUp].name}<div class="muted" style="font-size:14px;margin-top:4px">이제 퍼즐 놀이에서 ${r.lvUp}단계 퍼즐이 나와요</div></div>` : ''}
+    ${r.friend ? `<div class="card" style="width:100%;color:var(--ink);text-align:center;font-weight:900">새 친구 ${r.friend}${josa(r.friend, '을')} 만났어요! 캐릭터로 고를 수 있어요</div>` : ''}
+    <div class="row" style="width:100%;margin-top:auto;position:sticky;bottom:0;padding:10px 0 4px;background:var(--deep)">
+      <button class="btn pri" style="flex:1" data-act="tab" data-v="play">${r.mode === 'today' ? '퍼즐 놀이로' : '다음 퍼즐'}</button>
+      <button class="btn soft" style="flex:1" data-act="tab" data-v="stamps">도장판 보기</button></div></div>`;
+}
+
+/* --- 단계 고르기 --- */
+function vLvSheet() {
+  const L = unlocked();
+  return `<div class="dim" data-act="lv-close"><section class="sheet anim" role="dialog" aria-modal="true" aria-label="단계 고르기">
+    <div class="row"><b style="flex:1;font-size:20px">단계 고르기</b><button class="btn line sq" style="height:44px;width:44px;font-size:24px" data-act="lv-close" aria-label="닫기">×</button></div>
+    ${PLEVELS.filter(Boolean).map(l => l.n <= L
+      ? `<button class="olist${P.lv === l.n ? ' on' : ''}" data-act="lv-pick" data-lv="${l.n}" aria-pressed="${P.lv === l.n}"><b>${l.n}단계 · ${l.name}</b><small>${esc(LV_SAY[l.n])}</small></button>`
+      : `<div class="olist lockd"><b style="display:flex;align-items:center;gap:6px">${LOCK}${l.n}단계 · ${l.name}</b><small>도장 ${lvNeed(l.n) - P.stamps.length}개를 더 모으면 열려요</small></div>`).join('')}
+  </section></div>`;
+}
+
+/* --- 도장판 --- */
+function vStamps() {
+  const rate = P.rate || 10, slots = Math.max(30, Math.ceil((P.stamps.length + 1) / 6) * 6);
+  const th = PACES[P.pace] || PACES.normal, t = tierOf(), next = th[t + 1], b = P.book, r = b.round;
+  const golds = new Set(P.stamps.filter(s => s.g).map(s => s.f[0]));
+  return `${header()}<div class="scroll">
+    <div class="card"><div class="row"><b style="flex:1;font-size:17px">별 지갑</b><span class="muted" style="font-size:14px">별 ${rate}개 = 도장 1개</span></div>
+      <div class="star-row" style="margin-top:8px;flex-wrap:wrap">${range(rate, i => STAR(rate > 10 ? 22 : 28, i < P.wallet ? '#F5B700' : '#E8DCCB')).join('')}</div>
+      <div class="muted" style="font-size:13px;margin-top:6px;line-height:1.5">오늘 받은 별 ${daily().stars}${P.dailyCap ? ' / ' + P.dailyCap : ''}<br>힌트 없이 풀면 ⭐3 · 힌트 1번 ⭐2 · 힌트 2번부터 ⭐1 · 오늘의 퍼즐은 ⭐${TODAY_BONUS} 더</div></div>
+    <div class="card"><div class="row" style="margin-bottom:10px"><b style="flex:1;font-size:17px">${esc(cur().name)}의 도장판</b><span class="pill">${P.stamps.length}개</span></div>
+      <div class="sgrid">${range(slots, i => { const s = P.stamps[i]; return s ? `<button class="stamp${s.g ? ' gold' : ''}" style="transform:rotate(${(i * 37) % 21 - 10}deg)" data-act="stamp-info" data-i="${i}" aria-label="${i + 1}번째 도장, ${esc(friendName(s.f[0], s.f[1]))}">${friendSVG(s.f[0], 40, s.f[1], !!s.g)}</button>` : '<div class="empty"></div>'; }).join('')}</div>
+      <div class="muted" style="font-size:13px;margin-top:10px">${next !== undefined ? `다음 칭호 <b>${TITLES[t + 1].name}</b>까지 도장 ${next - P.stamps.length}개` : '가장 높은 칭호를 받았어요!'}${FRIENDS.some(f => !met(f)) ? ` · 도장 ${FRIENDS.find(f => !met(f)).meet}개가 되면 새 캐릭터 친구를 만나요` : ''}</div></div>
+    <div class="card"><div class="row" style="margin-bottom:8px"><b style="flex:1;font-size:17px">조각 친구 도감</b><span class="muted" style="font-size:13px">${r ? esc(roundName(r).trim()) + ' 친구들 · ' : ''}${b.got.length} / ${PIECES.length}</span></div>
+      <div class="book">${PIECES.map(p => b.got.includes(p.id) ? `<div>${friendSVG(p.id, 44, r, golds.has(p.id))}${esc(p.name)}</div>` : `<div><span class="no" aria-label="아직 못 만난 조각 친구">?</span>${p.n}칸</div>`).join('')}</div>
+      <div class="muted" style="font-size:12px;margin-top:8px">도장을 받을 때마다 아직 못 만난 조각 친구가 찍혀요. 21명을 다 모으면 색이 바뀐 새 친구들이 와요. 가끔 반짝 도장도 나와요.${r ? ` 지금까지 ${r}판을 다 모았어요!` : ''}</div></div>
+    <div class="card"><div class="row"><b style="flex:1;font-size:17px">배지</b><b class="muted">${BADGES.filter(x => P.badges[x.id]).length} / ${BADGES.length}</b></div>
+      <div class="muted" style="font-size:12px;margin:2px 0 6px">흐린 배지를 누르면 얻는 방법이 나와요</div>
+      ${[...new Set(BADGES.map(x => x.group))].map(g => `<div style="font-size:13px;font-weight:800;color:var(--prish);margin:8px 0 4px">${g}</div><div class="bgrid">${BADGES.filter(x => x.group === g).map(x => `<button class="bdg${P.badges[x.id] ? ' on' : ''}" data-act="badge-info" data-id="${x.id}" aria-label="${esc(x.name)} 배지${P.badges[x.id] ? '' : ', 아직 못 얻음'}">${medal(x)}<span>${esc(x.name)}</span></button>`).join('')}</div>`).join('')}</div>
+  </div>${tabs()}`;
+}
+
+/* --- 내 캐릭터 --- */
+function vMe() {
+  const p = cur(), t = tierOf(), th = PACES[P.pace] || PACES.normal, next = th[t + 1];
+  const pct = next === undefined ? 100 : Math.round(100 * (P.stamps.length - th[t]) / (next - th[t]));
+  return `<div class="hd"><button class="btn line sq" style="height:44px;width:44px" data-act="tab" data-v="play" aria-label="퍼즐 놀이로">${BACK}</button><div class="ttl">내 캐릭터</div></div>
+  <div class="scroll">
+    <div class="row">${myAvatar(84, 'happy')}<div><div style="font-size:22px;font-weight:900">${esc(p.name)}의 ${esc(FRIENDS.find(f => f.id === p.animal).name)}</div>
+      <div style="font-size:14px;font-weight:700;color:var(--prish)">${TITLES[t].name} · 도장 ${P.stamps.length}개 · 별 ${P.starsTotal}개 · 퍼즐 ${P.solvedTotal}개</div></div></div>
+    <div class="say" style="font-size:15px">${next === undefined ? '최고 칭호 <b>퍼즐 박사</b>야! 정말 대단해!' : `다음 칭호 <b>${TITLES[t + 1].name}</b>까지 도장 ${next - P.stamps.length}개 남았어. 같이 해 보자!`}
+      <div class="bar8"><i style="width:${pct}%"></i></div></div>
+    <h2>칭호와 소품</h2>
+    ${TITLES.map((ti, i) => `<div class="tier${i === t ? ' cur' : ''}${i > t ? ' lockd' : ''}">${avatarSVG(p.animal, 60, p.bg, 'smile', ti.acc, `${ti.name} 소품`)}
+      <div style="flex:1"><div style="font-size:17px;font-weight:900">${ti.name}</div><div class="muted" style="font-size:13px">${i ? `도장 ${th[i]}개` : '처음'}${i === t ? ' · 지금 여기!' : i > t ? ' · 아직 잠겨 있어요' : ''}</div></div></div>`).join('')}
+    <div class="row"><button class="btn line" style="flex:1" data-act="edit-me">이름·캐릭터 바꾸기</button>${R.profiles.length > 1 ? `<button class="btn line" style="flex:1" data-act="who">다른 사람</button>` : ''}</div>
+  </div>`;
+}
+
+/* --- 사람 고르기 / 만들기 --- */
+function vWho() {
+  return `<div class="scroll" style="justify-content:center">
+    <div class="center" style="gap:6px"><div class="sp-art">${splashArt(22)}</div><div style="font-size:34px;font-weight:900;color:var(--deep)">퍼즐이랑 놀자!</div></div>
+    <div class="big" style="margin-top:6px">누가 퍼즐을 풀까요?</div>
+    <div class="who-grid">${R.profiles.map(p => { const d = loadP(p.id); return `<button class="who-card" data-act="pick" data-id="${p.id}">${avatarSVG(p.animal, 100, p.bg, 'smile', TITLES[tierOf(d)].acc)}<b>${esc(p.name)}</b><small>${TITLES[tierOf(d)].name} · 도장 ${d.stamps.length}개</small></button>`; }).join('')}
+    ${R.profiles.length < MAX_PROFILES ? `<button class="who-card add" data-act="add"><span class="av" style="background:none"><span class="qm" style="background:var(--soft);color:var(--pri);font-size:40px">+</span></span><b style="font-size:18px">새 친구 추가</b><small class="muted">캐릭터를 골라요</small></button>` : ''}</div>
+  </div>`;
+}
+// 같은 주소에 계산이랑 놀자가 있으면 거기서 만든 이름·캐릭터를 불러올 수 있어요
+function calcProfiles() {
+  try { const r = JSON.parse(localStorage.getItem('calc.root') || 'null'); return (r && Array.isArray(r.profiles) ? r.profiles : []).filter(p => p && p.name && BODY[p.animal] && !R.profiles.some(q => q.name === p.name)); } catch (e) { return []; }
+}
+function startEdit(id) {
+  const p = id ? R.profiles.find(x => x.id === id) : null;
+  editId = id; edit = { name: p ? p.name : '', animal: p ? p.animal : 'frog', bg: p ? p.bg : BGS[0][0], startLv: id ? loadP(id).startLv : 1 }; view = 'pedit';
+}
+function vEdit() {
+  const first = !R.profiles.length, ed = editId ? loadP(editId) : null, hasMet = f => !f.meet || (ed && ed.stamps.length >= f.meet);
+  const locked = FRIENDS.filter(f => !hasMet(f)).length, imp = editId ? [] : calcProfiles();
+  return `<div class="hd">${first ? '' : `<button class="btn line sq" style="height:44px;width:44px" data-act="edit-cancel" aria-label="돌아가기">${BACK}</button>`}<div class="ttl">${editId ? '이름·캐릭터 바꾸기' : first ? '반가워요! 친구를 만들어요' : '새 친구 추가'}</div></div>
+  <div class="scroll">
+    ${imp.length ? `<div class="card" style="padding:12px"><b style="font-size:15px">계산이랑 놀자에서 불러오기</b><div class="muted" style="font-size:13px;margin:2px 0 8px">누르면 이름과 캐릭터를 그대로 가져와요</div>
+      <div class="imp">${imp.map((p, k) => `<button data-act="ed-imp" data-k="${k}">${avatarSVG(p.animal, 36, p.bg)}${esc(p.name)}</button>`).join('')}</div></div>` : ''}
+    <div class="card row" style="gap:16px">${avatarSVG(edit.animal, 96, edit.bg, 'happy')}
+      <label class="field" style="flex:1">이름<input id="pname" maxlength="10" value="${esc(edit.name)}" placeholder="예: 지완" autocomplete="off"></label></div>
+    <h2>캐릭터 고르기</h2>
+    <div class="av-grid">${FRIENDS.map(f => hasMet(f) ? `<button class="av${edit.animal === f.id ? ' on' : ''}" data-act="ed-av" data-id="${f.id}" aria-pressed="${edit.animal === f.id}">${avatarSVG(f.id, 60, '#FFF3C4')}${f.name}</button>` : `<div class="av locked"><span class="qm" aria-hidden="true">?</span><span style="font-size:12px">도장 ${f.meet}개</span></div>`).join('')}</div>
+    ${locked ? `<div class="muted" style="font-size:13px">도장을 모으면 새 친구를 고를 수 있어요 (아직 ${locked}명)</div>` : ''}
+    <h2>배경색 고르기</h2>
+    <div class="sw-row">${BGS.map(([c, n]) => `<button class="sw${edit.bg === c ? ' on' : ''}" data-act="ed-bg" data-c="${c}" aria-label="${n}" aria-pressed="${edit.bg === c}"><span style="background:${c}"></span>${n}</button>`).join('')}</div>
+    <h2>어디부터 시작할까요?</h2>
+    <div class="seg">${PLEVELS.filter(Boolean).map(l => `<button class="${edit.startLv === l.n ? 'on' : ''}" data-act="ed-lv" data-lv="${l.n}" aria-pressed="${edit.startLv === l.n}" aria-label="${l.n}단계 ${l.name}">${l.n}단계</button>`).join('')}</div>
+    <div class="say" style="font-size:15px"><b>${edit.startLv}단계</b> · ${PLEVELS[edit.startLv].name}<br><small class="muted">${esc(LV_SAY[edit.startLv])} · 보드게임 조각 퍼즐을 해 봤다면 3단계쯤부터 시작해도 좋아요. 고른 단계보다 쉬운 단계는 언제든 고를 수 있어요</small></div>
+    <button class="btn pri" style="margin-top:8px" data-act="ed-save">${editId ? '저장하기' : '저장하고 시작하기'}</button>
+  </div>`;
+}
+function saveEdit() {
+  const name = (document.getElementById('pname')?.value || '').trim().slice(0, 10);
+  if (!name) { toast('이름을 써 주세요'); document.getElementById('pname')?.focus(); return; }
+  if (editId) { Object.assign(R.profiles.find(x => x.id === editId), { name, animal: edit.animal, bg: edit.bg }); const d = loadP(editId); d.startLv = edit.startLv; d.lv = Math.max(d.lv || 1, edit.startLv); store.set('p.' + editId, d); if (editId === R.current) P = d; }
+  else {
+    const id = 'p' + Date.now().toString(36);
+    R.profiles.push({ id, name, animal: edit.animal, bg: edit.bg }); R.current = id; P = Object.assign(newProfileData(), { startLv: edit.startLv, lv: edit.startLv }); store.set('p.' + id, P);
+  }
+  saveR(); go('play');
+  setTimeout(() => speak(`안녕, ${name}! 같이 퍼즐 놀이 하자!`), 200);
+}
+
+/* --- 부모님 --- */
+let gate = null;
+function vParent() {
+  if (!parentOk) {
+    gate = gate || { a: 12 + Math.floor(Math.random() * 8), b: 3 + Math.floor(Math.random() * 6) };
+    return `${header()}<div class="scroll"><div class="card center" style="margin-top:20px"><b style="font-size:18px">부모님 확인</b>
+      <div class="muted" style="font-size:14px">아래 계산의 답을 넣으면 설정이 열려요</div>
+      <div class="big">${gate.a} × ${gate.b} = ?</div>
+      <label class="field" style="width:100%">답<input id="gate" inputmode="numeric" autocomplete="off"></label>
+      <button class="btn pri" style="width:100%" data-act="gate">열기</button></div></div>${tabs()}`;
+  }
+  const p = cur(), seg = (act, cur2, opts) => `<div class="seg">${opts.map(([v, n]) => `<button class="${String(cur2) === String(v) ? 'on' : ''}" data-act="${act}" data-v="${v}">${n}</button>`).join('')}</div>`;
+  const tg = (act, on, label) => `<button class="toggle${on ? ' on' : ''}" data-act="${act}" role="switch" aria-checked="${on}" aria-label="${label}"></button>`;
+  const imp = calcProfiles();
+  return `${header()}<div class="scroll">${vReport()}<div class="card">
+    <div class="set"><div class="row"><div style="flex:1"><b>읽어 주기</b><br><small>퍼즐 안내와 칭찬을 소리로 읽어 줘요${canSpeak ? '' : ' (이 기기에서는 쓸 수 없어요)'}</small></div>${tg('t-voice', G.voice, '읽어 주기')}</div></div>
+    <div class="set"><div class="row"><div style="flex:1"><b>효과음</b><br><small>조각 돌리기, 착 붙기, 다 채웠을 때 소리</small></div>${tg('t-sfx', G.sfx, '효과음')}</div></div>
+    ${tlSection()}
+    <div class="set"><b>도장 하나에 필요한 별</b><small>퍼즐 하나에 별 1~3개를 받아요 (힌트 없이 ⭐3 · 힌트 1번 ⭐2 · 그 밖에 ⭐1, 오늘의 퍼즐은 ⭐${TODAY_BONUS} 더)</small>
+      ${seg('rate', P.rate || 10, [[5, '별 5개'], [10, '별 10개'], [15, '별 15개']])}</div>
+    <div class="set"><b>하루에 받을 수 있는 별</b><small>너무 오래 하지 않도록 정해요. 별을 다 받아도 퍼즐은 계속 풀 수 있어요</small>
+      ${seg('cap', P.dailyCap, [[15, '15개'], [30, '30개'], [45, '45개'], [0, '제한 없음']])}</div>
+    <div class="set"><b>${esc(p.name)}의 칭호 속도</b><small>도장을 몇 개 모으면 칭호가 바뀔지 정해요. 이미 받은 칭호는 내려가지 않아요.</small>
+      ${seg('pace', P.pace, PACE_NAMES.map(([k, n]) => [k, `${n}<br><small>${PACES[k].slice(1).join('·')}개</small>`]))}</div>
+    <div class="set"><b>시작 단계</b><small>고른 단계부터 시작하고, 도장이 모일수록 다음 단계가 열려요${P.startLv < MAX_LV ? ` (다음 ${P.startLv + 1}단계는 도장 ${lvNeed(P.startLv + 1)}개)` : ''}.</small>
+      ${seg('startlv', P.startLv, PLEVELS.filter(Boolean).map(l => [l.n, String(l.n)]))}<small><b>${P.startLv}단계 · ${PLEVELS[P.startLv].name}</b>부터 시작해요. 지금 ${unlocked()}단계까지 열려 있어요.</small></div>
+    <div class="set"><b>사람</b>
+      ${R.profiles.map(x => `<div class="row">${avatarSVG(x.animal, 40, x.bg)}<span style="flex:1;font-weight:700">${esc(x.name)}${x.id === R.current ? ' (지금)' : ''}</span>
+        <button class="btn line" style="height:44px;font-size:14px" data-act="pp-edit" data-id="${x.id}">바꾸기</button>
+        <button class="btn line" style="height:44px;font-size:14px" data-act="pp-del" data-id="${x.id}">지우기</button></div>`).join('')}
+      <div class="row">${R.profiles.length < MAX_PROFILES ? `<button class="btn soft" style="flex:1;height:48px" data-act="add">새 친구 추가${imp.length ? ' (계산이랑 놀자에서 불러오기)' : ''}</button>` : ''}${R.profiles.length > 1 ? `<button class="btn line" style="flex:1;height:48px" data-act="who">사람 바꾸기</button>` : ''}</div></div>
+    <div class="set"><b>앱으로 설치하기</b><small>설치하면 홈 화면에서 바로 열리고, 인터넷이 없어도 쓸 수 있어요.</small>
+      ${installEvt ? `<button class="btn soft" data-act="install">지금 설치하기</button>` : `<small>크롬: 오른쪽 위 ⋮ 메뉴 → <b>홈 화면에 추가</b> 또는 <b>앱 설치</b><br>아이패드 사파리: 공유 버튼 → <b>홈 화면에 추가</b></small>`}
+      <details><summary>인터넷에 올리는 방법 (GitHub Pages · 무료)</summary><ol>
+        <li>github.com에 로그인하고 오른쪽 위 <b>+</b> → <b>New repository</b>. 이름은 <b>puzzle</b>, <b>Public</b>으로 만들어요.</li>
+        <li><b>Add file → Upload files</b>로 받은 묶음을 푼 파일을 모두 올리고 <b>Commit changes</b>. icons 폴더째 끌어다 놓으면 돼요.</li>
+        <li><b>Settings → Pages</b>에서 Branch <b>main</b>, 폴더 <b>/ (root)</b>를 고르고 <b>Save</b>.</li>
+        <li>1~2분 뒤 <b>https://(아이디).github.io/puzzle/</b>를 태블릿 크롬으로 열고 ⋮ → <b>앱 설치</b>.</li>
+        <li>새 버전은 <b>index.html</b> 하나만 다시 올리면 돼요. 인터넷이 되는 곳에서 앱을 열면 바뀌어요.</li></ol></details></div>
+    <div class="set"><b>기록 관리</b><small>별, 도장, 사람 정보를 파일로 저장하거나 불러와요. 기기를 바꿀 때 써요.</small>
+      <div class="row"><button class="btn line" style="flex:1;height:48px;font-size:15px" data-act="bk-save">기록 파일로 저장</button><button class="btn line" style="flex:1;height:48px;font-size:15px" data-act="bk-load">기록 파일 불러오기</button></div>
+      <input type="file" id="bkfile" accept=".json,application/json" hidden></div>
+    <div class="set"><b>기록 지우기</b><small>${esc(p.name)}의 별, 도장, 칭호를 모두 지워요. 되돌릴 수 없어요.</small><button class="btn line" data-act="reset-all">${esc(p.name)}의 기록 지우기</button></div>
+    <div class="set"><small><span data-ver>${credit()}</span><br>기록은 이 기기 안에만 저장돼요.</small></div>
+  </div></div>${tabs()}`;
+}
+
+/* --- 부모님: 기록 보기 (최근 7일) --- */
+function vReport() {
+  const days = range(7, i => { const d = new Date(); d.setDate(d.getDate() - 6 + i); return { k: dkey(d), w: '일월화수목금토'[d.getDay()] }; });
+  const lg = days.map(x => Object.assign({ w: x.w, n: 0, solo: 0, ms: 0, rot: 0, hint: 0, lv: {} }, P.log[x.k] || {}));
+  const n = lg.reduce((t, x) => t + x.n, 0), solo = lg.reduce((t, x) => t + x.solo, 0), ms = lg.reduce((t, x) => t + x.ms, 0), rot = lg.reduce((t, x) => t + x.rot, 0), hint = lg.reduce((t, x) => t + x.hint, 0);
+  const mins = Math.round(ms / 60e3), time = mins >= 60 ? `${Math.floor(mins / 60)}시간 ${mins % 60}분` : `${mins}분`;
+  const mx = Math.max(1, ...lg.map(x => x.n));
+  const lvs = {}; lg.forEach(x => Object.entries(x.lv).forEach(([L, [t, f]]) => { lvs[L] = lvs[L] || [0, 0]; lvs[L][0] += t; lvs[L][1] += f; }));
+  const stat = (v, t) => `<div style="flex:1;background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 4px;text-align:center"><div style="font-size:22px;font-weight:900">${v}</div><div class="muted" style="font-size:12px">${t}</div></div>`;
+  const hard = Object.entries(lvs).filter(([, [t, f]]) => t >= 3 && f / t < .5).map(([L]) => `${L}단계`);
+  return `<div class="row"><b style="font-size:20px;flex:1">${esc(cur().name)}의 기록</b><span class="muted" style="font-size:13px">최근 7일</span></div>
+    <div class="row" style="gap:8px">${stat(n, '푼 퍼즐')}${stat(n ? Math.round(100 * solo / n) + '%' : '-', '힌트 없이 풂')}${stat(time, '논 시간')}</div>
+    <div class="card" style="padding:12px"><b>날짜별 푼 퍼즐</b>
+      <div style="display:flex;align-items:flex-end;gap:4px;height:120px;margin-top:8px" role="img" aria-label="날짜별 푼 퍼즐 ${lg.map(x => x.w + ' ' + x.n).join(', ')}">${lg.map(x => `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><span class="muted" style="font-size:11px">${x.n}</span><div style="width:22px;height:${Math.max(3, Math.round(x.n / mx * 80))}px;background:${x.n ? 'var(--pri)' : 'var(--lock)'};border-radius:6px 6px 2px 2px"></div><b style="font-size:12px">${x.w}</b></div>`).join('')}</div></div>
+    <div class="card" style="padding:12px;display:flex;flex-direction:column;gap:8px"><b>단계별 힌트 없이 푼 비율</b>
+      ${Object.keys(lvs).length ? Object.entries(lvs).sort((x, y) => x[0] - y[0]).map(([L, [t, f]]) => { const pc = Math.round(100 * f / t); return `<div class="row" style="gap:8px;font-size:14px"><span style="width:120px;flex:none">${L}단계 <span class="muted">(${t}개)</span></span><div style="flex:1;height:12px;background:var(--lock);border-radius:6px;overflow:hidden"><div style="width:${pc}%;height:100%;background:${pc >= 70 ? '#4CAF50' : 'var(--pri)'}"></div></div><b style="width:42px;text-align:right">${pc}%</b></div>`; }).join('') : '<span class="muted" style="font-size:14px">아직 푼 퍼즐이 없어요</span>'}</div>
+    <div class="say" style="background:var(--soft);font-size:14px;line-height:1.6"><b style="color:var(--ink)">살펴볼 점</b><br>
+      퍼즐 하나에 조각을 평균 <b>${n ? (rot / n).toFixed(1) : '-'}번</b> 돌렸고, 힌트는 모두 <b>${hint}번</b> 썼어요.${n >= 5 && rot / n > 8 ? ' 돌려 보며 맞추는 편이에요. 놓기 전에 "어느 쪽으로 돌리면 될까?" 하고 먼저 말해 보게 하면 머릿속으로 돌려 보는 연습이 돼요.' : ''}
+      ${hard.length ? `<br>${hard.join(', ')}에서 힌트를 자주 썼어요. 한 단계 낮춰 자신감을 쌓아도 좋아요.` : ''}
+      <br><span class="muted">돌린 횟수는 아이 별에 들어가지 않아요. 여기서만 보여요.</span></div>
+    <h2>설정</h2>`;
+}
+
+/* --- 기록 파일 --- */
+const BACKUP_APP = 'puzzle-play-record';
+function backupSave() {
+  const data = {};
+  try { for (let k = 0; k < localStorage.length; k++) { const key = localStorage.key(k); if (key && key.startsWith('puzzle.')) data[key] = localStorage.getItem(key); } } catch (e) {}
+  const blob = new Blob([JSON.stringify({ app: BACKUP_APP, v: 1, at: new Date().toISOString(), data })], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `퍼즐이랑놀자_기록_${today()}.json`;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  toast('기록 파일을 저장했어요. 다운로드 폴더를 확인해 주세요.', 3500);
+}
+function backupLoad(file) {
+  const rd = new FileReader();
+  rd.onload = () => {
+    let o = null; try { o = JSON.parse(rd.result); } catch (e) {}
+    const ok = o && o.app === BACKUP_APP && o.data && typeof o.data === 'object' && Object.keys(o.data).every(k => k.startsWith('puzzle.') && typeof o.data[k] === 'string');
+    if (!ok || !o.data['puzzle.root']) { toast('퍼즐이랑 놀자 기록 파일이 아니에요'); return; }
+    if (!confirm('지금 기기의 퍼즐 기록을 이 파일의 기록으로 바꿀까요?')) return;
+    try {
+      Object.keys(localStorage).filter(k => k.startsWith('puzzle.')).forEach(k => localStorage.removeItem(k));
+      Object.entries(o.data).forEach(([k, v]) => localStorage.setItem(k, v));
+    } catch (e) { toast('불러오지 못했어요. 저장 공간을 확인해 주세요.'); return; }
+    location.reload();
+  };
+  rd.readAsText(file);
+}
+
+/* ========== 누르기 처리 ========== */
+app.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
+  const act = el.dataset.act, d = el.dataset;
+  if (el.classList.contains('dim') && e.target !== el) return;
+  const A = {
+    tab: () => { lvOpen = false; go(d.v); },
+    me: () => go('me'),
+    say: () => { if (GM) speak(GM.mode === 'today' ? `오늘의 퍼즐이에요. ${LV_SAY[GM.pz.lv]}` : LV_SAY[GM.pz.lv], true); },
+    hint: () => useHint(),
+    flip: () => flipPiece(),
+    reset: () => { if (!GM || GM.won) return; GM.ps.forEach(p => { p.x = p.y = null; }); GM.hint = null; GM.sel = null; SFX.tap(); saveP(); drawPlay(); },
+    newpz: () => { if (!GM || GM.won) return; P.cur = newGame(P.lv, Math.random, 'play'); saveP(); render(); speak(LV_SAY[P.lv]); },
+    'lv-open': () => { lvOpen = true; render(); },
+    'lv-close': () => { lvOpen = false; render(); },
+    'lv-pick': () => { lvOpen = false; const lv = Number(d.lv); if (lv !== P.lv) { P.lv = lv; P.cur = null; saveP(); } render(); speak(LV_SAY[lv]); },
+    'stamp-info': () => { const s = P.stamps[d.i]; toast(`${Number(d.i) + 1}번째 도장 · ${esc(friendName(s.f[0], s.f[1]))}${s.g ? ' (반짝!)' : ''} · ${s.d} · ${esc(s.e)}`); },
+    'badge-info': () => { const b = BADGES.find(x => x.id === d.id); toast(P.badges[b.id] ? `<b>${esc(b.name)}</b> · ${b.desc} (${P.badges[b.id]})` : `<b>${esc(b.name)}</b> 얻는 방법: ${b.desc}`, 3400); },
+    who: () => go('who'),
+    pick: () => { R.current = d.id; saveR(); P = loadP(d.id); GM = null; go('play'); setTimeout(() => speak(`안녕, ${cur().name}!`), 150); },
+    add: () => { startEdit(null); render(); },
+    'edit-me': () => { startEdit(R.current); render(); },
+    'edit-cancel': () => go(R.profiles.length ? 'play' : 'pedit'),
+    'ed-av': () => { edit.name = document.getElementById('pname').value; edit.animal = d.id; render(); },
+    'ed-lv': () => { edit.name = document.getElementById('pname').value; edit.startLv = Number(d.lv); render(); },
+    'ed-bg': () => { edit.name = document.getElementById('pname').value; edit.bg = d.c; render(); },
+    'ed-imp': () => { const p = calcProfiles()[d.k]; if (!p) return; edit.name = p.name; edit.animal = p.animal; edit.bg = p.bg || BGS[0][0]; render(); toast(`${esc(p.name)}의 이름과 캐릭터를 가져왔어요. 시작 단계를 고르고 저장해요`); },
+    'ed-save': () => saveEdit(),
+    gate: () => { if (Number(document.getElementById('gate').value) === gate.a * gate.b) { parentOk = true; gate = null; render(); } else { SFX.bad(); toast('답이 맞지 않아요'); } },
+    't-voice': () => { G.voice = !G.voice; store.set('global', G); if (!G.voice) hush(); render(); },
+    't-sfx': () => { G.sfx = !G.sfx; store.set('global', G); render(); },
+    'off-ask': () => { offStep = 'ask'; render(); },
+    'tl-on': () => { P.tlOn = !P.tlOn; tlReset(); render(); },
+    'tl-min': () => { P.tlMin = +d.tlm; saveP(); tlDialPaint(); },
+    'tl-mode': () => { P.tlMode = d.v; saveP(); render(); },
+    'tl-more': () => { const r = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1)); tlGate = { a: r(13, 29), b: r(3, 9) }; render(); setTimeout(() => document.getElementById('tlGateIn')?.focus(), 50); },
+    'tl-gate-no': () => { tlGate = null; render(); },
+    'tl-gate-ok': () => {
+      if (Number(document.getElementById('tlGateIn').value) !== tlGate.a * tlGate.b) { SFX.bad(); toast('답이 맞지 않아요'); return; }
+      P.tlRun.extra += 10 * 60e3; P.tlRun.told = false; saveP(); tlGate = null; tlUpOpen = false; render(); toast('10분 더 놀 수 있어요');
+    },
+    'off-close': () => { offStep = ''; render(); },
+    'off-go': () => offApp(),
+    'orient-pick': () => { orientOpen = true; render(); },
+    'orient-close': () => { orientOpen = false; render(); },
+    orient: () => { orientPaused = false; G.orient = d.v; store.set('global', G); orientOpen = false; orientLocked = ''; const run = applyOrient(); render(); run.then(ok => { if (ok) toast(`화면 방향: ${ORIENT_NAME[G.orient]}`); }); },
+    pace: () => { P.pace = d.v; P.titleMax = Math.max(P.titleMax || 0, tierOf()); saveP(); render(); },
+    cap: () => { P.dailyCap = Number(d.v); saveP(); render(); },
+    rate: () => { P.rate = Number(d.v); while (P.wallet >= P.rate) P.wallet -= P.rate; saveP(); render(); },
+    startlv: () => { P.startLv = Number(d.v); P.lv = Math.max(P.lv || 1, P.startLv); P.cur = null; saveP(); render(); },
+    'pp-edit': () => { if (d.id !== R.current) { R.current = d.id; saveR(); P = loadP(d.id); } startEdit(d.id); render(); },
+    'pp-del': () => {
+      const x = R.profiles.find(p => p.id === d.id);
+      if (!confirm(`${x.name}${josa(x.name, '을')} 지울까요? 별과 도장도 모두 지워져요.`)) return;
+      R.profiles = R.profiles.filter(p => p.id !== d.id); store.del('p.' + d.id);
+      if (R.current === d.id) { R.current = R.profiles[0]?.id || null; P = R.current ? loadP(R.current) : null; }
+      saveR(); render();
+    },
+    'reset-all': () => { if (!confirm(`${cur().name}의 별, 도장, 칭호를 모두 지울까요?`)) return; const keep = { pace: P.pace, dailyCap: P.dailyCap, rate: P.rate, startLv: P.startLv, lv: P.startLv, tlOn: P.tlOn, tlMin: P.tlMin, tlMode: P.tlMode }; P = Object.assign(newProfileData(), keep); saveP(); toast('기록을 지웠어요'); render(); },
+    'bk-save': () => backupSave(),
+    'bk-load': () => { const f = document.getElementById('bkfile'); f.value = ''; f.onchange = () => { if (f.files[0]) backupLoad(f.files[0]); }; f.click(); },
+    install: () => { installEvt.prompt(); installEvt = null; render(); },
+  };
+  (A[act] || (() => {}))();
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (lvOpen) { lvOpen = false; render(); } else if (orientOpen) { orientOpen = false; render(); } else if (offStep) { offStep = ''; render(); }
+});
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; if (view === 'parent') render(); });
+
+/* ========== 놀이 시간 정하기 (계산이랑 놀자와 같은 타이머) ==========
+   앱을 끄고 30분 안에 다시 켜면 이어서 재고, 그보다 오래 쉬면 새로 잼.
+   화면이 꺼져 있거나 다른 앱을 보는 동안에는 재지 않음. 퍼즐을 반쯤 채웠으면 다 채울 때까지(최대 3분) 기다려 줌 */
+const TL_GAP = 30 * 60e3;
+let tlUpOpen = false, tlGate = null;
+const tlLeft = () => P.tlMin * 60e3 + (P.tlRun ? P.tlRun.extra - P.tlRun.used : 0);
+function tlReset() { P.tlRun = { used: 0, extra: 0, at: Date.now(), told: false }; saveP(); }
+function tlFace(min, size, nums = true) {
+  const Pt = (r, m) => { const a = m / 60 * 2 * Math.PI; return [150 + r * Math.sin(a), 150 - r * Math.cos(a)]; };
+  const [x, y] = Pt(112, min);
+  let s = `<svg width="${size}" height="${size}" viewBox="0 0 300 300" aria-hidden="true"><rect x="4" y="4" width="292" height="292" rx="46" fill="#F4F4F2" stroke="#CFD3D8" stroke-width="5"/><circle cx="150" cy="150" r="128" fill="#fff"/>`;
+  if (min >= 60) s += '<circle cx="150" cy="150" r="112" fill="#E0362C"/>';
+  else if (min > 0) s += `<path d="M150 150 L150 38 A112 112 0 ${min > 30 ? 1 : 0} 1 ${x.toFixed(1)} ${y.toFixed(1)} Z" fill="#E0362C"/>`;
+  if (nums) {
+    for (let i = 0; i < 60; i++) { const big = i % 5 === 0, [x1, y1] = Pt(big ? 114 : 120, i), [x2, y2] = Pt(127, i); s += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#1F2A37" stroke-width="${big ? 3 : 1.3}"/>`; }
+    for (let m = 0; m < 60; m += 5) { const [nx, ny] = Pt(100, m); s += `<text x="${nx.toFixed(1)}" y="${(ny + 6).toFixed(1)}" text-anchor="middle" font-size="17" font-weight="900" fill="${m && m < min ? '#fff' : '#1F2A37'}">${m}</text>`; }
+    s += `<circle cx="150" cy="150" r="26" fill="#fff" stroke="#BFC5CC" stroke-width="3"/><rect x="146" y="128" width="8" height="44" rx="4" fill="#BFC5CC" transform="rotate(${min * 6} 150 150)"/>`;
+  } else s += '<circle cx="150" cy="150" r="20" fill="#fff" stroke="#BFC5CC" stroke-width="8"/>';
+  return s + '</svg>';
+}
+function tlMiniHTML() {
+  const left = Math.max(0, tlLeft()), m = Math.ceil(left / 60e3);
+  return `${tlFace(Math.min(60, left / 60e3), 26, false)}<span>${left > 0 ? `${m}분` : '끝'}</span>`;
+}
+function tlDialPaint() {
+  const d = document.getElementById('tlDial'); if (!d) return;
+  const m = P.tlMin;
+  d.innerHTML = tlFace(m, 220); d.setAttribute('aria-valuenow', m); d.setAttribute('aria-valuetext', `${m}분`);
+  const t = document.getElementById('tlMinTx'); if (t) t.textContent = `${m}분`;
+  document.querySelectorAll('[data-tlm]').forEach(b => b.classList.toggle('on', +b.dataset.tlm === m));
+}
+function tlSection() {
+  const m = P.tlMin, sw = !!P.tlOn;
+  return `<div class="set"><div class="row"><div style="flex:1"><b>한 번에 놀 시간 정하기</b><br><small>정한 시간이 지나면 '오늘은 여기까지' 창이 나와요. 앱을 끄고 30분 안에 다시 켜면 이어서 재요.</small></div><button class="toggle${sw ? ' on' : ''}" data-act="tl-on" role="switch" aria-checked="${sw}" aria-label="한 번에 놀 시간 정하기"></button></div>
+    <div class="tlbody${sw ? '' : ' off'}">
+      <div id="tlDial" class="tldial" role="slider" tabindex="0" aria-label="한 번에 놀 시간" aria-valuemin="5" aria-valuemax="60" aria-valuenow="${m}" aria-valuetext="${m}분">${tlFace(m, 220)}</div>
+      <div class="tlinfo"><div class="tlbig">한 번에 <b id="tlMinTx">${m}분</b></div>
+        <small>빨간 판을 손가락으로 돌려서 정해요. 5분씩 맞춰져요 (5분 ~ 60분).</small>
+        <div class="tlchips">${[15, 30, 45, 60].map(v => `<button class="${v === m ? 'on' : ''}" data-act="tl-min" data-tlm="${v}">${v}분</button>`).join('')}</div></div>
+      <div class="tlmode"><b>시간이 다 되면</b><small>퍼즐을 채우는 중이면 다 채울 때까지 조금 기다려 줘요</small>
+        <div class="seg">${[['tell', '알려 주기만'], ['rest', '쉬게 하기']].map(([k, v]) => `<button class="${P.tlMode === k ? 'on' : ''}" data-act="tl-mode" data-v="${k}">${v}</button>`).join('')}</div></div>
+    </div></div>`;
+}
+function tlSetAngle(ev) {
+  const d = document.getElementById('tlDial'), r = d.getBoundingClientRect();
+  const a = Math.atan2(ev.clientX - (r.left + r.width / 2), -(ev.clientY - (r.top + r.height / 2)));
+  let m = Math.round(((a + 2 * Math.PI) % (2 * Math.PI)) / (2 * Math.PI) * 12) * 5;
+  const prev = P.tlMin;
+  if (m === 0 || m === 60) m = prev >= 30 ? 60 : 5;
+  if (prev >= 50 && m <= 10) m = 60;
+  if (prev <= 10 && m >= 50) m = 5;
+  m = Math.max(5, Math.min(60, m));
+  if (m !== prev) { P.tlMin = m; tlDialPaint(); SFX.tap(); }
+}
+app.addEventListener('pointerdown', e => {
+  const d = e.target.closest && e.target.closest('#tlDial'); if (!d) return;
+  e.preventDefault(); try { d.setPointerCapture(e.pointerId); } catch (x) {}
+  tlSetAngle(e);
+  const mv = ev => tlSetAngle(ev);
+  const up = () => { d.removeEventListener('pointermove', mv); d.removeEventListener('pointerup', up); d.removeEventListener('pointercancel', up); saveP(); };
+  d.addEventListener('pointermove', mv); d.addEventListener('pointerup', up); d.addEventListener('pointercancel', up);
+});
+document.addEventListener('keydown', e => {
+  if (!document.activeElement || document.activeElement.id !== 'tlDial') return;
+  const k = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5 }[e.key]; if (!k) return;
+  e.preventDefault(); P.tlMin = Math.max(5, Math.min(60, P.tlMin + k)); saveP(); tlDialPaint();
+});
+function vTlUp() {
+  const g = tlGate;
+  const body = g
+    ? `<b style="font-size:20px">부모님 확인</b><div class="muted">10분 더 하려면 아래 곱셈의 답을 넣어 주세요.</div><div class="big">${g.a} × ${g.b} = ?</div>
+       <label class="field">답<input id="tlGateIn" inputmode="numeric" autocomplete="off"></label>
+       <div class="row"><button class="btn line" style="flex:1" data-act="tl-gate-no">돌아가기</button><button class="btn pri" style="flex:1" data-act="tl-gate-ok">10분 더</button></div>`
+    : `<div style="display:flex;justify-content:center">${tlFace(0, 110, false)}</div><b style="font-size:24px;text-align:center">오늘은 여기까지!</b>
+       <div class="muted" style="text-align:center;line-height:1.6">${P.tlMin}분 동안 열심히 했어요.<br>별과 도장은 저장돼 있어요. 다음에 또 만나요.</div>
+       <div class="row"><button class="btn line" style="flex:1" data-act="tl-more">부모님: 10분 더</button><button class="btn pri" style="flex:1" data-act="off-go">${POWER_SVG}끄기</button></div>`;
+  return `<div class="dim tlup"><section class="sheet anim" role="alertdialog" aria-modal="true" aria-label="놀이 시간 끝" style="max-width:480px">${body}</section></div>`;
+}
+let logLast = performance.now(), logSaved = 0;
+setInterval(() => { const now = performance.now(), dt = Math.min(now - logLast, 3000); logLast = now; if (!P || document.hidden) return; dayLog().ms += dt; if (now - logSaved > 15000) { logSaved = now; saveP(); } }, 1000);
+let tlLast = performance.now(), tlSaved = 0;
+// 퍼즐을 채우는 중인지 (조각을 하나라도 놓았고 아직 다 못 채움)
+const midPuzzle = () => GM && !GM.won && (view === 'play' || view === 'today') && GM.ps.some(p => p.x != null) && -tlLeft() < 3 * 60e3;
+setInterval(() => {
+  const now = performance.now(), dt = Math.min(now - tlLast, 3000); tlLast = now;
+  if (!P || !P.tlOn) return;
+  if (!P.tlRun || Date.now() - P.tlRun.at > TL_GAP) tlReset();
+  if (document.hidden) return;
+  const r = P.tlRun; r.used += dt; r.at = Date.now();
+  if (now - tlSaved > 15000) { tlSaved = now; saveP(); }
+  const el = document.getElementById('tlMini'); if (el) el.innerHTML = tlMiniHTML();
+  if (tlLeft() > 0 || midPuzzle() || view === 'reward' || tlUpOpen || DR) return;
+  if (P.tlMode === 'tell') { if (!r.told) { r.told = true; saveP(); hush(); toast(`놀이 시간이 다 됐어요. ${P.tlMin}분 동안 열심히 했어요. 이제 쉬어 볼까요?`, 6000); } return; }
+  hush(); lvOpen = false; orientOpen = false; offStep = ''; tlUpOpen = true; saveP(); render();
+}, 1000);
+
+/* ========== 화면 방향 고정 (계산이랑 놀자와 같은 방식, 머리줄 버튼에서 고름) ========== */
+let orientMine = false, orientLocked = '';
+const isApp = () => { try { return ['fullscreen', 'standalone', 'minimal-ui'].some(m => matchMedia(`(display-mode: ${m})`).matches); } catch (e) { return false; } };
+function vOrient() {
+  return `<div class="dim" data-act="orient-close"><section class="sheet anim" role="dialog" aria-modal="true" aria-label="화면 방향" style="max-width:480px">
+    <div class="row"><b style="flex:1;font-size:20px">화면 방향</b><button class="btn line sq" style="height:44px;width:44px;font-size:24px" data-act="orient-close" aria-label="닫기">×</button></div>
+    ${ORIENTS.map(([k, n, t]) => `<button class="olist${G.orient === k ? ' on' : ''}" data-act="orient" data-v="${k}" aria-pressed="${G.orient === k}"><b>${n}</b><small>${t}</small></button>`).join('')}
+    <small class="muted" style="line-height:1.5">홈 화면에 설치한 앱에서는 바로 고정돼요. 인터넷 창으로 열면 전체 화면으로 바뀌면서 고정돼요.</small>
+  </section></div>`;
+}
+async function applyOrient(quiet) {
+  const o = G.orient, so = screen.orientation;
+  if (o === 'auto') {
+    try { so && so.unlock && so.unlock(); } catch (e) {}
+    if (orientMine && document.fullscreenElement) { try { await document.exitFullscreen(); } catch (e) {} }
+    orientMine = false; orientLocked = ''; return true;
+  }
+  try {
+    if (!so || !so.lock) throw new Error('방향 고정 기능 없음');
+    const goFull = async () => { if (!document.fullscreenElement && document.documentElement.requestFullscreen) { await document.documentElement.requestFullscreen({ navigationUI: 'hide' }); orientMine = true; } };
+    // 안드로이드 크롬은 전체 화면일 때만 방향 고정을 허락함
+    if (!isApp()) await goFull();
+    try { await so.lock(o); }
+    catch (e1) { if (document.fullscreenElement) throw e1; await goFull(); await so.lock(o); }
+    orientLocked = o;
+    return true;
+  } catch (e) {
+    if (quiet) return false;
+    if (orientMine && document.fullscreenElement) { try { await document.exitFullscreen(); } catch (e2) {} }
+    orientMine = false; orientLocked = ''; G.orient = 'auto'; store.set('global', G); render();
+    toast('이 브라우저에서는 화면 방향 고정이 안 돼서 <b>자동</b>으로 돌려 두었어요. 크롬으로 열거나, 태블릿 빠른 설정에서 <b>자동 회전</b>을 끄면 지금 방향 그대로 고정돼요.', 5000);
+    return false;
+  }
+}
+let orientPaused = false;
+const orientWanted = () => G.orient !== 'auto' && !orientPaused && !(orientLocked === G.orient && (isApp() || document.fullscreenElement));
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) { orientLocked = ''; orientMine = false; } });
+document.addEventListener('click', e => {
+  if (e.target.closest && e.target.closest('[data-act="orient"]')) return;
+  if (orientWanted()) applyOrient();
+}, true);
+/* 끄기: 웹 앱은 스스로 창을 닫지 못하는 경우가 많아서, 전체 화면을 닫고 창 닫기를 시도한 뒤 안 닫히면 나가는 방법을 알려 줌 */
+function vOff() {
+  const guide = `<ul style="margin:0;padding-left:20px;line-height:1.7;font-size:16px"><li>화면 <b>맨 아래에서 위로 쓸어 올리면</b> 홈 화면으로 나가요 (또는 <b>홈 버튼</b>)</li><li>완전히 닫으려면 <b>최근 앱</b>에서 ${isApp() ? '퍼즐이랑 놀자를' : '크롬을'} 위로 밀어요</li></ul>`;
+  const body = offStep === 'ask'
+    ? `<b style="font-size:20px">그만할까요?</b><div class="muted">별과 도장, 하던 퍼즐은 저장돼 있어요.</div><div class="row"><button class="btn line" style="flex:1" data-act="off-close">계속하기</button><button class="btn pri" style="flex:1" data-act="off-go">${POWER_SVG}끄기</button></div>`
+    : `<b style="font-size:20px">${isApp() ? '이렇게 끄면 돼요' : '전체 화면을 닫았어요'}</b><div class="muted">${isApp() ? '별과 도장은 저장돼 있어요.' : '주소창이 다시 보여요. 이렇게 나가면 돼요.'}</div>${guide}<button class="btn pri" data-act="off-close">확인</button>`;
+  return `<div class="dim" data-act="off-close"><section class="sheet anim" role="dialog" aria-modal="true" aria-label="끄기" style="max-width:480px">${body}</section></div>`;
+}
+function offApp() {
+  hush(); saveP();
+  const done = () => { try { window.close(); } catch (e) {} setTimeout(() => { offStep = 'guide'; tlUpOpen = false; render(); }, 300); };
+  if (isApp()) { done(); return; }
+  orientPaused = true;
+  if (document.fullscreenElement) document.exitFullscreen().then(done, done); else done();
+}
+
+/* ========== 시작 화면 · 버전 ==========
+   버전 = GitHub에 올라간 시각. 열 때 index.html의 올라간 시각(Last-Modified)을 읽어 vYY.MM.DD.HH.MM(한국 시각)으로 보여 줌 */
+let shownVer = store.get('ver', VERSION);
+const credit = () => `${shownVer} · 만든이 kkakvibe`;
+function fmtVer(d) {
+  if (isNaN(d)) return '';
+  const p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', year: '2-digit', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(d).forEach(x => { p[x.type] = x.value; });
+  return `v${p.year}.${p.month}.${p.day}.${p.hour === '24' ? '00' : p.hour}.${p.minute}`;
+}
+async function checkVer() {
+  if (!/^https?:$/.test(location.protocol)) return;
+  try {
+    const r = await fetch('index.html', { method: 'HEAD', cache: 'no-store' }); // HEAD는 서비스워커 저장본을 거치지 않음
+    const v = fmtVer(new Date(r.headers.get('last-modified')));
+    if (r.ok && v && v !== shownVer) { shownVer = v; store.set('ver', v); document.querySelectorAll('[data-ver]').forEach(e => { e.textContent = credit(); }); }
+  } catch (e) { /* 인터넷이 없으면 마지막 값 그대로 */ }
+}
+// 시작 화면 그림: 조각 넷이 맞물린 작은 퍼즐판
+function splashArt(u) {
+  const pcs = [['L4', 0, 0, 0, 0], ['O4', 0, 0, 1, 0], ['v3', 2, 0, 3, 0], ['T4', 2, 0, 2, 1]];
+  return `<svg width="${5 * u}" height="${3 * u}" viewBox="0 0 5 3.07" aria-hidden="true">${pcs.map(([t, r, f, x, y]) => { const cs = shapeOf(t, r, f), c = PIECE[t].color, fc = cs[PIECE[t].face]; return `<g transform="translate(${x} ${y})"><g fill="${shade(c, .66)}" transform="translate(0 .07)">${pieceShapes(cs)}</g><g fill="${c}">${pieceShapes(cs)}</g>${faceAt(fc[0], fc[1])}</g>`; }).join('')}</svg>`;
+}
+function startSplash() {
+  const needTap = !isApp() && G.orient !== 'auto' && !document.fullscreenElement && /^https?:$/.test(location.protocol);
+  if (isApp() && G.orient !== 'auto') applyOrient(true);
+  const el = document.createElement('div');
+  el.className = 'splash';
+  el.innerHTML = `<div class="sp-in"><div class="sp-art">${splashArt(40)}</div><h1>퍼즐이랑 놀자!</h1>${needTap ? `<span class="sp-go">시작하기</span><small>누르면 전체 화면으로 열리고 ${ORIENT_NAME[G.orient]}돼요</small>` : '<span class="sp-dots"><i></i><i></i><i></i></span>'}</div><div class="sp-ver" data-ver>${credit()}</div>`;
+  const close = () => { el.remove(); if (GM && (view === 'play' || view === 'today')) drawPlay(); };
+  el.addEventListener('click', close);
+  if (needTap) {
+    el.setAttribute('role', 'button'); el.tabIndex = 0; el.setAttribute('aria-label', '시작하기');
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); } });
+    document.body.appendChild(el);
+    setTimeout(() => { try { el.focus({ preventScroll: true }); } catch (e) {} }, 0);
+  } else {
+    el.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(el);
+    setTimeout(close, 1000);
+  }
+}
+
+/* ========== 태블릿 세로: 휴대폰과 같은 비율로 화면 전체를 키움 ========== */
+function fitScreen() {
+  const W = innerWidth, H = innerHeight, de = document.documentElement;
+  let z = Math.min(W / 420, H / 860);
+  if (z < 1.15 || (W > H && W >= 760)) z = 1;
+  de.style.zoom = z === 1 ? '' : String(z);
+  de.style.setProperty('--W', z === 1 ? '100vw' : `${W / z}px`);
+  de.style.setProperty('--H', z === 1 ? '100dvh' : `${H / z}px`);
+}
+fitScreen();
+let rsT = null;
+addEventListener('resize', () => { fitScreen(); clearTimeout(rsT); rsT = setTimeout(() => { if (GM && !DR && (view === 'play' || view === 'today')) drawPlay(); }, 120); });
+// 다른 앱을 보다 돌아오면 날짜가 바뀌었을 수 있어서 오늘의 퍼즐 점을 다시 그림
+document.addEventListener('visibilitychange', () => { if (!document.hidden && P && !DR && view !== 'pedit') render(); });
+
+/* ========== 시작 ========== */
+if (R.profiles.length > 1) view = 'who';
+render();
+startSplash();
+checkVer();
+if (location.protocol === 'https:' && 'serviceWorker' in navigator) {
+  try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
+}
+
+</script>
+</body>
+</html>
