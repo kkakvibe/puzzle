@@ -76,7 +76,7 @@ h2{font-size:17px;margin:4px 0 0}
 .lvpick{display:flex;align-items:center;gap:6px;flex:none;height:48px;padding:0 12px;border-radius:14px;background:var(--deep);color:#FFD54A;font-weight:900;font-size:16px;box-shadow:0 3px 0 #3A2412}
 .lvpick small{color:#F1DEC8;font-weight:700;font-size:13px}
 .lvpick.td{background:#E0702A;color:#fff;box-shadow:0 3px 0 var(--prish)}
-.ask{flex:1;min-width:0;font-size:16px;font-weight:700;line-height:1.35;color:var(--deep)}
+.ask{flex:1;min-width:0;font-size:16px;font-weight:700;line-height:1.35;color:var(--deep);word-break:keep-all}
 .spk{width:48px;height:48px;border-radius:14px;background:var(--btn);color:#3D2E00;box-shadow:0 3px 0 var(--btnsh);display:flex;align-items:center;justify-content:center;flex:none}
 .play{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:12px;position:relative}
 .bw{flex:1 1 0;min-height:150px;display:grid;place-items:center;border-radius:20px;border:8px solid var(--woodd);
@@ -118,6 +118,7 @@ h2{font-size:17px;margin:4px 0 0}
 .rlist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .rlist button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 2px;border-radius:16px;background:#fff;border:2px solid var(--line)}
 .rlist button.on{border-color:var(--pri)}.rlist small{font-size:12px;font-weight:700;color:var(--muted)}.rlist .dots{margin:0}
+.stuck{gap:12px;padding:8px 0 4px;border-top:1.5px solid var(--line)}.stuck .pic{width:48px;display:grid;place-items:center}.stuck .dots{margin:0}
 .rlist .pic{height:60px;display:grid;place-items:center}
 .tools .btn small{font-size:13px;font-weight:800;opacity:.8}
 .hintn{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:11px;background:#fff;color:var(--prish);font-size:13px;font-weight:900;padding:0 5px}
@@ -147,8 +148,41 @@ h2{font-size:17px;margin:4px 0 0}
 .book .no{width:44px;height:44px;border-radius:50%;background:var(--lock);display:flex;align-items:center;justify-content:center;font-weight:900;color:#A39C86;font-size:18px}
 .bgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .bdg{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 2px 6px;border-radius:12px}
-.bdg span{font-size:11.5px;font-weight:700;text-align:center;line-height:1.2;color:var(--muted)}.bdg.on span{color:var(--ink)}.bdg:not(.on){opacity:.6}
-.reward{background:var(--deep);margin:calc(-1 * max(12px,env(safe-area-inset-top))) -16px 0;padding:28px 18px 18px;flex:1;display:flex;flex-direction:column;align-items:center;gap:14px;color:#fff}
+.bdg span{font-size:12px;font-weight:700;text-align:center;line-height:1.2;color:var(--muted)}.bdg.on span{color:var(--ink)}.bdg:not(.on){opacity:.6}
+.bdg{position:relative}.bdg small{font-size:12px;color:var(--muted)}.bdg.on small{color:var(--prish);font-weight:800}
+.badge-list .bdg:not(.on){opacity:1}.badge-list .bdg:not(.on) svg{opacity:.7}
+.new-tag{position:absolute;right:0;top:0;z-index:1;color:#fff;background:#CE4035;border-radius:8px;font:800 10px/16px sans-serif;padding:0 4px}
+.badge-list .bar8{background:var(--lock)}
+.almost{background:var(--soft);padding:12px;border-radius:16px;margin:12px 0}
+.almost button{width:100%;min-height:44px;display:flex;align-items:center;justify-content:space-between;font-weight:700;color:var(--prish)}.almost em{font-style:normal}
+.award-strip{display:flex;flex:none;align-items:center;justify-content:center;gap:9px;width:100%;padding:5px 10px;min-height:54px;border-radius:16px;border:2px solid var(--btn);background:#FFF9DE;color:var(--ink);font-size:18px}
+.award-strip span{font-weight:800;color:var(--prish);font-size:16px}
+.badge-detail{width:min(92%,380px);max-height:80%;overflow:auto;color:var(--ink);background:#fff;border:3px solid var(--pri);border-radius:22px;padding:20px}
+.badge-detail::backdrop{background:rgba(60,35,15,.55)}
+.badge-detail .btn,.badge-detail .say{width:100%}.badge-detail .say{text-align:center;font-size:16px}
+.award-list{padding:0 12px 12px}.award-list>.row{position:sticky;top:0;z-index:1;background:#fff;padding:12px 4px 8px;font-size:20px}.award-list>.row b{flex:1}.award-list>.row .btn{width:auto;height:46px;font-size:16px}
+.earned button{display:flex;align-items:center;gap:12px;width:100%;padding:7px 5px;text-align:left;font-weight:700;font-size:17px}.earned svg{flex:none}
+.pin-row,.closet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
+.pin-row .bdg,.empty-pin,.closet-item{min-width:0;min-height:88px;border:2px solid var(--line);border-radius:14px;justify-content:center}
+.empty-pin{font-size:26px;border-style:dashed;color:var(--pri)}
+.closet-item{display:flex;align-items:center;flex-direction:column;gap:4px;padding:6px 2px;font-size:13px;word-break:keep-all}.closet-item small{font-size:12px;color:var(--muted)}
+.closet-item.on{background:var(--soft);border-color:var(--pri)}.closet-item.on small{color:var(--prish);font-weight:800}
+.closet-item:disabled{color:var(--muted)}.closet-item:disabled svg{filter:grayscale(1);opacity:.65}
+.saybtn{position:absolute;right:16px;top:max(16px,env(safe-area-inset-top))}
+.star-limit .cap-current{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--prish);font-weight:900;font-size:26px;margin-top:4px}
+.cap-track{height:46px;position:relative}
+.cap-rail{position:absolute;top:50%;left:7.142857%;right:7.142857%;height:7px;transform:translateY(-50%);border-radius:8px;background:linear-gradient(to right,var(--pri) var(--cap),var(--lock) var(--cap))}
+.cap-rail i,.cap-rail span{position:absolute;top:50%;transform:translate(-50%,-50%);border-radius:50%;height:13px;width:13px;background:var(--line)}
+.cap-rail span{left:var(--cap);width:28px;height:28px;background:var(--btn);border:3px solid var(--deep);box-shadow:0 2px 3px rgba(60,30,10,.2)}
+.cap-track input{position:absolute;top:0;left:calc(7.142857% - 14px);width:calc(85.714286% + 28px);height:100%;opacity:0;margin:0;padding:0;border:0;appearance:none;-webkit-appearance:none;cursor:pointer;touch-action:pan-y}
+.cap-track input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px}
+.cap-track input::-moz-range-thumb{width:28px;height:28px;border:0}
+.cap-track:has(input:focus-visible){outline:3px solid var(--pri);border-radius:12px}
+.cap-labels{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:-8px}
+.cap-labels button{height:44px;font-size:17px;font-weight:800;border-radius:10px}
+.cap-labels button:last-child{font-size:24px}
+.cap-labels button[aria-pressed=true]{color:var(--prish);background:var(--soft)}
+.reward{position:relative;background:var(--deep);margin:calc(-1 * max(12px,env(safe-area-inset-top))) -16px 0;padding:28px 18px 18px;flex:1;display:flex;flex-direction:column;align-items:center;gap:14px;color:#fff}
 .tier{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:10px 12px;border:2px solid var(--line)}
 .tier.cur{border-color:var(--pri)}.tier.lockd{opacity:.55}
 .bar8{height:8px;border-radius:4px;background:#fff;overflow:hidden;margin-top:6px}.bar8 i{display:block;height:100%;background:var(--mid)}
@@ -164,8 +198,8 @@ h2{font-size:17px;margin:4px 0 0}
 .av.locked{border:2px dashed var(--line);background:transparent}
 .av .qm{width:64px;height:64px;border-radius:50%;background:var(--lock);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#A39C86}
 .sw-row{display:flex;justify-content:space-between;gap:4px}
-.sw{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--muted)}
-.sw span{width:38px;height:38px;border-radius:50%;border:2px solid var(--line)}
+.sw{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--muted)}
+.sw span{width:44px;height:44px;border-radius:50%;border:2px solid var(--line)}
 .sw.on span{border:3px solid var(--pri)}
 .field{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700;color:var(--muted)}
 .field input{height:48px;border-radius:12px;border:2px solid #D2BC9C;padding:0 12px;font-size:20px;font-weight:900;color:var(--ink);width:100%;background:#fff}
@@ -212,6 +246,7 @@ h2{font-size:17px;margin:4px 0 0}
 .sp-dots i:nth-child(2){animation-delay:.2s}.sp-dots i:nth-child(3){animation-delay:.4s}
 @keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
 .credit{flex:none;text-align:center;color:#8A7A6A;font-size:12px;font-weight:600;padding:0 0 6px}
+@media (max-width:400px){.hd{gap:5px}.hd .ttl{flex:1 1 0}.tlmini svg{display:none}.tlmini{padding:3px 8px}.hd .pill{padding-left:8px;padding-right:8px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -220,7 +255,7 @@ h2{font-size:17px;margin:4px 0 0}
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.15.13.41';
+const VERSION = 'v26.12.15.16.12';
 /* ========== 퍼즐 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
 // 조각 21가지: 1~5칸으로 만들 수 있는 모양 전부 (돌리거나 뒤집어서 같은 모양은 하나로 셈)
@@ -503,7 +538,7 @@ function cntFromLog(log) {
   Object.values(log || {}).forEach(x => { if (x.n) c.days++; Object.entries(x.lv || {}).forEach(([l, [n, s]]) => { const v = c.lvs[l] = c.lvs[l] || [0, 0]; v[0] += n; v[1] += s; }); });
   return c;
 }
-const newProfileData = () => ({ cnt: newCnt(), retry: [], rk: null, sand: false, book: { round: 0, got: [] }, badges: {}, kinds: {}, solvedTotal: 0, soloTotal: 0, todayTotal: 0, log: {},
+const newProfileData = () => ({ album: { unread: [], pins: [], wear: '' }, cnt: newCnt(), retry: [], rk: null, sand: false, book: { round: 0, got: [] }, badges: {}, kinds: {}, solvedTotal: 0, soloTotal: 0, todayTotal: 0, log: {},
   tlOn: false, tlMin: 30, tlMode: 'rest', tlRun: null, wallet: 0, starsTotal: 0, stamps: [], titleMax: 0, pace: 'normal',
   dailyCap: 30, rate: 10, startLv: 1, lv: 1, daily: { d: '', stars: 0, done: [] }, cur: null, tday: null });
 const loadP = id => { const d = store.get('p.' + id, {}); if (!d.cnt) d.cnt = cntFromLog(d.log); return Object.assign(newProfileData(), d); };
@@ -587,14 +622,34 @@ const ACC = {
   block: '<g transform="rotate(-18 96 44)"><rect x="80" y="30" width="11" height="11" rx="2" fill="#9A6CD6" stroke="#5C3F96" stroke-width="1.6"/><rect x="91" y="30" width="11" height="11" rx="2" fill="#9A6CD6" stroke="#5C3F96" stroke-width="1.6"/><rect x="102" y="30" width="11" height="11" rx="2" fill="#9A6CD6" stroke="#5C3F96" stroke-width="1.6"/><rect x="91" y="41" width="11" height="11" rx="2" fill="#9A6CD6" stroke="#5C3F96" stroke-width="1.6"/></g>',
   cap: '<path d="M22 22 l38 -14 38 14 -38 14z" fill="#5B3A1E"/><rect x="42" y="24" width="36" height="12" fill="#5B3A1E"/><path d="M90 25 v18" stroke="#FFD54A" stroke-width="3"/><circle cx="90" cy="45" r="4" fill="#FFD54A"/>',
 };
+// 배지 10개마다 하나씩 열리는 소품 (계산이랑 놀자와 같은 그림·순서)
+const gear=[
+ ['bow','딸기 리본','<path d="M60 20Q31 -8 33 29L60 23Q88 39 87 9Q77 6 60 20" fill="#FF7093"/><circle cx="60" cy="20" r="7" fill="#FFF2AB"/>'],
+ ['leaf','잎사귀 모자','<path d="M26 27Q40 2 64 13Q87 2 95 32Q63 23 26 27" fill="#79CB78"/><path d="M60 24Q68 10 57 5" fill="none"/>'],
+ ['sail','선장 모자','<path d="M32 24L25 13Q60 -2 95 13L88 24Z" fill="white"/><path d="M32 23H88Q60 42 32 23" fill="#265284"/><circle cx="60" cy="15" r="5" fill="#FFD150"/>'],
+ ['rose','꽃 장식','<g fill="#FFA4CD">'+range(5,i=>'<circle cx="85" cy="15" r="7" transform="rotate('+72*i+' 85 24)"/>').join('')+'<circle cx="85" cy="24" r="6" fill="#FFE681"/></g>'],
+ ['sun','노을 안경',''],
+ ['wizard','마법 모자','<path d="M33 29L57 3L74 9L65 12L86 29Z" fill="#8A60CC"/><path d="M24 29H95" stroke="#583E84" stroke-width="7"/><path d="M60 11L63 17L70 19L63 21L60 26L57 21L51 19L57 17Z" fill="#FFE062" stroke="none"/>'],
+ ['pilot','비행 안경',''],
+ ['planet','별빛 머리띠','<path d="M22 34Q60 4 98 34" fill="none" stroke="#4A63B8" stroke-width="6"/><circle cx="60" cy="16" r="11" fill="#AB91F5"/><ellipse cx="60" cy="16" rx="21" ry="5" transform="rotate(-18 60 16)" fill="none" stroke="#FFCF47" stroke-width="3"/>'],
+ ['king','황금 왕관','<path d="M34 29L27 8L47 19L60 3L73 19L93 8L86 29Z" fill="#FFCF47"/><circle cx="60" cy="20" r="5" fill="#FF7558"/>'],
+ ['diamond','보석 왕관','<path d="M27 30L20 13L38 19L45 6L60 19L75 6L82 19L100 13L93 30Z" fill="#FFDC72"/><path d="M60 4L72 16L60 31L48 16Z" fill="#54D7E3"/><path d="M60 7L55 16L60 24" stroke="white" fill="none"/>']
+];
+function gearArt(id,x,y){
+  const item=gear.find(g=>g[0]===id);if(!item)return '';
+  const pilot=id==='pilot';
+  const lenses=[60-x,60+x].map(cx=>`<ellipse cx="${cx}" cy="${y}" rx="11" ry="${pilot?11:9}" fill="${pilot?'#ABF1FF':'#FFD29B'}" fill-opacity=".42" stroke="${pilot?'#2A7291':'#D35338'}" stroke-width="3"/><path d="M${cx-6} ${y-3}l4 -3" stroke="#fff" stroke-width="2"/>`).join('');
+  return `<g stroke="#493F54" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">${item[2]||'<path d="M'+(60-x+11)+' '+y+'H'+(60+x-11)+'" stroke-width="3"/>'+lenses}</g>`;
+}
+const accOf = (d = P) => d.album.wear ? [d.album.wear] : TITLES[tierOf(d)].acc;
 function avatarSVG(animal, size, bg, expr = 'smile', acc = [], label) {
   const [b, ex, ey, my] = BODY[animal] || BODY.frog;
   const gl = acc.includes('glasses') ? `<circle cx="${60 - ex}" cy="${ey}" r="9" fill="none" stroke="${INK}" stroke-width="2.6"/><circle cx="${60 + ex}" cy="${ey}" r="9" fill="none" stroke="${INK}" stroke-width="2.6"/><path d="M${60 - ex + 9} ${ey} h${2 * ex - 18}" stroke="${INK}" stroke-width="2.6"/>` : '';
-  const top = acc.map(k => ACC[k] || '').join('');
+  const top = acc.map(k => ACC[k] || gearArt(k, ex, ey)).join('');
   const name = (FRIENDS.find(f => f.id === animal) || FRIENDS[0]).name;
   return `<svg width="${size}" height="${size}" viewBox="0 0 120 120" role="img" aria-label="${esc(label || name + ' 캐릭터')}" style="display:block;flex:none;border-radius:50%;overflow:hidden"><circle cx="60" cy="60" r="60" fill="${bg || '#FFE7A3'}"/>${b}${face(ex, ey, my, expr)}${gl}${top}</svg>`;
 }
-const myAvatar = (size, expr) => { const p = cur(); return avatarSVG(p.animal, size, p.bg, expr, TITLES[tierOf()].acc, `${p.name}의 ${TITLES[tierOf()].name}`); };
+const myAvatar = (size, expr) => { const p = cur(); return avatarSVG(p.animal, size, p.bg, expr, accOf(), `${p.name}의 ${TITLES[tierOf()].name}`); };
 const STAR = (s, c = '#F5B700') => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .9-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.9z" fill="${c}"/></svg>`;
 const SPK = `<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>`;
 const LOCK = `<svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M4 8V5.5a4 4 0 0 1 8 0V8" fill="none" stroke="#A39C86" stroke-width="2"/><rect x="2" y="8" width="12" height="9" rx="2" fill="#A39C86"/></svg>`;
@@ -668,63 +723,67 @@ const metPieces = () => new Set(P.stamps.map(s => s.f[0]));
 
 /* ========== 배지 ========== */
 const kd = k => P => !!P.kinds[k];
-// 10묶음 × 10개. 이미 받은 배지가 남아 있도록 id는 바꾸지 않음
+// 10묶음 × 10개. [id, 이름, 기호, 얻는 방법, 지금 값, 목표]. 이미 받은 배지가 남아 있도록 id는 바꾸지 않음
 const lvOf = (P, n) => P.cnt.lvs[n] || [0, 0];
-const metAll = n => P => { const m = new Set(P.stamps.map(s => s.f[0])); return PIECES.filter(p => p.n === n).every(p => m.has(p.id)); };
+const metAll = n => P => { const m = new Set(P.stamps.map(s => s.f[0])); return PIECES.filter(p => p.n === n && m.has(p.id)).length; };
 const golds = P => P.stamps.filter(s => s.g).length;
 const BADGES = [
   ['첫걸음', '#E0702A', [
-    ['first', '첫 퍼즐', '1', '퍼즐 하나를 꽉 채우기', P => P.solvedTotal >= 1],
-    ['stamp1', '첫 도장', '★', '도장 1개 받기', P => P.stamps.length >= 1],
-    ['solo1', '혼자 풀기', '○', '힌트 없이 퍼즐 풀기', P => P.soloTotal >= 1],
-    ['rot', '돌려서 맞추기', '↻', '조각을 돌려야 하는 퍼즐 풀기 (2단계부터)', kd('rot')],
-    ['three', '조각 3개', '3개', '조각 3개로 채우는 퍼즐 풀기', kd('p3')],
-    ['four', '조각 4개', '4개', '조각 4개로 채우는 퍼즐 풀기', kd('p4')],
-    ['flip', '뒤집어서 맞추기', '⇋', '조각을 뒤집어야만 풀리는 퍼즐 풀기', kd('flip')],
-    ['five', '다섯 칸 조각', '5칸', '다섯 칸 조각이 든 퍼즐 풀기', kd('five')],
-    ['pick', '골라 쓰기', '골라', '조각이 남는 퍼즐 풀기 (7단계)', kd('pick')],
-    ['sand0', '첫 모래시계', '모래', '모래시계를 켜고 퍼즐 풀기 (시간이 지나도 괜찮아요)', P => P.cnt.sandTry >= 1]]],
+    ['first', '첫 퍼즐', '1', '퍼즐 하나를 꽉 채우기', P => P.solvedTotal, 1],
+    ['stamp1', '첫 도장', '★', '도장 1개 받기', P => P.stamps.length, 1],
+    ['solo1', '혼자 풀기', '○', '힌트 없이 퍼즐 풀기', P => P.soloTotal, 1],
+    ['rot', '돌려서 맞추기', '↻', '조각을 돌려야 하는 퍼즐 풀기 (2단계부터)', kd('rot'), 1],
+    ['three', '조각 3개', '3개', '조각 3개로 채우는 퍼즐 풀기', kd('p3'), 1],
+    ['four', '조각 4개', '4개', '조각 4개로 채우는 퍼즐 풀기', kd('p4'), 1],
+    ['flip', '뒤집어서 맞추기', '⇋', '조각을 뒤집어야만 풀리는 퍼즐 풀기', kd('flip'), 1],
+    ['five', '다섯 칸 조각', '5칸', '다섯 칸 조각이 든 퍼즐 풀기', kd('five'), 1],
+    ['pick', '골라 쓰기', '골라', '조각이 남는 퍼즐 풀기 (7단계)', kd('pick'), 1],
+    ['sand0', '첫 모래시계', '모래', '모래시계를 켜고 퍼즐 풀기 (시간이 지나도 괜찮아요)', P => P.cnt.sandTry, 1]]],
   ['퍼즐 개수', '#3FA7D6', [
-    ...[10, 30, 50, 100, 200, 300, 500, 700, 1000].map(n => ['solve' + n, `퍼즐 ${n}개`, String(n), `퍼즐을 모두 ${n}개 풀기`, P => P.solvedTotal >= n]),
-    ['ten-a-day', '하루 10개', '하루', '하루에 퍼즐 10개 풀기', P => Object.values(P.log).some(x => x.n >= 10)]]],
+    ...[10, 30, 50, 100, 200, 300, 500, 700, 1000].map(n => ['solve' + n, `퍼즐 ${n}개`, String(n), `퍼즐을 모두 ${n}개 풀기`, P => P.solvedTotal, n]),
+    ['ten-a-day', '하루 10개', '하루', '하루에 퍼즐 10개 풀기', P => (P.log[today()] || {}).n || 0, 10]]],
   ['혼자 풀기', '#E8615A', [
-    ...[10, 30, 50, 100, 200, 300, 500].map(n => ['solo' + n, `혼자 풀기 ${n}번`, n < 100 ? '○' + n : String(n), `힌트 없이 퍼즐 ${n}개 풀기`, P => P.soloTotal >= n]),
-    ...[5, 10, 20].map(n => ['run' + n, `이어서 혼자 ${n}번`, '연' + n, `힌트 없이 ${n}개를 이어서 풀기`, P => P.cnt.best >= n])]],
+    ...[10, 30, 50, 100, 200, 300, 500].map(n => ['solo' + n, `혼자 풀기 ${n}번`, n < 100 ? '○' + n : String(n), `힌트 없이 퍼즐 ${n}개 풀기`, P => P.soloTotal, n]),
+    ...[5, 10, 20].map(n => ['run' + n, `이어서 혼자 ${n}번`, '연' + n, `힌트 없이 ${n}개를 이어서 풀기`, P => P.cnt.best, n])]],
   ['꾸준함', '#5C7CFA', [
-    ...[3, 7, 14, 21, 30].map(n => ['days' + n, `${n}일 연속`, n + '일', `${n}일 연속으로 퍼즐 풀기`, P => dayStreak(P) >= n]),
-    ...[10, 30, 50, 100, 200].map(n => ['play' + n, `${n}일 놀기`, n + '일', `퍼즐을 푼 날이 모두 ${n}일 되기`, P => P.cnt.days >= n])]],
+    ...[3, 7, 14, 21, 30].map(n => ['days' + n, `${n}일 연속`, n + '일', `${n}일 연속으로 퍼즐 풀기`, P => dayStreak(P), n]),
+    ...[10, 30, 50, 100, 200].map(n => ['play' + n, `${n}일 놀기`, n + '일', `퍼즐을 푼 날이 모두 ${n}일 되기`, P => P.cnt.days, n])]],
   ['오늘의 퍼즐', '#F08A5D', [
-    ...[1, 3, 7, 14, 30, 50, 100].map(n => ['today' + n, n === 1 ? '오늘의 퍼즐' : `오늘의 퍼즐 ${n}번`, n === 1 ? '오늘' : n + '번', `오늘의 퍼즐을 ${n}번 풀기`, P => P.todayTotal >= n]),
-    ...[1, 10, 30].map(n => ['tsolo' + n, `오늘의 퍼즐 혼자 ${n}번`, '혼' + n, `오늘의 퍼즐을 힌트 없이 ${n}번 풀기`, P => P.cnt.tSolo >= n])]],
+    ...[1, 3, 7, 14, 30, 50, 100].map(n => ['today' + n, n === 1 ? '오늘의 퍼즐' : `오늘의 퍼즐 ${n}번`, n === 1 ? '오늘' : n + '번', `오늘의 퍼즐을 ${n}번 풀기`, P => P.todayTotal, n]),
+    ...[1, 10, 30].map(n => ['tsolo' + n, `오늘의 퍼즐 혼자 ${n}번`, '혼' + n, `오늘의 퍼즐을 힌트 없이 ${n}번 풀기`, P => P.cnt.tSolo, n])]],
   ['모래시계', '#D9A21E', [
-    ...[1, 5, 10, 30, 50, 100].map(n => ['sand' + n, `모래시계 ${n}번`, n + '번', `모래가 다 떨어지기 전에 ${n}번 풀기`, P => P.cnt.sand >= n]),
-    ...[3, 5].map(n => ['sandrun' + n, `모래시계 연속 ${n}번`, '연' + n, `모래시계 퍼즐을 ${n}번 이어서 시간 안에 풀기`, P => P.cnt.sandBest >= n]),
-    ['fast', '번개 손', '번개', '모래가 절반 넘게 남았을 때 다 풀기', P => P.cnt.fast >= 1],
-    ['sandday', '모래시계 하루 5번', '하루', '하루에 5번 시간 안에 풀기', P => Object.values(P.log).some(x => x.sand >= 5)]]],
+    ...[1, 5, 10, 30, 50, 100].map(n => ['sand' + n, `모래시계 ${n}번`, n + '번', `모래가 다 떨어지기 전에 ${n}번 풀기`, P => P.cnt.sand, n]),
+    ...[3, 5].map(n => ['sandrun' + n, `모래시계 연속 ${n}번`, '연' + n, `모래시계 퍼즐을 ${n}번 이어서 시간 안에 풀기`, P => P.cnt.sandBest, n]),
+    ['fast', '번개 손', '번개', '모래가 절반 넘게 남았을 때 다 풀기', P => P.cnt.fast, 1],
+    ['sandday', '모래시계 하루 5번', '하루', '하루에 5번 시간 안에 풀기', P => (P.log[today()] || {}).sand || 0, 5]]],
   ['다시 도전', '#2FB5A3', [
-    ...[1, 10, 30, 50].map(n => ['re' + n, `다시 도전 ${n}번`, n + '번', `다시 도전 퍼즐을 ${n}개 풀기`, P => P.cnt.re >= n]),
-    ...[1, 3, 5, 10, 20].map(n => ['grad' + n, n === 1 ? '첫 졸업' : `졸업 ${n}번`, '졸' + n, n === 1 ? '다시 도전에서 3번 이어서 혼자 풀기' : `다시 도전을 ${n}번 졸업하기`, P => P.cnt.grad >= n]),
-    ['clean', '모두 졸업', '모두', '졸업을 3번 하고, 다시 도전을 모두 비우기', P => !!P.cnt.clean]]],
+    ...[1, 10, 30, 50].map(n => ['re' + n, `다시 도전 ${n}번`, n + '번', `다시 도전 퍼즐을 ${n}개 풀기`, P => P.cnt.re, n]),
+    ...[1, 3, 5, 10, 20].map(n => ['grad' + n, n === 1 ? '첫 졸업' : `졸업 ${n}번`, '졸' + n, n === 1 ? '다시 도전에서 3번 이어서 혼자 풀기' : `다시 도전을 ${n}번 졸업하기`, P => P.cnt.grad, n]),
+    ['clean', '모두 졸업', '모두', '졸업을 3번 하고, 다시 도전을 모두 비우기', P => P.cnt.clean, 1]]],
   ['단계', '#9A6CD6', [
-    ...[1, 2, 3, 4, 5, 6, 7].map(n => ['lvs' + n, `${n}단계 혼자 10번`, String(n), `${n}단계 퍼즐을 힌트 없이 10개 풀기`, P => lvOf(P, n)[1] >= 10]),
-    ['lv7', '7단계 열기', '열기', '7단계까지 열기', P => unlocked(P) >= 7],
-    ['lvall', '모든 단계 풀기', '모두', '1단계부터 7단계까지 하나씩 풀기', P => [1, 2, 3, 4, 5, 6, 7].every(n => lvOf(P, n)[0] >= 1)],
-    ['lvs7b', '7단계 혼자 50번', '7왕', '7단계 퍼즐을 힌트 없이 50개 풀기', P => lvOf(P, 7)[1] >= 50]]],
+    ...[1, 2, 3, 4, 5, 6, 7].map(n => ['lvs' + n, `${n}단계 혼자 10번`, String(n), `${n}단계 퍼즐을 힌트 없이 10개 풀기`, P => lvOf(P, n)[1], 10]),
+    ['lv7', '7단계 열기', '열기', '7단계까지 열기', P => P.stamps.length, P => lvNeed(7, P)],
+    ['lvall', '모든 단계 풀기', '모두', '1단계부터 7단계까지 하나씩 풀기', P => [1, 2, 3, 4, 5, 6, 7].filter(n => lvOf(P, n)[0]).length, 7],
+    ['lvs7b', '7단계 혼자 50번', '7왕', '7단계 퍼즐을 힌트 없이 50개 풀기', P => lvOf(P, 7)[1], 50]]],
   ['조각 친구', '#E86FA6', [
-    ['met5', '조각 친구 5명', '5명', '조각 친구 5명을 만나기', P => new Set(P.stamps.map(s => s.f[0])).size >= 5],
-    ['book1', '첫 판 완성', '21명', '조각 친구 21명을 다 모으기', P => P.book.round >= 1],
-    ['book2', '두 번째 판', '2판', '하늘 조각 친구까지 다 모으기', P => P.book.round >= 2],
-    ['book3', '세 번째 판', '3판', '딸기 조각 친구까지 다 모으기', P => P.book.round >= 3],
-    ['book5', '다섯 번째 판', '5판', '보라 조각 친구까지 다 모으기', P => P.book.round >= 5],
-    ['gold1', '반짝 친구', '반짝', '반짝 도장 받기', P => golds(P) >= 1],
-    ['gold3', '반짝 친구 3명', '3명', '반짝 도장 3개 받기', P => golds(P) >= 3],
-    ['gold10', '반짝 친구 10명', '10명', '반짝 도장 10개 받기', P => golds(P) >= 10],
-    ['met4c', '네 칸 친구 모두', '4칸', '네 칸 조각 친구 5명을 모두 만나기', metAll(4)],
-    ['met5c', '다섯 칸 친구 모두', '5칸', '다섯 칸 조각 친구 12명을 모두 만나기', metAll(5)]]],
+    ['met5', '조각 친구 5명', '5명', '조각 친구 5명을 만나기', P => new Set(P.stamps.map(s => s.f[0])).size, 5],
+    ['book1', '첫 판 완성', '21명', '조각 친구 21명을 다 모으기', P => P.book.round, 1],
+    ['book2', '두 번째 판', '2판', '하늘 조각 친구까지 다 모으기', P => P.book.round, 2],
+    ['book3', '세 번째 판', '3판', '딸기 조각 친구까지 다 모으기', P => P.book.round, 3],
+    ['book5', '다섯 번째 판', '5판', '보라 조각 친구까지 다 모으기', P => P.book.round, 5],
+    ['gold1', '반짝 친구', '반짝', '반짝 도장 받기', P => golds(P), 1],
+    ['gold3', '반짝 친구 3명', '3명', '반짝 도장 3개 받기', P => golds(P), 3],
+    ['gold10', '반짝 친구 10명', '10명', '반짝 도장 10개 받기', P => golds(P), 10],
+    ['met4c', '네 칸 친구 모두', '4칸', '네 칸 조각 친구 5명을 모두 만나기', metAll(4), PIECES.filter(p => p.n === 4).length],
+    ['met5c', '다섯 칸 친구 모두', '5칸', '다섯 칸 조각 친구 12명을 모두 만나기', metAll(5), PIECES.filter(p => p.n === 5).length]]],
   ['도장·칭호', '#D7263D', [
-    ...[10, 30, 50, 100, 150, 200, 300].map(n => ['stamp' + n, `도장 ${n}개`, String(n), `도장 ${n}개 모으기`, P => P.stamps.length >= n]),
-    ...[1, 2, 3].map(n => ['tier' + n, TITLES[n].name, '칭' + n, `${TITLES[n].name} 칭호 받기`, P => P.titleMax >= n])]],
-].flatMap(([group, color, list]) => list.map(([id, name, sym, desc, test]) => ({ group, id, name, sym, color, desc, test })));
+    ...[10, 30, 50, 100, 150, 200, 300].map(n => ['stamp' + n, `도장 ${n}개`, String(n), `도장 ${n}개 모으기`, P => P.stamps.length, n]),
+    ...[1, 2, 3].map(n => ['tier' + n, TITLES[n].name, '칭' + n, `${TITLES[n].name} 칭호 받기`, P => P.stamps.length, P => (PACES[P.pace] || PACES.normal)[n]])]],
+].flatMap(([group, color, list]) => list.map(([id, name, sym, desc, val, goal]) => {
+  const to = P => typeof goal === 'function' ? goal(P) : goal;
+  return { group, id, name, sym, color, desc, test: P => val(P) >= to(P), meter: P => to(P) > 1 ? [Math.min(val(P), to(P)), to(P)] : null };
+}));
+const badgeCount = () => BADGES.filter(b => P.badges[b.id]).length;
 function dayStreak(P) {
   let n = 0; const d = new Date();
   if (!(P.log[dkey(d)] && P.log[dkey(d)].n)) d.setDate(d.getDate() - 1); // 오늘 아직 안 했으면 어제까지 셈
@@ -733,8 +792,64 @@ function dayStreak(P) {
 }
 function checkBadges() {
   const got = [];
-  BADGES.forEach(b => { if (P.badges[b.id]) return; let ok = false; try { ok = !!b.test(P); } catch (e) {} if (ok) { P.badges[b.id] = today(); got.push(b); } });
+  BADGES.forEach(b => { if (P.badges[b.id]) return; let ok = false; try { ok = !!b.test(P); } catch (e) {} if (ok) { P.badges[b.id] = today(); P.album.unread.push(b.id); got.push(b); } });
   return got;
+}
+/* 새 배지 팝업·대표 배지·NEW·소품: 계산이랑 놀자와 같은 방식 */
+const GEAR_STEP = 10;
+function badgeState(b) { const m = b.meter(P); return P.badges[b.id] ? '받았어요' : m ? m.join(' / ') : '도전 중'; }
+// 결과창: 한 줄 알림을 누르면 받은 배지 목록, 배지를 누르면 설명
+function resultBadges(list) {
+  if (!list.length) return '';
+  const slot = Math.floor(badgeCount() / GEAR_STEP), item = slot > Math.floor((badgeCount() - list.length) / GEAR_STEP) && gear[slot - 1];
+  return `<button class="award-strip" data-act="awards-open" aria-haspopup="dialog">${medal(list[0], 35)}<b>새 배지 ${list.length}개 받았어요!</b><span>보기 ›</span></button>
+    <dialog class="badge-detail award-list" id="award-list" aria-labelledby="award-title">
+      <div class="row"><b id="award-title">받은 배지 ${list.length}개</b><button class="btn line" data-act="dlg-close" autofocus>닫기</button></div>
+      ${item ? `<div class="say"><b>${esc(item[1])}</b> 소품이 열렸어요! 내 캐릭터에서 써 봐요</div>` : ''}
+      <div class="earned">${list.map(b => `<button data-act="badge-info" data-id="${b.id}">${medal(b, 44)}<span>${esc(b.name)}</span></button>`).join('')}</div></dialog>${badgeDialog}`;
+}
+const badgeDialog = '<dialog class="badge-detail" id="badge-detail" aria-labelledby="badge-name"></dialog>';
+function showBadge(id) {
+  const b = BADGES.find(x => x.id === id), dlg = document.getElementById('badge-detail'), A = P.album, date = P.badges[id], pin = A.pins.includes(id);
+  if (!b || !dlg) return;
+  if (A.unread.includes(id)) {
+    A.unread = A.unread.filter(x => x !== id); saveP();
+    app.querySelector(`.bdg[data-id="${id}"] .new-tag`)?.remove();
+    const jump = app.querySelector('[data-act="badge-jump"]'); if (jump) jump.textContent = jumpText();
+  }
+  dlg.innerHTML = `<div class="center" style="gap:10px">${medal(b, 84)}<b id="badge-name" style="font-size:22px">${esc(b.name)}</b>
+    <div class="muted">${date ? '받은 날 · ' + esc(date) : badgeState(b)}</div>
+    <div class="say"><b>받는 방법</b><br>${esc(b.desc)}</div>
+    ${!date ? '' : pin || A.pins.length < 3 ? `<button class="btn soft" data-act="pin" data-id="${id}">${pin ? '대표 배지에서 빼기' : '대표 배지로 고르기'}</button>` : '<div class="muted">대표 배지가 벌써 3개예요. ★ 배지를 하나 빼면 고를 수 있어요</div>'}
+    <button class="btn pri" data-act="dlg-close" autofocus>닫기</button></div>`;
+  if (!dlg.open) dlg.showModal();
+}
+function pinBadge(id) {
+  const A = P.album; if (!P.badges[id]) return;
+  if (A.pins.includes(id)) A.pins = A.pins.filter(x => x !== id); else if (A.pins.length < 3) A.pins.push(id);
+  saveP();
+  app.querySelectorAll(`[data-act="badge-info"][data-id="${id}"]`).forEach(e => { e.querySelector('span').textContent = pinName(BADGES.find(b => b.id === id)); });
+  showBadge(id);
+}
+const pinName = b => (P.album.pins.includes(b.id) ? '★ ' : '') + b.name;
+const jumpText = () => `배지 보기 · ${badgeCount()} / ${BADGES.length}${P.album.unread.length ? ` · NEW ${P.album.unread.length}` : ''}`;
+function badgeList() {
+  const n = badgeCount(), near = BADGES.filter(b => !P.badges[b.id]).map(b => [b, b.meter(P)]).filter(([, m]) => m && m[0] > 0).sort(([, x], [, y]) => y[0] / y[1] - x[0] / x[1]).slice(0, 3);
+  return `<div class="card badge-list" id="all-badges"><div class="row"><b style="flex:1;font-size:17px">배지</b><b class="muted">${n} / ${BADGES.length}</b></div>
+    <div class="bar8"><i style="width:${n * 100 / BADGES.length}%"></i></div>
+    <div class="muted" style="font-size:13px;margin:8px 0">배지를 누르면 받는 방법이 나와요. 받은 배지는 3개까지 대표 배지로 고를 수 있어요</div>
+    <button class="btn line" style="width:100%;height:46px;font-size:15px" data-act="me">내 캐릭터 꾸미기 · 소품 ${Math.floor(n / GEAR_STEP)} / ${gear.length}</button>
+    ${near.length ? `<div class="almost"><b>곧 받을 수 있어요</b>${near.map(([b, m]) => `<button data-act="badge-info" data-id="${b.id}"><span>${esc(b.name)}</span><em>${m.join(' / ')}</em></button>`).join('')}</div>` : ''}
+    ${[...new Set(BADGES.map(b => b.group))].map(g => `<div style="font-size:13px;font-weight:800;color:var(--prish);margin:14px 0 4px">${g}</div><div class="bgrid">${BADGES.filter(b => b.group === g).map(b => `<button class="bdg${P.badges[b.id] ? ' on' : ''}" data-act="badge-info" data-id="${b.id}" aria-haspopup="dialog" aria-label="${esc(b.name)} 배지, ${badgeState(b)}">${P.album.unread.includes(b.id) ? '<em class="new-tag">NEW</em>' : ''}${medal(b, 50)}<span>${esc(pinName(b))}</span><small>${badgeState(b)}</small></button>`).join('')}</div>`).join('')}</div>${badgeDialog}`;
+}
+// 내 캐릭터: 대표 배지 3칸과 소품 옷장
+function wardrobe() {
+  const n = badgeCount(), slots = Math.floor(n / GEAR_STEP), p = cur(), wear = P.album.wear;
+  const choice = (id, name, acc, lock) => `<button class="closet-item${wear === id ? ' on' : ''}" data-act="wear" data-id="${id}" aria-pressed="${wear === id}" ${lock ? 'disabled' : ''}>${avatarSVG(p.animal, 58, p.bg, 'smile', acc)}<b>${name}</b><small>${lock ? `배지 ${lock}개` : wear === id ? '쓰고 있어요' : '고르기'}</small></button>`;
+  return `<div class="card"><div class="row"><b style="flex:1;font-size:17px">대표 배지 ${P.album.pins.length} / 3</b><button class="btn line" style="height:44px;font-size:15px" data-act="album-open">배지 고르기</button></div>
+      <div class="pin-row">${range(3, i => { const b = BADGES.find(x => x.id === P.album.pins[i]); return b ? `<button class="bdg on" data-act="album-open">${medal(b, 52)}<span>${esc(b.name)}</span></button>` : '<button class="empty-pin" data-act="album-open" aria-label="대표 배지 고르기">+</button>'; }).join('')}</div></div>
+    <div class="card"><b style="font-size:17px">소품 ${slots} / ${gear.length}</b><div class="muted" style="font-size:14px;margin-top:4px">${slots >= gear.length ? '소품을 다 모았어요!' : `배지를 ${GEAR_STEP - n % GEAR_STEP}개 더 모으면 <b>${gear[slots][1]}</b>${josa(gear[slots][1], '을')} 받아요`}</div>
+      <div class="closet">${choice('', '칭호 소품', TITLES[tierOf()].acc, 0)}${gear.map(([id, name], i) => choice(id, name, [id], i < slots ? 0 : (i + 1) * GEAR_STEP)).join('')}</div></div>`;
 }
 function medal(b, size = 56) {
   const on = !!P.badges[b.id], c = on ? b.color : '#CFC5B4', fs = b.sym.length > 3 ? 10 : b.sym.length > 2 ? 12 : b.sym.length > 1 ? 15 : 19;
@@ -795,9 +910,11 @@ const retryList = () => P.retry.filter(x => x.lv <= unlocked());
 const curRetry = () => retryList().find(x => x.k === P.rk);
 const kindText = x => `조각 ${x.n}개${x.flip ? ' · 뒤집기' : ''}`;
 const dots = run => `<span class="dots" aria-label="${GRAD}번 가운데 ${run}번">${range(GRAD, i => `<i${i < run ? ' class="on"' : ''}></i>`).join('')}</span>`;
-function addRetry(pz) {
+// hn: 힌트를 쓴 판 수 (부모님 기록용, 한 판에서 힌트를 여러 번 써도 1)
+function addRetry(pz, first) {
   const k = kindOf(pz); let x = P.retry.find(r => r.k === k);
   if (!x) P.retry.push(x = { k, lv: pz.lv, flip: pz.needFlip ? 1 : 0, n: pz.sol.length });
+  if (first) x.hn = (x.hn || 0) + 1;
   Object.assign(x, { run: 0, w: pz.w, h: pz.h, cells: pz.cells });
 }
 function nextGame() {
@@ -808,6 +925,8 @@ function nextGame() {
 function newGame(lv, rnd, mode, like) {
   let pz = makePuzzle(lv, rnd) || makePuzzle(lv, Math.random);
   for (let i = 0; like && kindOf(pz) !== like.k && i < 60; i++) pz = makePuzzle(lv, rnd) || pz;
+  // 1·2단계는 퍼즐 가짓수가 적어서, 오늘 벌써 별을 받은 퍼즐은 피함
+  for (let i = 0; !like && mode === 'play' && daily().done.includes(pz.key) && i < 20; i++) pz = makePuzzle(lv, rnd) || pz;
   return { rk: like ? like.k : null, pz, ps: pz.pieces.map(p => ({ r: p.r, f: p.f, x: null, y: null })), hints: 0, rots: 0, flips: 0, hint: null, sel: null, won: false, mode };
 }
 function ensureGame() {
@@ -876,6 +995,7 @@ function canPlace(i, r, f, x, y) {
   return shapeOf(GM.pz.pieces[i].t, r, f).every(([cx, cy]) => { const k = (cx + x) + ',' + (cy + y); return tset.has(k) && !occ.has(k); });
 }
 const isLand = () => matchMedia('(orientation:landscape) and (min-width:760px)').matches;
+let trayFit = { k: '', tc: 99 }; // 이 퍼즐의 조각이 상자에 다 들어가는 칸 크기 (놓거나 돌릴 때 커졌다 작아졌다 하지 않게 기억)
 function drawPlay() {
   const bd = document.getElementById('board'), tr = document.getElementById('tray'), bw = document.getElementById('bw'), pl = document.getElementById('play');
   if (!bd || !tr || !GM) return;
@@ -883,12 +1003,16 @@ function drawPlay() {
   // 세로: 상자 칸 크기를 먼저 정해야 판 크기를 잴 수 있음. 가로: 판과 상자가 나란히라 판 칸 크기에 맞춰 키움
   const land = isLand();
   if (land) { const { w, h } = GM.pz; TC = Math.max(32, Math.min(60, Math.round(Math.min((bw.clientWidth - 20) / w, (bw.clientHeight - 20) / h, 84) * .7))); } else TC = GM.pz.pieces.length > 4 || pl.clientHeight < 480 ? 34 : 40;
+  const k = GM.pz.key + innerWidth + 'x' + innerHeight; if (trayFit.k !== k) trayFit = { k, tc: 99 };
+  TC = Math.min(TC, trayFit.tc);
   // 조각을 세워도 상자 높이(그리고 판 크기)가 흔들리지 않게 가장 긴 조각에 맞춤
   pl.style.setProperty('--tc', TC + 'px'); pl.style.setProperty('--tn', Math.max(3, ...GM.pz.pieces.map(q => Math.max(...sizeOf(PIECE[q.t].cells)))));
   const left = GM.ps.map((p, i) => i).filter(i => GM.ps[i].x == null);
   tr.innerHTML = left.length ? left.map(i => { const p = GM.ps[i], t = GM.pz.pieces[i].t, cls = (GM.sel === i ? ' sel' : '') + (hi && hi.i === i ? ' pulse' : '');
     return `<div class="pc${cls}" data-i="${i}" role="button" aria-label="${esc(PIECE[t].name)} 조각, 누르면 버튼이 나와요">${pieceSVG(t, p.r, p.f, TC, { face: ms.has(t) })}</div>`; }).join('')
     : `<div class="empty">${GM.won ? '다 됐다!' : '조각을 다 놓았어요'}</div>`;
+  // 세로에서는 상자가 놀이 칸의 절반 넘게 커지면 판이 작아지고 아래 버튼까지 덮음
+  if (TC > 22 && (land ? tr.scrollHeight > tr.clientHeight : tr.offsetHeight > pl.clientHeight * .52)) { trayFit.tc = TC - 3; return drawPlay(); }
   const { w, h } = GM.pz;
   CELL = Math.max(26, Math.min(84, Math.floor(Math.min((bw.clientWidth - 20) / w, (bw.clientHeight - 20) / h))));
   pl.style.setProperty('--cell', CELL + 'px');
@@ -1033,7 +1157,7 @@ function useHint() {
   if (!GM || GM.won || busy) return;
   const h = hintFor(GM.pz, placedList(), PLEVELS[GM.pz.lv].flip);
   if (!h) { toast('조금만 더 생각해 봐요!'); return; }
-  GM.hints++; dayLog().hint++; GM.hint = h; addRetry(GM.pz);
+  GM.hints++; dayLog().hint++; GM.hint = h; addRetry(GM.pz, GM.hints === 1);
   const re = GM.rk && P.retry.find(x => x.k === GM.rk); if (re) re.run = 0;
   const msg = h.kind === 'place' ? '반짝이는 자리에 흔들리는 조각이 들어가요. 모양을 맞춰 봐요!' : h.kind === 'move' ? '흔들리는 조각을 반짝이는 자리로 옮겨 봐요!' : '흔들리는 조각은 이 퍼즐에 안 써요. 상자로 돌려보내요!';
   toast(msg, 3500); speak(msg); saveP(); drawPlay();
@@ -1100,11 +1224,12 @@ function finishPuzzle(g) {
   lastReward = { mode: g.mode, pz, placed, earned, give, why, hints: g.hints, sand: g.sand ? (sand ? 2 : 1) : 0, retry, newFriends, newBadges, lvUp,
     tierUp: tierOf() > tierBefore ? TITLES[tierOf()].name : '', friend: FRIENDS.filter(met).length > metBefore ? FRIENDS.filter(met).slice(-1)[0].name : '' };
   GM = null; lvOpen = false; view = 'reward'; render();
-  speak((give ? `딩동댕! 별 ${give}개를 받았어요.${newFriends.length ? ' 도장을 받았어요!' : ''}` : '다 채웠어요! ' + why) + (retry && retry.grad ? ' 다시 도전 졸업!' : '') + (newBadges.length > 3 ? ` 새 배지를 ${newBadges.length}개 받았어요!` : newBadges.length ? ` 새 배지 ${newBadges.map(b => b.name).join(', ')}!` : ''));
+  lastReward.say = (give ? `딩동댕! 별 ${give}개를 받았어요.${newFriends.length ? ' 도장을 받았어요!' : ''}` : '다 채웠어요! ' + why) + (retry && retry.grad ? ' 다시 도전 졸업!' : '') + (newBadges.length > 3 ? ` 새 배지를 ${newBadges.length}개 받았어요!` : newBadges.length ? ` 새 배지 ${newBadges.map(b => b.name).join(', ')}!` : '');
+  speak(lastReward.say);
 }
 function vReward() {
   const r = lastReward, cap = P.dailyCap || 0, rate = P.rate || 10, main = r.give ? Math.min(r.earned, r.give) : 0, bonus = r.give - main;
-  return `<div class="reward" style="overflow:auto">
+  return `<div class="reward" style="overflow:auto"><button class="spk saybtn" data-act="result-say" aria-label="다시 듣기">${SPK}</button>
     <div style="color:#FFD54A;font-size:15px;font-weight:700">${r.mode === 'today' ? '오늘의 퍼즐' : `${r.retry ? '다시 도전 · ' : ''}${r.pz.lv}단계 퍼즐`} · ${r.hints ? `힌트 ${r.hints}번` : '혼자 풀었어요!'}</div>
     ${miniBoard(r.pz, r.placed, 26)}
     <div style="font-size:30px;font-weight:900">${r.give ? `딩동댕! 별 ${r.give}개` : '다 채웠어요!'}</div>
@@ -1124,22 +1249,23 @@ function vReward() {
       <div class="star-row" style="flex-wrap:wrap;justify-content:center" aria-label="별 지갑 ${P.wallet} / ${rate}">${range(rate, i => STAR(rate > 10 ? 18 : 24, i < P.wallet ? '#F5B700' : '#E8DCCB')).join('')}</div>
       <div class="muted" style="font-size:13px">도장 ${P.stamps.length}개 · 오늘 받은 별 ${daily().stars}${cap ? ' / ' + cap : ''}</div>
     </div>
+    ${resultBadges(r.newBadges)}
     ${r.tierUp ? `<div class="card" style="width:100%;color:var(--ink);text-align:center;font-weight:900">새 칭호를 받았어요: ${r.tierUp}</div>` : ''}
-    ${r.newBadges.map(b => `<div class="card row" style="width:100%;color:var(--ink)">${medal(b, 48)}<div style="flex:1"><b>새 배지: ${esc(b.name)}</b><div class="muted" style="font-size:13px">${esc(b.desc)}</div></div></div>`).join('')}
     ${r.lvUp ? `<div class="card" style="width:100%;color:var(--ink);text-align:center;font-weight:900">${r.lvUp}단계가 열렸어요: ${PLEVELS[r.lvUp].name}<div class="muted" style="font-size:14px;margin-top:4px">이제 퍼즐 놀이에서 ${r.lvUp}단계 퍼즐이 나와요</div></div>` : ''}
     ${r.friend ? `<div class="card" style="width:100%;color:var(--ink);text-align:center;font-weight:900">새 친구 ${r.friend}${josa(r.friend, '을')} 만났어요! 캐릭터로 고를 수 있어요</div>` : ''}
-    <div class="row" style="width:100%;margin-top:auto;position:sticky;bottom:0;padding:10px 0 4px;background:var(--deep)">
+    <div class="row" style="width:100%;margin-top:auto;position:sticky;bottom:-18px;margin-bottom:-18px;padding:10px 0 20px;background:var(--deep)">
       <button class="btn pri" style="flex:1" data-act="tab" data-v="play">${r.mode === 'today' ? '퍼즐 놀이로' : '다음 퍼즐'}</button>
       <button class="btn soft" style="flex:1" data-act="tab" data-v="stamps">도장판 보기</button></div></div>`;
 }
 
 /* --- 단계 고르기 · 다시 도전 --- */
+const boardPic = (x, size) => { const u = size / Math.max(x.w, x.h); return `<svg width="${x.w * u}" height="${x.h * u}" viewBox="0 0 ${x.w} ${x.h}" aria-hidden="true"><g fill="#C8935A">${x.cells.map(([cx, cy]) => `<rect x="${cx + .06}" y="${cy + .06}" width=".88" height=".88" rx=".14"/>`).join('')}</g></svg>`; };
 function vRetry() {
   const all = retryList(), now = curRetry(), list = all.slice(0, 3);
   if (!all.length) return '';
   if (now && !list.includes(now)) list[2] = now;
   return `<div class="retry"><div class="row"><b style="flex:1;font-size:18px">다시 도전</b><small class="muted">${GRAD}번 이어서 혼자 풀면 졸업!</small></div>
-    <div class="rlist">${list.map(x => { const u = 60 / Math.max(x.w, x.h); return `<button class="${x === now ? 'on' : ''}" data-act="retry-pick" data-k="${x.k}" aria-label="다시 도전 ${x.lv}단계 ${kindText(x)}"><span class="pic"><svg width="${x.w * u}" height="${x.h * u}" viewBox="0 0 ${x.w} ${x.h}" aria-hidden="true"><g fill="#C8935A">${x.cells.map(([cx, cy]) => `<rect x="${cx + .06}" y="${cy + .06}" width=".88" height=".88" rx=".14"/>`).join('')}</g></svg></span><b>${x.lv}단계</b><small>${kindText(x)}</small>${dots(x.run)}</button>`; }).join('')}</div>
+    <div class="rlist">${list.map(x => `<button class="${x === now ? 'on' : ''}" data-act="retry-pick" data-k="${x.k}" aria-label="다시 도전 ${x.lv}단계 ${kindText(x)}"><span class="pic">${boardPic(x, 60)}</span><b>${x.lv}단계</b><small>${kindText(x)}</small>${dots(x.run)}</button>`).join('')}</div>
     ${all.length > 3 ? `<small class="muted">${all.length - 3}가지가 더 기다리고 있어요. 하나 졸업하면 나와요</small>` : ''}</div>`;
 }
 
@@ -1163,15 +1289,14 @@ function vStamps() {
     <div class="card"><div class="row"><b style="flex:1;font-size:17px">별 지갑</b><span class="muted" style="font-size:14px">별 ${rate}개 = 도장 1개</span></div>
       <div class="star-row" style="margin-top:8px;flex-wrap:wrap">${range(rate, i => STAR(rate > 10 ? 22 : 28, i < P.wallet ? '#F5B700' : '#E8DCCB')).join('')}</div>
       <div class="muted" style="font-size:13px;margin-top:6px;line-height:1.5">오늘 받은 별 ${daily().stars}${P.dailyCap ? ' / ' + P.dailyCap : ''}<br>힌트 없이 풀면 ⭐3 · 힌트 1번 ⭐2 · 힌트 2번부터 ⭐1 · 오늘의 퍼즐은 ⭐${TODAY_BONUS} 더 · 모래시계 안에 풀면 ⭐${SAND_BONUS} 더</div></div>
+    <button class="btn line" style="flex:none" data-act="badge-jump">${jumpText()}</button>
     <div class="card"><div class="row" style="margin-bottom:10px"><b style="flex:1;font-size:17px">${esc(cur().name)}의 도장판</b><span class="pill">${P.stamps.length}개</span></div>
       <div class="sgrid">${range(slots, i => { const s = P.stamps[i]; return s ? `<button class="stamp${s.g ? ' gold' : ''}" style="transform:rotate(${(i * 37) % 21 - 10}deg)" data-act="stamp-info" data-i="${i}" aria-label="${i + 1}번째 도장, ${esc(friendName(s.f[0], s.f[1]))}">${friendSVG(s.f[0], 40, s.f[1], !!s.g)}</button>` : '<div class="empty"></div>'; }).join('')}</div>
       <div class="muted" style="font-size:13px;margin-top:10px">${next !== undefined ? `다음 칭호 <b>${TITLES[t + 1].name}</b>까지 도장 ${next - P.stamps.length}개` : '가장 높은 칭호를 받았어요!'}${FRIENDS.some(f => !met(f)) ? ` · 도장 ${FRIENDS.find(f => !met(f)).meet}개가 되면 새 캐릭터 친구를 만나요` : ''}</div></div>
     <div class="card"><div class="row" style="margin-bottom:8px"><b style="flex:1;font-size:17px">조각 친구 도감</b><span class="muted" style="font-size:13px">${r ? esc(roundName(r).trim()) + ' 친구들 · ' : ''}${b.got.length} / ${PIECES.length}</span></div>
       <div class="book">${PIECES.map(p => b.got.includes(p.id) ? `<div>${friendSVG(p.id, 44, r, golds.has(p.id))}${esc(p.name)}</div>` : `<div><span class="no" aria-label="아직 못 만난 조각 친구">?</span>${p.n}칸</div>`).join('')}</div>
       <div class="muted" style="font-size:12px;margin-top:8px">도장을 받을 때마다 아직 못 만난 조각 친구가 찍혀요. 21명을 다 모으면 색이 바뀐 새 친구들이 와요. 가끔 반짝 도장도 나와요.${r ? ` 지금까지 ${r}판을 다 모았어요!` : ''}</div></div>
-    <div class="card"><div class="row"><b style="flex:1;font-size:17px">배지</b><b class="muted">${BADGES.filter(x => P.badges[x.id]).length} / ${BADGES.length}</b></div>
-      <div class="muted" style="font-size:12px;margin:2px 0 6px">흐린 배지를 누르면 얻는 방법이 나와요</div>
-      ${[...new Set(BADGES.map(x => x.group))].map(g => `<div style="font-size:13px;font-weight:800;color:var(--prish);margin:8px 0 4px">${g}</div><div class="bgrid">${BADGES.filter(x => x.group === g).map(x => `<button class="bdg${P.badges[x.id] ? ' on' : ''}" data-act="badge-info" data-id="${x.id}" aria-label="${esc(x.name)} 배지${P.badges[x.id] ? '' : ', 아직 못 얻음'}">${medal(x)}<span>${esc(x.name)}</span></button>`).join('')}</div>`).join('')}</div>
+    ${badgeList()}
   </div>${tabs()}`;
 }
 
@@ -1185,7 +1310,8 @@ function vMe() {
       <div style="font-size:14px;font-weight:700;color:var(--prish)">${TITLES[t].name} · 도장 ${P.stamps.length}개 · 별 ${P.starsTotal}개 · 퍼즐 ${P.solvedTotal}개</div></div></div>
     <div class="say" style="font-size:15px">${next === undefined ? '최고 칭호 <b>퍼즐 박사</b>야! 정말 대단해!' : `다음 칭호 <b>${TITLES[t + 1].name}</b>까지 도장 ${next - P.stamps.length}개 남았어. 같이 해 보자!`}
       <div class="bar8"><i style="width:${pct}%"></i></div></div>
-    <h2>칭호와 소품</h2>
+    ${wardrobe()}
+    <h2>칭호</h2>
     ${TITLES.map((ti, i) => `<div class="tier${i === t ? ' cur' : ''}${i > t ? ' lockd' : ''}">${avatarSVG(p.animal, 60, p.bg, 'smile', ti.acc, `${ti.name} 소품`)}
       <div style="flex:1"><div style="font-size:17px;font-weight:900">${ti.name}</div><div class="muted" style="font-size:13px">${i ? `도장 ${th[i]}개` : '처음'}${i === t ? ' · 지금 여기!' : i > t ? ' · 아직 잠겨 있어요' : ''}</div></div></div>`).join('')}
     <div class="row"><button class="btn line" style="flex:1" data-act="edit-me">이름·캐릭터 바꾸기</button>${R.profiles.length > 1 ? `<button class="btn line" style="flex:1" data-act="who">다른 사람</button>` : ''}</div>
@@ -1197,7 +1323,7 @@ function vWho() {
   return `<div class="scroll" style="justify-content:center">
     <div class="center" style="gap:6px"><div class="sp-art">${splashArt(22)}</div><div style="font-size:34px;font-weight:900;color:var(--deep)">퍼즐이랑 놀자!</div></div>
     <div class="big" style="margin-top:6px">누가 퍼즐을 풀까요?</div>
-    <div class="who-grid">${R.profiles.map(p => { const d = loadP(p.id); return `<button class="who-card" data-act="pick" data-id="${p.id}">${avatarSVG(p.animal, 100, p.bg, 'smile', TITLES[tierOf(d)].acc)}<b>${esc(p.name)}</b><small>${TITLES[tierOf(d)].name} · 도장 ${d.stamps.length}개</small></button>`; }).join('')}
+    <div class="who-grid">${R.profiles.map(p => { const d = loadP(p.id); return `<button class="who-card" data-act="pick" data-id="${p.id}">${avatarSVG(p.animal, 100, p.bg, 'smile', accOf(d))}<b>${esc(p.name)}</b><small>${TITLES[tierOf(d)].name} · 도장 ${d.stamps.length}개</small></button>`; }).join('')}
     ${R.profiles.length < MAX_PROFILES ? `<button class="who-card add" data-act="add"><span class="av" style="background:none"><span class="qm" style="background:var(--soft);color:var(--pri);font-size:40px">+</span></span><b style="font-size:18px">새 친구 추가</b><small class="muted">캐릭터를 골라요</small></button>` : ''}</div>
   </div>`;
 }
@@ -1226,7 +1352,7 @@ function vEdit() {
     <h2>어디부터 시작할까요?</h2>
     <div class="seg">${PLEVELS.filter(Boolean).map(l => `<button class="${edit.startLv === l.n ? 'on' : ''}" data-act="ed-lv" data-lv="${l.n}" aria-pressed="${edit.startLv === l.n}" aria-label="${l.n}단계 ${l.name}">${l.n}단계</button>`).join('')}</div>
     <div class="say" style="font-size:15px"><b>${edit.startLv}단계</b> · ${PLEVELS[edit.startLv].name}<br><small class="muted">${esc(LV_SAY[edit.startLv])} · 보드게임 조각 퍼즐을 해 봤다면 3단계쯤부터 시작해도 좋아요. 고른 단계보다 쉬운 단계는 언제든 고를 수 있어요</small></div>
-    <button class="btn pri" style="margin-top:8px" data-act="ed-save">${editId ? '저장하기' : '저장하고 시작하기'}</button>
+    <button class="btn pri" style="margin-top:8px;flex:none" data-act="ed-save">${editId ? '저장하기' : '저장하고 시작하기'}</button>
   </div>`;
 }
 function saveEdit() {
@@ -1261,8 +1387,7 @@ function vParent() {
     ${tlSection()}
     <div class="set"><b>도장 하나에 필요한 별</b><small>퍼즐 하나에 별 1~3개를 받아요 (힌트 없이 ⭐3 · 힌트 1번 ⭐2 · 그 밖에 ⭐1, 오늘의 퍼즐은 ⭐${TODAY_BONUS} 더, 모래시계 안에 풀면 ⭐${SAND_BONUS} 더)</small>
       ${seg('rate', P.rate || 10, [[5, '별 5개'], [10, '별 10개'], [15, '별 15개']])}</div>
-    <div class="set"><b>하루에 받을 수 있는 별</b><small>너무 오래 하지 않도록 정해요. 별을 다 받아도 퍼즐은 계속 풀 수 있어요</small>
-      ${seg('cap', P.dailyCap, [[15, '15개'], [30, '30개'], [45, '45개'], [0, '제한 없음']])}</div>
+    ${capControl()}
     <div class="set"><b>${esc(p.name)}의 칭호 속도</b><small>도장을 몇 개 모으면 칭호가 바뀔지 정해요. 이미 받은 칭호는 내려가지 않아요.</small>
       ${seg('pace', P.pace, PACE_NAMES.map(([k, n]) => [k, `${n}<br><small>${PACES[k].slice(1).join('·')}개</small>`]))}</div>
     <div class="set"><b>시작 단계</b><small>고른 단계부터 시작하고, 도장이 모일수록 다음 단계가 열려요${P.startLv < MAX_LV ? ` (다음 ${P.startLv + 1}단계는 도장 ${lvNeed(P.startLv + 1)}개)` : ''}.</small>
@@ -1297,6 +1422,8 @@ function vReport() {
   const mx = Math.max(1, ...lg.map(x => x.n));
   const lvs = {}; lg.forEach(x => Object.entries(x.lv).forEach(([L, [t, f]]) => { lvs[L] = lvs[L] || [0, 0]; lvs[L][0] += t; lvs[L][1] += f; }));
   const stat = (v, t) => `<div style="flex:1;background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 4px;text-align:center"><div style="font-size:22px;font-weight:900">${v}</div><div class="muted" style="font-size:12px">${t}</div></div>`;
+  const mini = (v, t) => `<div style="flex:1;background:var(--soft);border-radius:14px;padding:9px 4px;text-align:center"><div style="font-size:18px;font-weight:900">${v}</div><div class="muted" style="font-size:12px">${t}</div></div>`;
+  const C = P.cnt, stuck = [...P.retry].sort((x, y) => (y.hn || 0) - (x.hn || 0)).slice(0, 3);
   const hard = Object.entries(lvs).filter(([, [t, f]]) => t >= 3 && f / t < .5).map(([L]) => `${L}단계`);
   return `<div class="row"><b style="font-size:20px;flex:1">${esc(cur().name)}의 기록</b><span class="muted" style="font-size:13px">최근 7일</span></div>
     <div class="row" style="gap:8px">${stat(n, '푼 퍼즐')}${stat(n ? Math.round(100 * solo / n) + '%' : '-', '힌트 없이 풂')}${stat(time, '논 시간')}</div>
@@ -1304,6 +1431,11 @@ function vReport() {
       <div style="display:flex;align-items:flex-end;gap:4px;height:120px;margin-top:8px" role="img" aria-label="날짜별 푼 퍼즐 ${lg.map(x => x.w + ' ' + x.n).join(', ')}">${lg.map(x => `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><span class="muted" style="font-size:11px">${x.n}</span><div style="width:22px;height:${Math.max(3, Math.round(x.n / mx * 80))}px;background:${x.n ? 'var(--pri)' : 'var(--lock)'};border-radius:6px 6px 2px 2px"></div><b style="font-size:12px">${x.w}</b></div>`).join('')}</div></div>
     <div class="card" style="padding:12px;display:flex;flex-direction:column;gap:8px"><b>단계별 힌트 없이 푼 비율</b>
       ${Object.keys(lvs).length ? Object.entries(lvs).sort((x, y) => x[0] - y[0]).map(([L, [t, f]]) => { const pc = Math.round(100 * f / t); return `<div class="row" style="gap:8px;font-size:14px"><span style="width:120px;flex:none">${L}단계 <span class="muted">(${t}개)</span></span><div style="flex:1;height:12px;background:var(--lock);border-radius:6px;overflow:hidden"><div style="width:${pc}%;height:100%;background:${pc >= 70 ? '#4CAF50' : 'var(--pri)'}"></div></div><b style="width:42px;text-align:right">${pc}%</b></div>`; }).join('') : '<span class="muted" style="font-size:14px">아직 푼 퍼즐이 없어요</span>'}</div>
+    <div class="card" style="padding:12px;display:flex;flex-direction:column;gap:10px"><div class="row"><b style="flex:1">모래시계와 다시 도전</b><span class="muted" style="font-size:13px">지금까지</span></div>
+      <div class="row" style="gap:8px">${mini(C.sandTry ? `${C.sandTry}번 중 ${C.sand}번` : '-', '모래시계 안에 풂')}${mini(C.grad + '번', '다시 도전 졸업')}${mini(C.best + '번', '이어서 혼자 최고')}</div></div>
+    <div class="card" style="padding:12px;display:flex;flex-direction:column;gap:4px"><b>자주 막히는 퍼즐</b>
+      ${stuck.length ? `<span class="muted" style="font-size:13px">힌트를 쓴 종류예요. 실물 조각으로 같은 모양을 함께 맞춰 봐도 좋아요. 다시 도전에서 ${GRAD}번 이어서 혼자 풀면 빠져요</span>
+      ${stuck.map(x => `<div class="row stuck"><span class="pic">${boardPic(x, 44)}</span><div style="flex:1"><b>${x.lv}단계</b><div class="muted" style="font-size:13px">${kindText(x)}</div></div><div style="text-align:right;font-size:13px"><b>${x.hn ? `힌트 쓴 판 ${x.hn}개` : '전에 힌트를 썼어요'}</b><br>${dots(x.run)}</div></div>`).join('')}` : '<span class="muted" style="font-size:14px">지금은 없어요</span>'}</div>
     <div class="say" style="background:var(--soft);font-size:14px;line-height:1.6"><b style="color:var(--ink)">살펴볼 점</b><br>
       퍼즐 하나에 조각을 평균 <b>${n ? (rot / n).toFixed(1) : '-'}번</b> 돌렸고, 힌트는 모두 <b>${hint}번</b> 썼어요.${n >= 5 && rot / n > 8 ? ' 돌려 보며 맞추는 편이에요. 놓기 전에 "어느 쪽으로 돌리면 될까?" 하고 먼저 말해 보게 하면 머릿속으로 돌려 보는 연습이 돼요.' : ''}
       ${hard.length ? `<br>${hard.join(', ')}에서 힌트를 자주 썼어요. 한 단계 낮춰 자신감을 쌓아도 좋아요.` : ''}
@@ -1338,6 +1470,28 @@ function backupLoad(file) {
 }
 
 /* ========== 누르기 처리 ========== */
+/* 하루 별 한도 슬라이더 (0은 제한 없음) */
+const STAR_CAPS = [10, 15, 20, 30, 45, 60, 0];
+const capText = v => v ? v + '개' : '제한 없음';
+const capStamp = v => v ? `하루에 도장을 ${Math.floor(v / (P.rate || 10))}개쯤 받을 수 있어요` : '별을 계속 받을 수 있어요';
+function capControl() {
+  const i = Math.max(0, STAR_CAPS.indexOf(P.dailyCap)), v = STAR_CAPS[i];
+  return `<div class="set star-limit" style="--cap:${i / 6 * 100}%"><b id="cap-title">하루에 받을 수 있는 별</b><small>너무 오래 하지 않도록 정해요. 별을 다 받아도 퍼즐은 계속 풀 수 있어요</small>
+    <div class="cap-current">${STAR(28)}<output for="cap-slider">${capText(v)}</output></div>
+    <div class="cap-track"><div class="cap-rail" aria-hidden="true">${STAR_CAPS.map((_, k) => `<i style="left:${k / 6 * 100}%"></i>`).join('')}<span></span></div>
+      <input type="range" id="cap-slider" min="0" max="6" step="1" value="${i}" aria-labelledby="cap-title" aria-valuetext="${capText(v)}"></div>
+    <div class="cap-labels">${STAR_CAPS.map(x => `<button data-act="cap" data-v="${x}" aria-label="${capText(x)}" aria-pressed="${x === v}">${x || '∞'}</button>`).join('')}</div>
+    <small id="cap-stamps">${capStamp(v)}</small></div>`;
+}
+// 끄는 동안 화면을 새로 그리지 않아야 손잡이를 놓치지 않음
+function setStarCap(v) {
+  const box = app.querySelector('.star-limit'), i = STAR_CAPS.indexOf(v), input = box.querySelector('input');
+  P.dailyCap = v; saveP();
+  input.value = i; input.setAttribute('aria-valuetext', capText(v)); box.style.setProperty('--cap', i / 6 * 100 + '%');
+  box.querySelector('output').textContent = capText(v); box.querySelector('#cap-stamps').textContent = capStamp(v);
+  box.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+}
+app.addEventListener('input', e => { if (e.target.id === 'cap-slider') setStarCap(STAR_CAPS[e.target.valueAsNumber]); });
 app.addEventListener('click', e => {
   const el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
   const act = el.dataset.act, d = el.dataset;
@@ -1365,7 +1519,14 @@ app.addEventListener('click', e => {
     'lv-close': () => { lvOpen = false; render(); },
     'lv-pick': () => { lvOpen = false; const lv = Number(d.lv); if (lv !== P.lv || P.rk) { P.lv = lv; P.rk = null; P.cur = null; saveP(); } render(); speak(LV_SAY[lv]); },
     'stamp-info': () => { const s = P.stamps[d.i]; toast(`${Number(d.i) + 1}번째 도장 · ${esc(friendName(s.f[0], s.f[1]))}${s.g ? ' (반짝!)' : ''} · ${s.d} · ${esc(s.e)}`); },
-    'badge-info': () => { const b = BADGES.find(x => x.id === d.id); toast(P.badges[b.id] ? `<b>${esc(b.name)}</b> · ${b.desc} (${P.badges[b.id]})` : `<b>${esc(b.name)}</b> 얻는 방법: ${b.desc}`, 3400); },
+    'badge-info': () => showBadge(d.id),
+    'awards-open': () => document.getElementById('award-list').showModal(),
+    'dlg-close': () => el.closest('dialog').close(),
+    pin: () => pinBadge(d.id),
+    'badge-jump': () => document.getElementById('all-badges').scrollIntoView({ block: 'start' }),
+    'album-open': () => { go('stamps'); document.getElementById('all-badges').scrollIntoView({ block: 'start' }); },
+    wear: () => { P.album.wear = d.id; saveP(); render(); },
+    'result-say': () => speak(lastReward.say, true),
     who: () => go('who'),
     pick: () => { R.current = d.id; saveR(); P = loadP(d.id); GM = null; go('play'); setTimeout(() => speak(`안녕, ${cur().name}!`), 150); },
     add: () => { startEdit(null); render(); },
@@ -1395,7 +1556,7 @@ app.addEventListener('click', e => {
     'orient-close': () => { orientOpen = false; render(); },
     orient: () => { orientPaused = false; G.orient = d.v; store.set('global', G); orientOpen = false; orientLocked = ''; const run = applyOrient(); render(); run.then(ok => { if (ok) toast(`화면 방향: ${ORIENT_NAME[G.orient]}`); }); },
     pace: () => { P.pace = d.v; P.titleMax = Math.max(P.titleMax || 0, tierOf()); saveP(); render(); },
-    cap: () => { P.dailyCap = Number(d.v); saveP(); render(); },
+    cap: () => setStarCap(Number(d.v)),
     rate: () => { P.rate = Number(d.v); while (P.wallet >= P.rate) P.wallet -= P.rate; saveP(); render(); },
     startlv: () => { P.startLv = Number(d.v); P.lv = Math.max(P.lv || 1, P.startLv); P.cur = null; P.rk = null; saveP(); render(); },
     'pp-edit': () => { if (d.id !== R.current) { R.current = d.id; saveR(); P = loadP(d.id); } startEdit(d.id); render(); },

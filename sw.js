@@ -3,11 +3,12 @@
      저장소 이름은 'puzzle-'로 시작하고, 옛 저장소를 지울 때도 'puzzle-'로 시작하는 것만 지워요.
    - 화면(index.html)은 인터넷이 되면 새로 받아 오고(최대 4초 기다림), 안 되면 저장해 둔 것을 써요.
    - GET 요청만 다뤄요. 버전 확인용 HEAD 요청은 그대로 인터넷으로 가요. */
-const CACHE = 'puzzle-v1';
+// 아이콘이나 이 파일을 바꾸면 숫자를 올려요. 그래야 예전 아이콘이 남지 않아요.
+const CACHE = 'puzzle-v2';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
