@@ -255,7 +255,7 @@ h2{font-size:17px;margin:4px 0 0}
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.15.16.12';
+const VERSION = 'v26.12.19.21.08';
 /* ========== 퍼즐 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
 // 조각 21가지: 1~5칸으로 만들 수 있는 모양 전부 (돌리거나 뒤집어서 같은 모양은 하나로 셈)
@@ -958,7 +958,7 @@ function vPlay() {
     <div class="bw" id="bw"><div class="board" id="board"></div></div>
     <div class="tray" id="tray" aria-label="조각 상자"></div>
   </div>
-  <div class="tools" id="tools">${toolsHTML()}</div>${tabs()}`;
+  <div class="tools" id="tools">${toolsHTML()}</div><div class="credit" data-ver>${credit()}</div>${tabs()}`;
 }
 function sandHTML() {
   const s = GM.sand, on = sandOn(GM), pc = Math.max(0, 100 - 100 * s.used / s.lim);
@@ -1746,7 +1746,7 @@ function offApp() {
 /* ========== 시작 화면 · 버전 ==========
    버전 = GitHub에 올라간 시각. 열 때 index.html의 올라간 시각(Last-Modified)을 읽어 vYY.MM.DD.HH.MM(한국 시각)으로 보여 줌 */
 let shownVer = store.get('ver', VERSION);
-const credit = () => `${shownVer} · 만든이 kkakvibe`;
+const credit = () => `${shownVer} · 제작 KKAKVIBE`;
 function fmtVer(d) {
   if (isNaN(d)) return '';
   const p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', year: '2-digit', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(d).forEach(x => { p[x.type] = x.value; });
