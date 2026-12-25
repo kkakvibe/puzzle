@@ -642,7 +642,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.25.09.08';
+const VERSION = 'v26.12.25.22.02';
 /* ========== 퍼즐 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
 // 조각 21가지: 1~5칸으로 만들 수 있는 모양 전부 (돌리거나 뒤집어서 같은 모양은 하나로 셈)
@@ -3512,10 +3512,10 @@ function vParent() {
     <div class="scroll">${ptab === 'rec' ? vReport() : vSettings()}</div>${tabs()}`;
 }
 function vSettings() {
-  const p = cur(), th = PACES[P.pace] || PACES.normal, imp = calcProfiles(), onoff = [[1, '켜기'], [0, '끄기']];
+  const p = cur(), th = PACES[P.pace] || PACES.normal, onoff = [[1, '켜기'], [0, '끄기']];
   const row = (t, s, c, wide) => `<div class="prow${wide ? ' wide' : ''}"><span>${t}${s ? `<small>${s}</small>` : ''}</span>${c}</div>`;
   const G_ = [
-    ['사람', row('부모님 확인', '이 기기의 퍼즐 앱에서 함께 써요', opts('pin', pinData() ? 1 : 0, [[0, '곱셈 문제'], [1, 'PIN 4자리']], '부모님 확인')) + row('사람 고르기', '', `<div class="ppl">${R.profiles.map(x => `<button class="${x.id === R.current ? 'on' : ''}" data-act="pp-pick" data-id="${x.id}">${avatarSVG(x.animal, 44, x.bg)}${esc(x.name)}</button>`).join('')}${R.profiles.length < MAX_PROFILES ? `<button class="add" data-act="add"><b>+</b>사람 추가${imp.length ? '<small>계산에서 불러오기</small>' : ''}</button>` : ''}</div>`)
+    ['사람', row('부모님 확인', '이 기기의 퍼즐 앱에서 함께 써요', opts('pin', pinData() ? 1 : 0, [[0, '곱셈 문제'], [1, 'PIN 4자리']], '부모님 확인')) + row('사람 고르기', '', `<div class="ppl">${R.profiles.map(x => `<button class="${x.id === R.current ? 'on' : ''}" data-act="pp-pick" data-id="${x.id}">${avatarSVG(x.animal, 44, x.bg)}${esc(x.name)}</button>`).join('')}${R.profiles.length < MAX_PROFILES ? `<button class="add" data-act="add"><b>+</b>사람 추가</button>` : ''}</div>`)
       + row('이름', '머리줄에 나와요. 친구와 옷, 소품은 아이가 머리줄 얼굴을 눌러 골라요', `<input id="namein" class="tin" maxlength="10" value="${esc(p.name)}" autocomplete="off" aria-label="이름"><button class="pbtn" data-act="name-save">저장</button>`)
       + (R.profiles.length > 1 ? row(`${esc(p.name)} 지우기`, '이 사람과 모든 기록을 지워요. 되돌릴 수 없어요', `<button class="pbtn nzd" data-act="pp-del" data-id="${p.id}">사람 지우기</button>`) : '')],
     ['도장·칭호', row('별 몇 개에 도장 1개', '기준을 낮추면 남은 별이 바로 도장으로 바뀌어요', opts('rate', P.rate || 10, [5, 10, 15, 20].map(n => [n, n + '개']), '별 몇 개에 도장 1개'))
