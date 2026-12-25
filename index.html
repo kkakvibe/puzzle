@@ -590,7 +590,7 @@ html body :is(.prefs,#p-set) :is(.prow,.p-row){display:flex!important;flex-flow:
 html body :is(.prefs,#p-set) :is(.pbox,.r-box,.p-card)>:is(h2,h3)+:is(.prow,.p-row),html body :is(.prefs,#p-set) .tlset+:is(.prow,.p-row){border-top:0!important}html body :is(.prefs,#p-set) :is(.pbox,.r-box,.p-card)>:is(.prow,.p-row):last-child{padding-bottom:0!important}
 html body :is(.prefs,#p-set) :is(.prow,.p-row)>:is(span:first-child,.p-lab){flex:1 1 calc(150*var(--q))!important;min-width:0!important;font-size:1em!important;font-weight:700!important}html body :is(.prefs,#p-set) :is(.prow,.p-row)>.p-lab>b{display:block!important;font:inherit!important}
 html body :is(.prefs,#p-set) :is(.prow,.p-row) small{display:block!important;margin:0!important;font-size:calc(14*var(--q))!important;font-weight:500!important;line-height:1.5!important;color:var(--qm,#5f666e)!important;overflow-wrap:break-word!important}
-html body :is(.prefs,#p-set) :is(.prow,.p-row)>:not(span:first-child,.p-lab){margin-left:auto!important}html body :is(.prefs,#p-set) :is(.prow,.p-row)>small{flex:0 1 auto!important}html body :is(.prefs,#p-set) :is(.prow,.p-row)>b{font-size:1em!important}html body :is(.prefs,#p-set) :is(.prow,.p-row):has(>b:last-child)>:is(span:first-child,.p-lab){flex-basis:calc(60*var(--q))!important}
+html body :is(.prefs,#p-set) :is(.prow,.p-row)>:not(span:first-child,.p-lab){margin-left:auto!important}html body :is(.prefs,#p-set) :is(.prow,.p-row)>small{flex:0 1 auto!important}html body :is(.prefs,#p-set) :is(.prow,.p-row)>b{font-size:1em!important}html body :is(.prefs,#p-set) :is(.prow,.p-row):has(>b:last-child)>:is(span:first-child,.p-lab){flex-basis:calc(34*var(--q))!important}
 html body :is(.prefs,#p-set) :is(.prow,.p-row) :is(.seg,.sgx,.pseg,.pbtns,.p-name,.namerow,.ppl,.p-people){display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-end!important;flex:0 1 auto!important;width:auto!important;max-width:100%!important;gap:calc(6*var(--q))!important;padding:0!important;border:0!important;background:none!important;border-radius:0!important}
 html body :is(.prefs,#p-set) :is(.prow,.p-row) button:not(.pp,.stp,.ppl *,.lvbtn){flex:none!important;width:auto!important;height:auto!important;min-width:calc(46*var(--q))!important;min-height:calc(46*var(--q))!important;margin:0!important;padding:calc(6*var(--q)) calc(16*var(--q))!important;border-width:2px!important;border-style:solid!important;border-radius:calc(12*var(--q))!important;font-size:calc(16*var(--q))!important;font-weight:800!important;line-height:1.25!important;letter-spacing:inherit!important;box-shadow:none!important;white-space:nowrap!important}
 html body :is(.prefs,#p-set) :is(.prow,.p-row) input:not([type=range],[type=file]){flex:none!important;box-sizing:border-box!important;width:calc(150*var(--q))!important;height:calc(46*var(--q))!important;min-height:0!important;padding:0 calc(12*var(--q))!important;border:2px solid var(--ql)!important;border-radius:calc(12*var(--q))!important;background:#fff!important;font-size:calc(17*var(--q))!important;font-weight:800!important}
@@ -682,11 +682,33 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 .crr em,.crr button{font-style:normal;font-weight:800;font-size:14.5px;line-height:1.25;color:var(--d);background:var(--p);border:0;border-radius:9px;padding:7px 11px;white-space:nowrap;justify-self:end}.crr button{min-height:44px;padding:7px 15px}
 .crr a{color:var(--d);font-weight:800;white-space:nowrap;padding:6px 2px;text-underline-offset:3px}
 .crr.im{grid-template-columns:74px 1fr auto}.crr img{width:74px;height:56px;object-fit:cover;border-radius:10px;background:#eef1f4}
-.crn{margin:0;font-size:15px;line-height:1.55;color:#5d6671}
+.crn{margin:6px auto 0;max-width:640px;font-size:15px;line-height:1.55;color:#5d6671;text-align:center}.crn p{margin:0;word-break:keep-all;text-wrap:balance}.crn p+p{margin-top:5px}
 .crx{margin:0;background:#fff;border:2px solid #dfe4e8;border-radius:20px;padding:18px 22px;font-size:15px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;user-select:text;-webkit-user-select:text}
 .crb{font-family:inherit;font-weight:800;font-size:16px;line-height:1.2;border:2px solid var(--crc,#5b6470);background:#fff;color:var(--crd,#26303a);border-radius:14px;padding:12px 18px;min-height:46px;margin-left:auto;white-space:nowrap}
 @media(max-width:600px){.crw{padding:12px 12px 20px;gap:10px}.crh{gap:10px}.crh button{font-size:15px;padding:10px 14px 10px 11px}.crh h2{font-size:20px}.crh span{display:none}.crt{gap:5px}.crt button{font-size:14px;padding:10px 0;border-radius:12px;letter-spacing:-.03em}.crl{padding:2px 14px}.crr{grid-template-columns:1fr;padding:11px 0}.crr p{font-size:14.5px}.crr b{font-size:16px}.crr em,.crr button{font-size:12.5px;padding:4px 8px;justify-self:start}.crr button{padding:4px 14px}.crr.tx{grid-template-columns:1fr auto}.crr.tx button{grid-area:1/2/3/3}.crr.im{grid-template-columns:62px 1fr}.crr.im img{width:62px;height:50px;grid-row:1/3}.crr.im em{grid-column:2}.crx{font-size:13.5px;padding:14px}}
 /* 출처 끝 */
+.rpPic.zq{width:clamp(120px,34vw,220px);flex:none}.rpPic.zq .zstg{width:100%;aspect-ratio:8/5;pointer-events:none}.rpPic.zq .zbg{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important}
+/* ---------- 부모님 기록 화면: 아홉 앱이 같은 것을 써요 (tools/series). --ra 앱 색, --rs 옅은 앱 색, --rb 막대 색 ---------- */
+.rz{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;zoom:var(--rz,1);width:100%;max-width:1050px;margin:0 auto;padding:2px 0 14px;color:#26221e;word-break:keep-all;overflow-wrap:break-word;text-align:left;line-height:1.5;box-sizing:border-box}
+@media(min-width:1300px){:is(.par,.scroll):has(>.rz){width:100%!important;max-width:1617px!important}}
+.rz *{box-sizing:border-box}
+.rz .rzh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0;font-size:18px;font-weight:800;line-height:1.4}.rz .rzh small,.rz .rzc h3 small{font-size:13px;font-weight:700;color:#696474}
+.rz .rzk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rz .rzk div{background:#fff;border:1.5px solid #e2ddd5;border-radius:16px;padding:9px 3px;text-align:center}.rz .rzk b{display:block;font-size:20px;font-weight:900;line-height:1.35;color:var(--ra)}.rz .rzk span{font-size:13px;font-weight:700;color:#696474}
+.rz[hidden]{display:none}
+.rz .rzg,.rz .rzg>section{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:start;min-width:0}
+.rz .rzc{background:#fff;border:1.5px solid #e2ddd5;border-radius:18px;padding:13px 15px;box-shadow:0 2px 3px #0000000a;min-width:0;font-size:15px}
+.rz .rzc h3{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0 10px;margin:0 0 8px;font-size:17px;font-weight:800;line-height:1.4;color:inherit}
+.rz .rzc p{margin:0 0 8px;font-size:15px;font-weight:600;line-height:1.55;text-wrap:pretty}.rz .rzc>:last-child{margin-bottom:0}.rz .rzc p.no{font-size:14px;color:#696474}
+.rz .rzd{display:flex;gap:5px;height:118px}.rz .rzd>*{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;padding:0;border:0;background:none;box-shadow:none;font:inherit;font-size:13px;font-weight:700;color:inherit}.rz .rzd i{width:58%;max-width:46px;min-height:3px;border-radius:7px 7px 2px 2px;background:var(--rb)}.rz .rzd>:last-child i{background:var(--ra)}
+.rz .rzr{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr) 42px;gap:8px;align-items:center;font-size:14px;font-weight:700;padding:3px 0}.rz .rzr small{font-size:12.5px;font-weight:600;color:#696474}.rz .rzr>div{height:12px;border-radius:6px;background:#ece8e2;overflow:hidden}.rz .rzr>div i{display:block;height:100%;background:var(--ra)}.rz .rzr>b{text-align:right}.rz .rzs{display:block;margin:6px 0 1px;font-size:13px;font-weight:800;color:#696474}
+.rz .rzf{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px}.rz .rzf>*{display:block;border:0;background:var(--rs);border-radius:14px;padding:9px 5px;text-align:center;font:inherit;box-shadow:none;color:inherit}.rz .rzf b{display:block;font-size:18px;font-weight:900;line-height:1.35}.rz .rzf span{display:block;font-size:12.5px;font-weight:700;line-height:1.35;color:#5e5968}
+.rz .rzf:has(>:nth-child(4):last-child){grid-template-columns:1fr 1fr}
+.rz .rzi{display:flex;flex-wrap:wrap;gap:8px}.rz .rzi button{border:0;background:var(--rs);border-radius:12px;padding:6px 12px;min-height:46px;text-align:left;font:inherit;box-shadow:none;color:inherit}.rz .rzi b{display:block;font-size:18px;font-weight:800;line-height:1.35}.rz .rzi small{font-size:12.5px;font-weight:600;color:#5e5968}
+.rz .rzc.help{background:var(--rs);border-color:transparent}.rz .rzw,.rz .rzt{display:inline-block;margin:0 0 5px;padding:4px 11px;border-radius:9px;font-size:14px;font-weight:800;background:#e6f4ea;color:#17694a}.rz .rzt{background:#fdeede;color:#8a430f}
+.rz .rzb{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:13px;background:var(--ra);color:#fff;font:inherit;font-size:15px;font-weight:800;line-height:1.2;min-height:46px;padding:9px 18px;box-shadow:none;width:auto;height:auto}
+@media(orientation:landscape) and (min-width:760px){.rz .rzg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rz .rzr{grid-template-columns:minmax(0,42%) minmax(0,1fr) 42px}}
+/* 부모님 기록 화면 끝 */
+:root{--ra:#B8500F;--rs:#fdeee4;--rb:#f0c3a6}
 </style>
 </head>
 <body>
@@ -694,7 +716,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.26.00.11';
+const VERSION = 'v26.12.26.01.15';
 /* ========== 퍼즐 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
 // 조각 21가지: 1~5칸으로 만들 수 있는 모양 전부 (돌리거나 뒤집어서 같은 모양은 하나로 셈)
@@ -1767,6 +1789,7 @@ function josa(x, base) {
 let AC = null;
 function tone(seq, always) { // 조각을 만지는 소리
   if (!G.sound || !G.taps && !always) return;
+  sndN++;
   try {
     AC = AC || new (window.AudioContext || window.webkitAudioContext)();
     const t0 = AC.currentTime;
@@ -1778,11 +1801,11 @@ function tone(seq, always) { // 조각을 만지는 소리
     });
   } catch (e) {}
 }
-// 1 맞음, 2 틀림, 5 선물, 7 한 판 끝 (다섯 앱이 같은 소리)
-const fxCache = {}; let fxSource = null, fxOrder = 0;
+// 0 누름, 1 맞음, 2 틀림, 5 선물, 7 한 판 끝 (다섯 앱이 같은 소리)
+let sndN = 0; const fxCache = {}; let fxSource = null, fxOrder = 0;
 async function effect(i) {
   if (!G.sound || !(i <= 2 ? G.taps : G.celebrate) || document.hidden) return;
-  const id = ++fxOrder;
+  const id = ++fxOrder; sndN++;
   try {
     AC = AC || new (window.AudioContext || window.webkitAudioContext)();
     if (AC.state === 'suspended') await AC.resume();
@@ -1794,11 +1817,13 @@ async function effect(i) {
   } catch (e) {}
 }
 const SFX = {
-  tap: () => tone([[880, 0, .05, 'sine', .05]]),
+  tap: () => effect(0),
   turn: () => tone([[520, 0, .06, 'triangle', .07], [700, .05, .06, 'triangle', .06]]),
   snap: () => tone([[300, 0, .07, 'square', .05], [600, .04, .1, 'sine', .09]]),
   ok: () => effect(1), bad: () => effect(2), gift: () => effect(5), win: () => effect(7),
 };
+// 단추를 누르면 늘 같은 소리. 그 단추가 다른 소리(맞음·발음·조각)를 냈으면 겹치지 않게 가만히 있음
+document.addEventListener('click', e => { const b = e.composedPath()[0]?.closest?.('button'), n = sndN; if (b && !b.disabled) setTimeout(() => { if (sndN === n) SFX.tap(); }, 0); }, true);
 const canSpeak = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
 let koVoice = null;
 // 다섯 앱이 같은 차례로 목소리를 골라요: 기기 안에 있는 것, ko-KR 먼저. 부모님이 고른 것이 있으면 그것
@@ -1808,6 +1833,7 @@ function pickVoice() { const vs = koVoices(); koVoice = vs.find(v => v.name === 
 if (canSpeak) { pickVoice(); try { speechSynthesis.onvoiceschanged = pickVoice; } catch (e) {} }
 function speak(html, force) {
   if (!canSpeak || !G.sound || (!G.voice && !force) || !html) return;
+  sndN++;
   try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(String(html).replace(/<[^>]+>/g, '')); u.lang = 'ko-KR'; if (koVoice) u.voice = koVoice; u.rate = .92; u.pitch = G.vhigh ? 1.1 : 1; speechSynthesis.speak(u); } catch (e) {}
 }
 document.addEventListener('change', e => { if (e.target.id === 'vsel') { G.vname = e.target.value; store.set('global', G); pickVoice(); speak(VOICE_TEST, true); } });
@@ -2452,23 +2478,23 @@ function finishPuzzle(g) {
 // 결과 화면 (다섯 앱 공통 짜임): 칭찬 → 이 퍼즐 이야기 → 다음 도장까지 → 새 배지 → 버튼
 const callName = n => { const c = n.charCodeAt(n.length - 1) - 0xAC00; return n ? esc(n) + (c >= 0 && c <= 11171 ? (c % 28 ? '아' : '야') : '') + ', ' : ''; };
 function vReward() {
-  const r = lastReward, rate = P.rate || 10, main = r.give ? Math.min(r.earned, r.give) : 0, bonus = r.give - main, today_ = r.mode === 'today', solo = !r.hints && !r.miss;
-  const what = `${today_ ? '오늘의 퍼즐' : `${r.retry ? '다시 도전 · ' : ''}${r.k ? gNm(r.k, r.lv) : '조각 채우기'} <b>${r.k ? gNo(r.k, r.lv) : r.pz.lv}단계</b>`} · ${[r.hints && `힌트 ${r.hints}번`, r.miss && `다시 고르기 ${r.miss}번`].filter(Boolean).join(' · ') || '혼자 힘으로 풀었어.'}`;
-  const goal = r.lvUp ? `${gNo(r.k, r.lvUp)}단계가 열렸어!` : r.retry && r.retry.grad ? '다시 도전 졸업!' : '한 판 완료!';
+  const r = lastReward, qz = r.quest != null, rate = P.rate || 10, main = r.give ? Math.min(r.earned, r.give) : 0, bonus = r.give - main, today_ = r.mode === 'today', solo = !r.hints && !r.miss;
+  const what = qz ? `이야기 미션 <b>${r.quest + 1}번</b> · ${QUEST[r.quest][0]}` : `${today_ ? '오늘의 퍼즐' : `${r.retry ? '다시 도전 · ' : ''}${r.k ? gNm(r.k, r.lv) : '조각 채우기'} <b>${r.k ? gNo(r.k, r.lv) : r.pz.lv}단계</b>`} · ${[r.hints && `힌트 ${r.hints}번`, r.miss && `다시 고르기 ${r.miss}번`].filter(Boolean).join(' · ') || '혼자 힘으로 풀었어.'}`;
+  const goal = qz ? '미션 성공!' : r.lvUp ? `${gNo(r.k, r.lvUp)}단계가 열렸어!` : r.retry && r.retry.grad ? '다시 도전 졸업!' : '한 판 완료!';
   const notes = [r.why, bonus > 0 && `${today_ ? '오늘의 퍼즐' : '모래시계'} 보너스 별 ${bonus}개도 받았어요`, r.sand === 2 && '모래가 떨어지기 전에 다 풀었어요!',
     r.lvUp && `이제 ${gNm(r.k || 'piece', r.lvUp)} ${gNo(r.k, r.lvUp)}단계 · ${r.k ? GAMES[r.k].lv[r.lvUp - 1] : PLEVELS[r.lvUp].name} 퍼즐이 나와요`,
     r.retry ? (r.retry.grad ? `${r.retry.lv}단계 이제 문제없어요` : r.hints ? '괜찮아요! 다음엔 혼자 풀어 봐요' : `${GRAD - r.retry.run}번 더 혼자 풀면 졸업이에요`) : r.hints && !r.k && '이런 퍼즐은 다시 도전에 모아 뒀어요. 단계 고르기에 있어요',
-    r.give && r.earned < 3 && `${r.miss ? '한 번도 안 틀리고' : '힌트 없이'} 풀면 별 3개를 받아요`].filter(Boolean);
+    qz ? `이야기 미션 ${QUEST.length}개 가운데 ${zqDone()}개를 해냈어요` : r.give && r.earned < 3 && `${r.miss ? '한 번도 안 틀리고' : '힌트 없이'} 풀면 별 3개를 받아요`].filter(Boolean);
   if (!notes.length) notes.push(TALK[cur().animal][1]);
-  const stB = '<button data-act="tab" data-v="stamps">도장판 보기</button>', bk = '<button class="rpBack" data-back data-act="tab" data-v="pick">‹ 퍼즐 놀이로 돌아가기</button>';
+  const stB = '<button data-act="tab" data-v="stamps">도장판 보기</button>', bk = '<button class="rpBack" data-back data-act="tab" data-v="pick">‹ 퍼즐 놀이로 돌아가기</button>', qNext = qz ? range(QUEST.length, i => (r.quest + 1 + i) % QUEST.length).find(i => i !== r.quest && !P.quest[i]) ?? (r.quest + 1) % QUEST.length : 0;
   const got = [...r.newFriends.map(f => `<div class="gotf"><div class="stamp big${f.gold ? ' gold' : ''}">${friendSVG(f.t, 76, f.r, f.gold)}</div><span>${f.gold ? '반짝 도장! ' : ''}새 조각 친구 <b>${esc(friendName(f.t, f.r))}</b>${josa(PIECE[f.t].name, '을')} 만났어요!<small>이제 퍼즐에서 ${esc(PIECE[f.t].name)} 조각에 얼굴이 생겨요${f.done ? `<br>조각 친구 ${PIECES.length}명을 다 모았어요! 다음은 ${esc(roundName(f.r + 1).trim())} 친구들이에요` : ''}</small></span></div>`),
     r.tierUp && `<p>새 칭호 <b>${r.tierUp}</b></p>`, r.friend && `<p>새 캐릭터 <b>${r.friend}</b></p>`].filter(Boolean);
   return `${header()}<div class="scroll"><div class="resultPlus"><button class="spk saybtn" data-act="result-say" aria-label="다시 듣기">${SPK}</button>
-    <div class="rpHero">${myAvatar(150)}<div class="rpSpeech"><h2>${callName(cur().name)}${solo ? '혼자 다 풀었어!' : '끝까지 해냈어!'}</h2><p>${what}</p><div class="rpScore">${r.give ? `${range(3, i => STAR(28, i < main ? '#F5B700' : '#E8DCCB')).join('')}<b>별 ${r.give}개</b><span>${goal}</span>` : '<b>오늘 별은 벌써 받았어!</b>'}</div></div></div>
-    <div class="rpCoach"><div class="rpPic">${r.k ? gThumb(r.q) : miniBoard(r.pz, r.placed, 22)}</div><div><b>${notes[0]}</b>${notes.slice(1).map(t => `<small>${t}</small>`).join('')}${r.retry ? dots(r.retry.run) : ''}</div></div>
+    <div class="rpHero">${myAvatar(150)}<div class="rpSpeech"><h2>${callName(cur().name)}${qz ? '미션을 해냈어!' : solo ? '혼자 다 풀었어!' : '끝까지 해냈어!'}</h2><p>${what}</p><div class="rpScore">${r.give ? `${range(3, i => STAR(28, i < main ? '#F5B700' : '#E8DCCB')).join('')}<b>별 ${r.give}개</b><span>${goal}</span>` : '<b>오늘 별은 벌써 받았어!</b>'}</div></div></div>
+    <div class="rpCoach"><div class="rpPic${qz ? ' zq' : ''}">${qz ? zStage(r.work) : r.k ? gThumb(r.q) : miniBoard(r.pz, r.placed, 22)}</div><div><b>${notes[0]}</b>${notes.slice(1).map(t => `<small>${t}</small>`).join('')}${r.retry ? dots(r.retry.run) : ''}</div></div>
     <div class="nzwl"><b>다음 도장까지 ⭐ ${P.wallet} / ${rate}</b><span aria-hidden="true">${range(rate, i => `<i class="${i < P.wallet ? '' : 'no'}">${STAR(24)}</i>`).join('')}</span></div>
     ${got.length ? `<details class="nzgf" open><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 13l-2 9 4-2 3 3 3-3 4 2-2-9z" fill="#d98a1f"/><circle cx="12" cy="9" r="8" fill="#ffcd45"/><circle cx="12" cy="9" r="5.2" fill="#fff3c4"/></svg><span>${r.newFriends.length ? '새 도장을 받았어요' : '선물을 받았어요'}</span><b>보기 ›</b></summary>${got.join('')}</details>` : ''}${resultBadges(r.newBadges)}
-    <div class="rpActions">${today_ ? stB + bk : `${bk}${stB}<button data-act="tab" data-v="${r.k ? 'game' : 'play'}">다음 퍼즐</button>`}</div></div></div>${tabs()}`;
+    <div class="rpActions">${qz ? `<button class="rpBack" data-back data-act="zq-home">‹ 미션 고르기</button>${stB}<button data-act="zq-open" data-i="${qNext}">다음 미션</button>` : today_ ? stB + bk : `${bk}${stB}<button data-act="tab" data-v="${r.k ? 'game' : 'play'}">다음 퍼즐</button>`}</div></div></div>${tabs()}`;
 }
 
 /* --- 단계 고르기 · 다시 도전 --- */
@@ -3649,8 +3675,8 @@ function zqTry(run, on) {
 }
 function zqWin() {
   const i = zq, first = !P.quest[i]; zStop(); P.quest[i] = 1;
-  const a = award('quest' + i, first ? 3 : 1, 0, `이야기 미션 ${i + 1}`), nb = checkBadges(); saveP(); SFX.win(); zw = null; zq = null; zqList = true; render();
-  const m = `해냈어요!${a.give ? ` 별 ${a.give}개를 받았어요.` : ''}${zBadgeSay(nb)}`; toast(m, 4000); speak(m); openGift(giftList({ ...a, newBadges: nb })); checkBook();
+  const a = award('quest' + i, first ? 3 : 1, 0, `이야기 미션 ${i + 1}`), newBadges = checkBadges(), work = zw; saveP(); SFX.win(); zw = null; zq = null; zqList = true;
+  showReward({ mode: 'free', quest: i, work, hints: 0, miss: 0, sand: 0, retry: null, newBadges, lvUp: 0, ...a }); speak(lastReward.say);
 }
 function vStory() {
   if (!zw && zqList) return vQuest();
@@ -4110,6 +4136,21 @@ function openGift(list) {
 /* --- 부모님 --- */
 
 /* --- 부모님: 기록 보기 (최근 7일) --- */
+// 부모님 기록 화면 조각: 아홉 앱이 같은 것을 써요 (tools/series)
+const RZ = {
+  top: (from, kpi) => `<div class="rzh"><b>최근 7일</b><small>${from} ~ 오늘</small></div><div class="rzk">${kpi.map(([v, t]) => `<div><b>${v}</b><span>${t}</span></div>`).join('')}</div>`,
+  card: (t, h, s = '', c = '') => `<div class="rzc ${c}"><h3>${t}${s ? `<small>${s}</small>` : ''}</h3>${h}</div>`,
+  days: (l, attr) => { const mx = Math.max(1, ...l.map(x => x[1])); return `<div class="rzd">${l.map(([w, n], i) => `<button type="button" ${attr(i)} aria-label="${w} ${n}">${n}<i data-h="${Math.max(3, Math.round(n / mx * 72))}"></i>${w}</button>`).join('')}</div>`; },
+  rate: (name, small, pc, ok = true) => `<div class="rzr"><span>${name}${small ? ` <small>${small}</small>` : ''}</span><div><i style="width:${pc}%"></i></div><b>${ok ? pc + '%' : '–'}</b></div>`,
+  tiles: l => `<div class="rzf">${l.map(([v, t, a]) => a ? `<button type="button" ${a}><b>${v}</b><span>${t}</span></button>` : `<div><b>${v}</b><span>${t}</span></div>`).join('')}</div>`,
+  no: t => `<p class="no">${t}</p>`,
+  change: (good, more, s = '') => RZ.card('어떤 점이 달라졌나요?', `<b class="rzw">잘하고 있어요</b><p>${good}</p><b class="rzt">더 연습해요</b>${more[0] === '<' ? more : `<p>${more}</p>`}`, s),
+  help: h => RZ.card('오늘은 이렇게 도와주세요', h[0] === '<' ? h : `<p>${h}</p>`, '', 'help'),
+};
+// 화면 크기에 맞춘 글자 배율: 앱마다 바깥 배율이 달라서, 곱한 결과가 같아지게 나눠 줌
+const rzFit = () => { for (const e of document.querySelectorAll('.rz')) { for (const i of e.querySelectorAll('i[data-h]')) i.style.height = i.dataset.h + 'px'; let z = 1; for (let p = e.parentElement; p; p = p.parentElement) z *= parseFloat(getComputedStyle(p).zoom) || 1; const v = (Math.max(1, Math.min(1.5, Math.min(innerWidth, innerHeight) / 700)) / z).toFixed(4); if (e.style.getPropertyValue('--rz') !== v) e.style.setProperty('--rz', v); } };
+new MutationObserver(rzFit).observe(document.documentElement, { childList: true, subtree: true }); addEventListener('resize', rzFit);
+// 부모님 기록 화면 조각 끝
 function vReport() {
   const days = range(7, i => { const d = new Date(); d.setDate(d.getDate() - 6 + i); return { k: dkey(d), w: i === 6 ? '오늘' : '일월화수목금토'[d.getDay()] }; });
   const lg = days.map(x => Object.assign({ w: x.w, n: 0, solo: 0, ms: 0, rot: 0, hint: 0, lv: {} }, P.log[x.k] || {}));
@@ -4119,27 +4160,18 @@ function vReport() {
   const lvs = {}; lg.forEach(x => Object.entries(x.lv).forEach(([L, [t, f]]) => { lvs[L] = lvs[L] || [0, 0]; lvs[L][0] += t; lvs[L][1] += f; }));
   const pn = Object.values(lvs).reduce((t, x) => t + x[0], 0), gs = {}; // 조각 채우기로 푼 수, 새 놀이별 [푼 수, 혼자 푼 수]
   lg.forEach(x => Object.entries(x.g || {}).forEach(([k, [t, f]]) => { gs[k] = gs[k] || [0, 0]; gs[k][0] += t; gs[k][1] += f; }));
-  const rate = (name, t, f) => { const pc = Math.round(100 * f / t); return `<div class="row" style="gap:8px;font-size:14px"><span style="width:150px;flex:none">${name} <span class="muted">(${t}개)</span></span><div style="flex:1;height:12px;background:var(--lock);border-radius:6px;overflow:hidden"><div style="width:${pc}%;height:100%;background:${pc >= 70 ? '#4CAF50' : 'var(--pri)'}"></div></div><b style="width:42px;text-align:right">${pc}%</b></div>`; };
-  const mini = (v, t) => `<div style="flex:1;background:var(--soft);border-radius:14px;padding:9px 4px;text-align:center"><div style="font-size:18px;font-weight:900">${v}</div><div class="muted" style="font-size:12px">${t}</div></div>`;
+  const rate = (name, t, f) => RZ.rate(name, t + '개', Math.round(100 * f / t));
   const C = P.cnt, stuck = [...P.retry].sort((x, y) => (y.hn || 0) - (x.hn || 0)).slice(0, 3);
   const hard = Object.entries(lvs).filter(([, [t, f]]) => t >= 3 && f / t < .5).map(([L]) => `${L}단계`);
-  return `<div class="pt2"><b>최근 7일</b><small>${+days[0].k.slice(5, 7)}월 ${+days[0].k.slice(8)}일 ~ 오늘</small></div>
-    <div class="kpi"><div><b>${n}개</b>푼 퍼즐</div><div><b>${n ? Math.round(100 * solo / n) + '%' : '-'}</b>한 번에 풂</div><div><b>${time}</b>놀이 시간</div></div><div class="rp">
-    <div class="card" style="padding:12px"><b>날짜별 푼 퍼즐</b>
-      <div style="display:flex;align-items:flex-end;gap:4px;height:120px;margin-top:8px" role="img" aria-label="날짜별 푼 퍼즐 ${lg.map(x => x.w + ' ' + x.n).join(', ')}">${lg.map(x => `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><span class="muted" style="font-size:11px">${x.n}</span><div style="width:22px;height:${Math.max(3, Math.round(x.n / mx * 80))}px;background:${x === lg[6] ? 'var(--acc)' : x.n ? 'var(--accl)' : 'var(--lock)'};border-radius:6px 6px 2px 2px"></div><b style="font-size:12px">${x.w}</b></div>`).join('')}</div></div>
-    <div class="card" style="padding:12px;display:flex;flex-direction:column;gap:8px"><b>조각 채우기 · 힌트 없이 푼 비율</b>
-      ${pn ? Object.entries(lvs).sort((x, y) => x[0] - y[0]).map(([L, [t, f]]) => rate(L + '단계', t, f)).join('') : '<span class="muted" style="font-size:14px">아직 푼 퍼즐이 없어요</span>'}</div>
-    <div class="card" style="padding:12px;display:flex;flex-direction:column;gap:8px"><b>다른 놀이 · 한 번에 푼 비율</b><span class="muted" style="font-size:13px">힌트도 틀린 답도 없이 푼 판이에요</span>
-      ${GKEYS.filter(k => gs[k]).map(k => rate(`${GAMES[k].name} <span class="muted">${gTop(k)}단계</span>`, ...gs[k])).join('') || '<span class="muted" style="font-size:14px">아직 푼 퍼즐이 없어요</span>'}</div>
-    <div class="card" style="padding:12px;display:flex;flex-direction:column;gap:10px"><div class="row"><b style="flex:1">모래시계와 다시 도전</b><span class="muted" style="font-size:13px">지금까지</span></div>
-      <div class="row" style="gap:8px">${mini(C.sandTry ? `${C.sandTry}번 중 ${C.sand}번` : '-', '모래시계 안에 풂')}${mini(C.grad + '번', '다시 도전 졸업')}${mini(C.best + '번', '이어서 혼자 최고')}</div></div>
-    <div class="card" style="padding:12px;display:flex;flex-direction:column;gap:4px"><b>자주 막히는 퍼즐</b>
-      ${stuck.length ? `<span class="muted" style="font-size:13px">힌트를 쓴 종류예요. 실물 조각으로 같은 모양을 함께 맞춰 봐도 좋아요. 다시 도전에서 ${GRAD}번 이어서 혼자 풀면 빠져요</span>
-      ${stuck.map(x => `<div class="row stuck"><span class="pic">${boardPic(x, 44)}</span><div style="flex:1"><b>${x.lv}단계</b><div class="muted" style="font-size:13px">${kindText(x)}</div></div><div style="text-align:right;font-size:13px"><b>${x.hn ? `힌트 쓴 판 ${x.hn}개` : '전에 힌트를 썼어요'}</b><br>${dots(x.run)}</div></div>`).join('')}` : '<span class="muted" style="font-size:14px">지금은 없어요</span>'}</div>
-    <div class="say" style="background:var(--soft);font-size:14px;line-height:1.6"><b style="color:var(--ink)">살펴볼 점</b><br>
-      조각 채우기 한 판에 조각을 평균 <b>${pn ? (rot / pn).toFixed(1) : '-'}번</b> 돌렸고, 힌트는 모두 <b>${hint}번</b> 썼어요.${pn >= 5 && rot / pn > 8 ? ' 돌려 보며 맞추는 편이에요. 놓기 전에 "어느 쪽으로 돌리면 될까?" 하고 먼저 말해 보게 하면 머릿속으로 돌려 보는 연습이 돼요.' : ''}
+  const top = RZ.top(`${+days[0].k.split('-')[1]}월 ${+days[0].k.split('-')[2]}일`, [[n + '개', '푼 퍼즐'], [n ? Math.round(100 * solo / n) + '%' : '–', '한 번에 풂'], [time, '놀이 시간']]), chart = RZ.card('날짜별 푼 퍼즐', RZ.days(lg.map(x => [x.w, x.n]), i => `data-act="day-info" data-k="${days[i].k}"`), '눌러서 자세히 보기');
+  return `<div class="rz">${top}<div class="rzg"><section>${chart}
+    ${RZ.card('조각 채우기 · 힌트 없이 푼 비율', pn ? Object.entries(lvs).sort((x, y) => x[0] - y[0]).map(([L, [t, f]]) => rate(L + '단계', t, f)).join('') : RZ.no('아직 푼 퍼즐이 없어요'))}
+    ${RZ.card('다른 놀이 · 한 번에 푼 비율', GKEYS.filter(k => gs[k]).map(k => rate(`${GAMES[k].name} <small>${gTop(k)}단계</small>`, ...gs[k])).join('') || RZ.no('힌트도 틀린 답도 없이 푼 판이에요. 아직 푼 퍼즐이 없어요'))}</section><section>${RZ.card('자주 막히는 퍼즐', stuck.length ? `<p class="no">힌트를 쓴 종류예요. 실물 조각으로 같은 모양을 함께 맞춰 봐도 좋아요. 다시 도전에서 ${GRAD}번 이어서 혼자 풀면 빠져요</p>
+      ${stuck.map(x => `<div class="row stuck"><span class="pic">${boardPic(x, 44)}</span><div style="flex:1"><b>${x.lv}단계</b><div class="muted" style="font-size:13px">${kindText(x)}</div></div><div style="text-align:right;font-size:13px"><b>${x.hn ? `힌트 쓴 판 ${x.hn}개` : '전에 힌트를 썼어요'}</b><br>${dots(x.run)}</div></div>`).join('')}` : RZ.no('지금은 없어요'))}
+    ${RZ.help(`${pn ? `조각 채우기 한 판에 조각을 평균 <b>${(rot / pn).toFixed(1)}번</b> 돌렸고, 힌트는 모두 <b>${hint}번</b> 썼어요.` : '조각 채우기를 하면 조각을 몇 번 돌려 봤는지 알려 드려요.'}${pn >= 5 && rot / pn > 8 ? ' 돌려 보며 맞추는 편이에요. 놓기 전에 "어느 쪽으로 돌리면 될까?" 하고 먼저 말해 보게 하면 머릿속으로 돌려 보는 연습이 돼요.' : ''}
       ${hard.length ? `<br>${hard.join(', ')}에서 힌트를 자주 썼어요. 한 단계 낮춰 자신감을 쌓아도 좋아요.` : ''}
-      <br><span class="muted">돌린 횟수는 아이 별에 들어가지 않아요. 여기서만 보여요.</span></div></div>`;
+      <br><small>돌린 횟수는 아이 별에 들어가지 않아요. 여기서만 보여요.</small>`)}
+    ${RZ.card('지금까지 모은 기록', RZ.tiles([[C.sandTry ? `${C.sandTry}번 중 ${C.sand}번` : '–', '모래시계 안에 풂'], [C.grad + '번', '다시 도전 졸업'], [C.best + '번', '이어서 혼자 최고']]))}</section></div></div>`;
 }
 
 /* --- 기록 파일 --- */
@@ -4205,7 +4237,7 @@ const CR = (() => {
     const T = CREDIT.tabs, [name, rows, note] = T[tab];
     v.innerHTML = `<div class="crw"><div class="crh"><button type="button" data-crb>‹ ${txt ? '사용 조건 글' : '앱 정보'}</button><h2 tabindex="-1">${txt ? h(txt[0]) : '출처와 사용 조건'}</h2><span>${h(CREDIT.app)}</span></div>`
       + (txt ? `<pre class="crx">${h(txt[1])}</pre>` : (T.length > 1 ? `<div class="crt">${T.map((t, i) => `<button type="button" class="${i === tab ? 'on' : ''}" aria-pressed="${i === tab}" data-crt="${i}">${h(t[0])}</button>`).join('')}</div>` : '')
-      + `<div class="crl">${name === '사용 조건 글' ? rows.map(([n, who], i) => `<div class="crr tx"><b>${h(n)}</b><p>${h(who)}</p><button type="button" data-crx="${i}">글 보기 ›</button></div>`).join('') : rows.map(row).join('')}</div>` + (note ? `<p class="crn">${h(note)}</p>` : '')) + '</div>';
+      + `<div class="crl">${name === '사용 조건 글' ? rows.map(([n, who], i) => `<div class="crr tx"><b>${h(n)}</b><p>${h(who)}</p><button type="button" data-crx="${i}">글 보기 ›</button></div>`).join('') : rows.map(row).join('')}</div>` + (note ? `<div class="crn">${note.split(/(?<=[요다음]\.) +/).map(s => `<p>${h(s)}</p>`).join('')}</div>` : '')) + '</div>';
     v.scrollTop = 0; v.querySelector('h2').focus({ preventScroll: true });
   };
   const close = () => { if (!v) return; v.remove(); v = null; txt = null; document.removeEventListener('click', out, true); removeEventListener('resize', place); if (from && from.isConnected) from.focus(); };
@@ -4290,6 +4322,8 @@ app.addEventListener('click', e => {
     pin: () => { if (!parentOk) return; if (d.v === '1') gateBox(pinSetup); else if (pinData()) gateBox(() => { store.del(PIN); render(); }); },
     tog: () => { const [k, v] = d.v.split(':'); if (!['sound', 'voice', 'taps', 'celebrate', 'intro', 'lessMotion', 'vhigh'].includes(k)) return; G[k] = v === '1'; store.set('global', G); if (!G.sound || !G.voice) hush(); render(); if (k === 'vhigh') speak(VOICE_TEST, true); },
     'voice-test': () => speak(VOICE_TEST, true),
+    'day-info': () => { const x = Object.assign({ n: 0, solo: 0, ms: 0 }, P.log[d.k]), [, m, a] = d.k.split('-').map(Number), o = overlay(`<h2>${m}월 ${a}일</h2><p>푼 퍼즐 ${x.n}개 · 한 번에 푼 퍼즐 ${x.solo}개<br>놀이 시간 ${Math.floor(x.ms / 60e3)}분</p><div class="bts"><button class="bd">좋아요</button></div>`), b = o.querySelector('.bd'); b.onclick = () => o.remove(); b.focus(); },
+
     'off-ask': () => { offStep = 'ask'; render(); },
     'tl-on': () => { P.tlOn = d.v === '1'; tlReset(); render(); },
     'tl-step': () => setTl(P.tlMin + +d.v),
@@ -4407,7 +4441,7 @@ const isApp = () => { try { return ['fullscreen', 'standalone', 'minimal-ui'].so
 function vOrient() {
   return `<div class="ov"><div class="box" role="dialog" aria-modal="true" aria-label="화면 방향"><h2>화면 방향</h2>
     ${ORIENTS.map(([k, n, t]) => `<button class="olist${G.orient === k ? ' on' : ''}" data-act="orient" data-v="${k}" aria-pressed="${G.orient === k}"><b>${n}</b><small>${t}</small></button>`).join('')}
-    <p>방향 고정은 전체 화면에서만 돼요.</p><div class="bts"><button class="bw" data-act="orient-close">닫기</button></div></div></div>`;
+    <p>방향을 고정하면 화면이 꽉 차게 바뀔 수 있어요.</p><div class="bts"><button class="bw" data-act="orient-close">닫기</button></div></div></div>`;
 }
 async function applyOrient(quiet) {
   const o = G.orient, so = screen.orientation;
