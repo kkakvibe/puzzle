@@ -512,7 +512,7 @@ body.res-on #app:not(.resbk) .rpPic svg{height:96px}
 @media(min-height:701px) and (max-height:820px){.npad{gap:7px}.npad button{min-height:49px}}
 
 /* ===== 놀이 고르기: 5묶음 × 4장이 화면을 꽉 채움 ===== */
-.ptabs{grid-template-columns:repeat(5,minmax(0,1fr))}.ptabs button{word-break:keep-all}
+.ptabs{grid-template-columns:repeat(6,minmax(0,1fr))}@media(max-width:599px){.ptabs{grid-template-columns:repeat(3,minmax(0,1fr))}}.ptabs button{word-break:keep-all}
 #app.v-pick .pgrid{flex:1 0 auto;grid-auto-rows:minmax(auto,1fr)}#app.v-pick .pcard{justify-content:center}
 @media(orientation:portrait) and (max-width:599px){#app.v-pick .pcard .pic{flex:0 1 128px;height:auto;min-height:70px;width:84%}#app.v-pick .pcard b{font-size:18px}}
 @media(orientation:portrait) and (min-width:1100px){.nzbook .sg30{min-height:calc(var(--H) - 376px);align-content:space-between}}
@@ -628,6 +628,13 @@ html body .st-w{display:flex!important;flex-direction:column!important}html body
 html body .st-g{flex:1!important;grid-template-columns:repeat(9,minmax(0,1fr))!important;grid-auto-rows:minmax(84px,1fr)!important;gap:6px!important}html body .st-g>button{border-width:1.5px!important;border-radius:12px!important;padding:0!important;font-size:13.5px!important;gap:0!important}html body .st-g>button>:is(svg,img,.face,.av,.ava,span:first-child){width:48px!important;height:48px!important}html body .st-g>button>:is(b,span:not(:first-child)){font-size:13.5px!important}html body .st-g>button small{font-size:11px!important}
 html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]){height:44px!important;font-size:17px!important;border-radius:14px!important;box-shadow:0 3px 0 #0003!important}html body .st-b>button.w{flex-basis:110px!important;font-size:16px!important;border-width:2px!important;box-shadow:none!important}html body .st-w{gap:10px!important}html body .st-l{grid-auto-rows:minmax(74px,auto)!important;gap:6px!important}html body .st-l>button{padding:3px 9px!important;border-width:1.5px!important;border-radius:12px!important}html body .st-l em{font-size:12px!important}html body .st-l b{font-size:14.5px!important}html body .st-l i{font-size:13px!important}html body .st-d{gap:5px!important;padding:8px 10px!important;border-radius:14px!important}html body .st-d>span{font-size:12px!important;padding:2px 9px!important}html body .st-d h3{font-size:16px!important}html body .st-d>div{min-height:0!important;padding:5px!important;font-size:23px!important;border-radius:12px!important}html body .st-d p{font-size:13px!important;line-height:1.4!important}html body .st-o{width:58px!important;height:58px!important;font-size:32px!important}html body .st-j{font-size:12px!important}html body .st-j b{font-size:30px!important}html body .st-d svg{width:46px!important;margin:-5px!important}html body .st-d img{width:42px!important;height:42px!important}}
 :root{--sta:#C1560F;--stl:#FCEADF;--stb:#FBFAF7}
+.abc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.abc span{display:flex;flex-direction:column;align-items:center;padding:5px 0;border-radius:11px;background:#fff;border:2px solid var(--line);font-size:16px;font-weight:700;color:var(--muted)}.abc b{font-size:20px;color:var(--ink,#2b211a)}
+.fboxes{display:flex;flex-direction:column;gap:7px}.fbox{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 8px;border-radius:16px;background:#fff;border:2.5px solid color-mix(in srgb,var(--c) 35%,#fff)}.fbox.on{border-color:var(--c);box-shadow:0 0 0 2px var(--c)}.fbox.lock{background:#F4EDE6}.fbox button{width:44px;height:44px;border-radius:12px;background:var(--soft);color:var(--prish);display:grid;place-items:center}.fbox button svg{width:27px;height:27px}.fbox .fnm{background:var(--c);color:#fff;font-weight:900;font-size:18px;min-width:52px;width:auto;padding:0 8px}.fbox .at{background:#4CAF50}.fbox .bad{background:#D7263D;color:#fff}.fbox .slot{width:44px;height:44px;border:2.5px dashed #D9C2AE;border-radius:12px}.fnt{width:100%;height:100%;display:grid;place-items:center;border-radius:12px;background:var(--c);color:#fff;font-size:20px}.fbox .at .fnt{background:#4CAF50}.fbox .bad .fnt{background:#D7263D}
+.znumb{position:absolute;left:10px;top:10px;z-index:3;min-width:56px;padding:6px 14px;border-radius:14px;background:#fff;border:3px solid #C6342B;color:#C6342B;font:900 28px/1.1 inherit;font-style:normal;text-align:center}.zqn{margin-left:auto;font-size:calc(18*var(--s));color:var(--prish)}.zqt{white-space:normal!important;text-align:left;line-height:1.3}.zq.ok{border-color:#7FB98A}.zqk{position:absolute;right:8px;top:8px;width:38px;height:38px;border-radius:50%;background:#2F8F4E;color:#fff;display:grid;place-items:center;box-shadow:0 0 0 3px #fff}.zqk svg{width:24px;height:24px}
+.gctl.fctl .cmdrow button{height:54px}#app .zall{grid-template-columns:repeat(9,minmax(0,1fr))}
+@media(max-width:599px){.fbox{padding:4px 6px;gap:4px}.fbox button,.fbox .slot{width:36px;height:36px}.fbox .fnm{min-width:40px;font-size:15px}.fctl .cmdrow{gap:5px}.gctl.fctl .cmdrow button{height:46px}}
+@media(max-width:599px) and (max-height:760px){.fboxes{flex-direction:row;flex-wrap:wrap;gap:5px}.fbox{flex:1 1 auto}.fbox button,.fbox .slot{width:29px;height:32px}.fbox .fnm{min-width:32px;padding:0 5px}.fbox button svg{width:22px;height:22px}}
+@media(orientation:landscape) and (max-height:480px){#app.v-game>header{display:none}.fbox{padding:3px 6px;gap:4px;border-radius:11px}.fboxes{gap:4px}.fbox button,.fbox .slot{width:30px;height:30px}.fbox .fnm{min-width:38px;font-size:14px}html .gctl .cmdrow button,html .gctl .cmdrow .btn.pri{height:38px}.cmds.big{min-height:0;padding:4px}.cmds.big button,.cmds.big .slot{height:36px}.gctl .btn,.gctl .btn.pri{height:38px}.abc{gap:3px}.abc span{padding:1px 0;font-size:12px}.abc b{font-size:15px}}
 </style>
 </head>
 <body>
@@ -635,7 +642,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.24.15.10';
+const VERSION = 'v26.12.25.09.08';
 /* ========== 퍼즐 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
 // 조각 21가지: 1~5칸으로 만들 수 있는 모양 전부 (돌리거나 뒤집어서 같은 모양은 하나로 셈)
@@ -995,8 +1002,11 @@ function roboSolve(z, from = z.start, got = z.star == null) {
   return null;
 }
 /* 11~15단계: 코딩. 문제에 풀이를 함께 넣어 둬요
-   11 같은 명령 묶기 { slots, sol: [[방향, 번], …] } · 12 통째로 되풀이 { len, sol: { a, n } } · 13 틀린 곳 찾기 { prog, bug, sol } · 14·15 색깔 규칙 { tiles: { 칸: 색 }, sol: 'LR…' } */
-const CODE_MAX = 15;
+   11 같은 명령 묶기 { slots, sol: [[방향, 번], …] } · 12 통째로 되풀이 { len, sol: { a, n } } · 13 틀린 곳 찾기 { prog, bug, sol } · 14·15 색깔 규칙 { tiles: { 칸: 색 }, sol: 'LR…' } · 16·17 막힐 때까지 { far, slots, sol: '방향…' } */
+// 막히거나 집에 닿을 때까지 쭉 가기 → { p, got, n 걸음 수 }
+function roboFar(z, p, d, got) { let n = 0; for (let q; (q = roboStep(z, p, d)); ) { p = q; n++; got = got || p.y * z.s + p.x === z.star; if (got && p.y * z.s + p.x === z.goal) break; } return { p, got, n }; }
+function farSolve(z, p, got, cap = 6) { let q = [[p, got, '']]; const seen = new Set(); for (let k = 0; k <= cap; k++) { const nx = []; for (const [a, g, w] of q) { if (g && a.y * z.s + a.x === z.goal) return w; for (const d of '0123') { const o = roboFar(z, a, d, g), id = [o.p.x, o.p.y, o.got].join(); if (o.n && !seen.has(id)) { seen.add(id); nx.push([o.p, o.got, w + d]); } } } q = nx; } return null; }
+const CODE_MAX = 17;
 function codeWalk(s, x, y, moves) { // 지나는 칸들. 판 밖이거나 지난 칸을 또 밟으면 null
   const out = [y * s + x];
   for (const c of moves) { x += G_DIR[+c][0]; y += G_DIR[+c][1]; const i = y * s + x; if (x < 0 || y < 0 || x >= s || y >= s || out.includes(i)) return null; out.push(i); }
@@ -1006,6 +1016,10 @@ function makeCode15(lv, rnd) {
   const pickd = a => a[Math.floor(rnd() * a.length)], walls = (s, way, k) => range2(s * s, i => i).filter(i => !way.includes(i) && rnd() < k);
   const mk = (s, way, extra, k) => { const a = way[0], w = walls(s, way, k); return { g: 'robo', lv, s, turn: 0, start: { x: a % s, y: Math.floor(a / s), d: 1 }, goal: way[way.length - 1], star: null, walls: w, key: 'c' + lv + [a, way[way.length - 1], w].join('-') + JSON.stringify(extra), ...extra }; };
   return until(() => {
+    if (lv > 15) {
+      const s = lv === 16 ? 6 : 7, c = shuffle(range2(s * s, i => i), rnd), a = c.pop(), goal = c.pop(), star = lv === 17 ? c.pop() : null, w = c.slice(0, rint(rnd, s + 1, s * 2)), z = { g: 'robo', lv, s, turn: 0, far: 1, start: { x: a % s, y: Math.floor(a / s), d: 1 }, goal, star, walls: w }, sol = farSolve(z, z.start, star == null);
+      return sol && sol.length >= (lv === 16 ? 3 : 4) && sol.length <= (lv === 16 ? 4 : 5) ? Object.assign(z, { sol, slots: sol.length, key: 'c' + lv + [a, goal, star, w.slice().sort()].join('-') }) : null;
+    }
     if (lv === 11) {
       const s = 6, k = pickd([2, 2, 3]), sol = []; let d = rint(rnd, 0, 3);
       for (let i = 0; i < k; i++) { sol.push([String(d), rint(rnd, 2, 5)]); d = (d + pickd([1, 3])) % 4; }
@@ -1283,7 +1297,55 @@ function makeBeam(lv, rnd) {
     z.m = Object.fromEntries(Object.keys(sol).map(i => [i, rint(rnd, 0, 1)])); return beamHit(z, z.m).length || used.filter(i => z.m[i] !== sol[i]).length < Math.ceil(L.k / 2) ? null : Object.assign(z, { used, key: 'y' + lv + JSON.stringify([from, z.m, z.stars, z.walls]) });
   }, 40000);
 }
-const MAKERS = { gone: makeGone, pipe: makePipe, pour: makePour, beam: makeBeam, memo: makeMemo, simon: makeSimon, code: makeCode, set3: makeSet3, hop: makeHop, slip: makeSlip,  blocks: makeBlocks, sudo: makeSudo, cars: bankCars, robo: makeRobo, path: makePath, scale: makeScale, mirror: makeMirror, nono: makeNono, same: makeSame };
+/* 20. 비밀 신호: 1은 켜고 0은 꺼요. t: paint 그림 · rle 묶음 · num 수 · word 글자 · send 신호로 바꾸기 · err 틀린 칸 */
+const SIG_PIC = {
+  4: ['상자 1111 1001 1001 1111', '계단 1000 1100 1110 1111', '의자 1000 1000 1111 1001', '모자 0110 0110 1111 0000', '나무 0110 1111 0110 0110', '비스듬한 줄 1000 0100 0010 0001', '바둑판 1010 0101 1010 0101', '디귿 1111 1000 1000 1111', '탁자 1111 1001 1001 1001'],
+  5: ['하트 01010 11111 11111 01110 00100', '집 00100 01110 11111 11011 11011', '나무 01110 11111 01110 00100 00100', '화살표 00100 01110 10101 00100 00100', '우산 01110 11111 00100 00100 01100', '계단 10000 11000 11100 11110 11111', '별 00100 11111 01110 11011 10001', '더하기 00100 00100 11111 00100 00100', '웃는 얼굴 01010 01010 00000 10001 01110', '배 00100 00110 00100 11111 01110', '버섯 01110 11111 11111 00100 01110', '곱하기 10001 01010 00100 01010 10001', '로켓 00100 01110 01110 11111 10101', '미음 11111 10001 10001 10001 11111'],
+  6: ['하트 010010 111111 111111 111111 011110 001100', '집 001100 011110 111111 110011 110011 110011', '토끼 010010 010010 111111 101101 111111 011110', '고양이 100001 110011 111111 101101 111111 011110', '버섯 011110 111111 111111 001100 001100 011110', '로켓 001100 011110 011110 011110 111111 101101', '나무 001100 011110 111111 111111 001100 001100', '배 000100 000110 000111 000100 111111 011110', '전구 011110 111111 111111 011110 001100 001100', '웃는 얼굴 011110 101101 111111 101101 110011 011110', '사다리 100001 111111 100001 111111 100001 111111', '외계인 010010 011110 101101 111111 010010 110011'],
+};
+const SIG_ABC = '가나다라마바사아자차카타파하', SIG_WORD = ['나라', '바다', '사자', '하마', '자라', '하나', '마차', '타자', '가마', '파마', '차가', '아가', '파자마', '바나나', '카나리아', '가자', '나사', '다리'].filter(w => [...w].every(c => SIG_ABC.includes(c)));
+const SIG_LV = [null, { t: 'paint', s: 4 }, { t: 'paint', s: 5 }, { t: 'paint', s: 6 }, { t: 'rle', s: 5 }, { t: 'rle', s: 6 }, { t: 'num', w: 4, n: [1, 15] }, { t: 'num', w: 5, n: [6, 31] }, { t: 'word', w: 4 }, { t: 'send', s: 5 }, { t: 'err', s: 6 }];
+const sigBits = (n, w) => [...n.toString(2).padStart(w, '0')].map(Number);
+function makeSig(lv, rnd) {
+  const L = SIG_LV[lv], z = { g: 'sig', lv, t: L.t, c: rint(rnd, 0, 3) };
+  if (L.t === 'num') { const ns = shuffle(range2(L.n[1] - L.n[0] + 1, i => i + L.n[0]), rnd).slice(0, 3); Object.assign(z, { w: L.w, h: 3, lab: ns, sol: ns.flatMap(n => sigBits(n, L.w)) }); }
+  else if (L.t === 'word') { const a = [...pick(SIG_WORD, rnd)]; Object.assign(z, { w: 4, h: a.length, lab: a, sol: a.flatMap(c => sigBits(SIG_ABC.indexOf(c) + 1, 4)) }); }
+  else if (L.t === 'err') { // 가로줄, 세로줄마다 칠한 칸이 둘씩 짝이 맞게 만든 뒤 한 칸만 뒤집기
+    const s = L.s, a = Array(s * s).fill(0), n = s - 1; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) a[y * s + x] = rint(rnd, 0, 1);
+    for (let y = 0; y < n; y++) a[y * s + n] = range2(n, x => a[y * s + x]).reduce((p, q) => p ^ q, 0); for (let x = 0; x < s; x++) a[n * s + x] = range2(n, y => a[y * s + x]).reduce((p, q) => p ^ q, 0);
+    const e = rint(rnd, 0, s * s - 1); a[e] ^= 1; Object.assign(z, { w: s, h: s, a, sol: e }); }
+  else { const [, name, bits] = pick(SIG_PIC[L.s], rnd).match(/^(.+?) ([01 ]+)$/); Object.assign(z, { w: L.s, h: L.s, name, sol: [...bits.replace(/ /g, '')].map(Number) }); }
+  z.key = 'sg' + lv + z.c + (z.lab || z.a || z.sol).join(''); return z;
+}
+/* 21. 줄 세우기: v 처음 차례. gift는 무게가 안 보여서 저울로 견줘요. min 가장 적게 바꾸는 수(gift는 견주는 수) */
+const SORT_LV = [null, { t: 'bar', n: 4 }, { t: 'bar', n: 5 }, { t: 'bar', n: 5, adj: 1 }, { t: 'gift', n: 3 }, { t: 'num', n: 5, max: 30 }, { t: 'gift', n: 4 }, { t: 'num', n: 6, max: 99, desc: 1 }, { t: 'word', n: 5 }, { t: 'num', n: 6, max: 99, adj: 1 }, { t: 'gift', n: 5 }];
+const SORT_WORD = '가방 나비 다리 라면 마차 바다 사과 아기 자두 차표 카드 타조 파도 하마'.split(' ');
+const sortSol = z => z.v.slice().sort((a, b) => z.desc ? b - a : a - b);
+function makeSort(lv, rnd) {
+  const L = SORT_LV[lv];
+  return until(() => {
+    const v = L.t === 'num' ? shuffle(range2(L.max, i => i + 1), rnd).slice(0, L.n) : L.t === 'word' ? shuffle(range2(14, i => i), rnd).slice(0, L.n) : shuffle(range2(L.n, i => i + 1), rnd), z = { g: 'sort', lv, ...L, v }, sol = sortSol(z), at = v.map(x => sol.indexOf(x));
+    const inv = at.reduce((t, x, i) => t + at.slice(i + 1).filter(y => y < x).length, 0), seen = new Set(); let cyc = 0; at.forEach((_, i) => { if (!seen.has(i)) { cyc++; for (let k = i; !seen.has(k); k = at[k]) seen.add(k); } });
+    z.min = L.t === 'gift' ? { 3: 3, 4: 5, 5: 8 }[L.n] : L.adj ? inv : L.n - cyc; z.col = shuffle(range2(L.n, i => i), rnd); z.key = 'so' + lv + v.join('-');
+    return L.t === 'gift' ? (inv ? z : null) : L.adj ? (inv > 2 && inv < 8 ? z : null) : z.min >= L.n - 2 ? z : null;
+  });
+}
+/* 22. 내 명령 만들기: ★(A)과 ●(B)에 화살표를 묶어 두고 차례(m)에 써요. give: 미리 채워 둔 상자 */
+const FUNC_LV = [null, { s: 5, A: 2, m: ['AA', 'AAA'], give: 'A' }, { s: 5, A: 2, m: ['AAA'], give: 'm' }, { s: 6, A: 2, m: ['AAA', 'AAAA'] }, { s: 6, A: 2, m: ['AxA', 'xAA', 'AAx'] }, { s: 6, A: 3, m: ['AA', 'AAA'] }, { s: 6, A: 3, m: ['AxxA', 'xAxA', 'AxAx'] },
+  { s: 7, A: 2, B: 2, m: ['ABA', 'AAB', 'ABB', 'BAB'], give: 'AB' }, { s: 7, A: 2, B: 2, m: ['ABA', 'AAB', 'BAB', 'ABAB'], give: 'm' }, { s: 7, A: 2, B: 2, m: ['ABA', 'AABB', 'ABAB', 'ABxA'] }, { s: 7, A: 2, B: 3, nest: 1, m: ['BB', 'BAB', 'BxB'] }];
+const funcOut = (f, t) => [...t].map(c => c === 'A' ? f.A : c === 'B' ? funcOut({ A: f.A, B: '' }, f.B) : c).join('');
+function makeFunc(lv, rnd) {
+  const L = FUNC_LV[lv], dirs = n => range2(n, () => String(rint(rnd, 0, 3))).join('');
+  return until(() => {
+    const sol = { A: dirs(L.A), B: L.nest ? shuffle(['A', ...dirs(L.B - 1)], rnd).join('') : L.B ? dirs(L.B) : '', m: pick(L.m, rnd).replace(/x/g, () => dirs(1)) };
+    if (new Set(sol.A).size < 2 || sol.A === sol.B) return null;
+    const s = L.s, a = [rint(rnd, 0, s - 1), rint(rnd, 0, s - 1)], way = codeWalk(s, ...a, funcOut(sol, sol.m)); if (!way) return null;
+    const z = { g: 'func', lv, s, turn: 0, start: { x: a[0], y: a[1], d: 1 }, goal: way[way.length - 1], star: null, walls: range2(s * s, i => i).filter(i => !way.includes(i) && rnd() < .55), sol, give: L.give || '', nest: L.nest || 0 };
+    if (roboSolve(z).length <= sol.m.length) return null; // 화살표만으로 되면 내 명령이 쓸모없음
+    z.key = 'fn' + lv + [way[0], z.goal, z.walls].join('-') + sol.A + sol.B + sol.m; return z;
+  });
+}
+const MAKERS = { sig: makeSig, sort: makeSort, func: makeFunc, gone: makeGone, pipe: makePipe, pour: makePour, beam: makeBeam, memo: makeMemo, simon: makeSimon, code: makeCode, set3: makeSet3, hop: makeHop, slip: makeSlip,  blocks: makeBlocks, sudo: makeSudo, cars: bankCars, robo: makeRobo, path: makePath, scale: makeScale, mirror: makeMirror, nono: makeNono, same: makeSame };
 /*/GAMES*/
 
 // tools/make_cars.js(1~5단계)와 tools/hard_cars.c(6~10단계)가 만든 자동차 빼기 문제들 (읽는 법은 games.js의 bankCars)
@@ -1376,7 +1438,7 @@ function cntFromLog(log) {
   Object.values(log || {}).forEach(x => { if (x.n) c.days++; Object.entries(x.lv || {}).forEach(([l, [n, s]]) => { const v = c.lvs[l] = c.lvs[l] || [0, 0]; v[0] += n; v[1] += s; }); });
   return c;
 }
-const newProfileData = () => ({ story: { mode: 'text', list: [], c: { made: 0, days: 0, play: 0, top: 0, cast: 0, used: {}, bg: {}, fr: {} } }, album: { unread: [], pins: [], wear: '', outfit: 0, met: [], t10: 1 }, cnt: newCnt(), retry: [], rk: null, sand: false, lvTop: 0, book: { round: 0, got: [] }, badges: {}, kinds: {}, solvedTotal: 0, soloTotal: 0, todayTotal: 0, log: {},
+const newProfileData = () => ({ quest: {}, story: { mode: 'text', list: [], c: { made: 0, days: 0, play: 0, top: 0, cast: 0, used: {}, bg: {}, fr: {} } }, album: { unread: [], pins: [], wear: '', outfit: 0, met: [], t10: 1 }, cnt: newCnt(), retry: [], rk: null, sand: false, lvTop: 0, book: { round: 0, got: [] }, badges: {}, kinds: {}, solvedTotal: 0, soloTotal: 0, todayTotal: 0, log: {},
   tlOn: true, tlMin: 30, tlMode: 'rest', tlRun: null, wallet: 0, starsTotal: 0, stamps: [], titleMax: 0, pace: 'normal',
   rate: 10, startLv: 1, lv: 1, daily: { d: '', stars: 0, done: [] }, cur: null, tday: null, gk: '', gs: {}, gst: {}, goneT: false }); // gk 마지막에 한 놀이, gst 부모님이 정한 놀이별 시작 단계, gs 새 놀이별 { lv, lvs, cur }, goneT 사라진 그림에서 시간 재기
 // 6차에서 뺀 배지들. NEW 수에 남지 않게 지움
@@ -1580,7 +1642,7 @@ const metPieces = () => new Set(P.stamps.map(s => s.f[0]));
 
 /* ========== 배지 ========== */
 const kd = k => P => !!P.kinds[k];
-// 모두 585개: 공통 60 + 놀이 20가지마다 25 + 이야기 만들기 25 (새 놀이 19종류의 475개는 gplay.js 끝에서 더함).
+// 모두 675개: 공통 60 + 놀이 23가지마다 25 + 이야기 만들기 25 + 이야기 미션 15 (조각 채우기 말고는 아래쪽에서 더함).
 // [id, 이름, 기호, 얻는 방법, 지금 값, 목표]. 이미 받은 배지가 남아 있도록 id는 바꾸지 않음
 const lvOf = (P, n) => P.cnt.lvs[n] || [0, 0];
 const metAll = n => P => { const m = new Set(P.stamps.map(s => s.f[0])); return PIECES.filter(p => p.n === n && m.has(p.id)).length; };
@@ -1691,9 +1753,9 @@ function badgeList() {
   return `<div class="cardx badge-list" id="all-badges">
     ${near.length ? `<div class="almost"><b>곧 받을 수 있어요</b>${near.map(([b, m]) => `<button data-act="badge-info" data-id="${b.id}"><span>${esc(b.name)}</span><em>${m.join(' / ')}</em></button>`).join('')}</div>` : ''}
     <div class="bgrp" role="group" aria-label="배지 종류">${['전체', '공통', ...PICK_GROUPS.map(g => g[0]), '이야기'].map((n, i) => `<button class="${badgeGrp === i ? 'on' : ''}" data-act="badge-grp" data-i="${i}" aria-pressed="${badgeGrp === i}">${n}</button>`).join('')}</div>
-    <div class="bsets${badgeGrp > 1 ? ' one' : ''}">${(badgeGrp === 7 ? ['story'] : badgeGrp > 1 ? PICK_GROUPS[badgeGrp - 2][2] : badgeGrp ? ['all'] : ['all', ...PICK_GROUPS.flatMap(g => g[2]), 'story']).map(k => { const [a, z] = setGot(k); return `<button data-act="badge-set" data-k="${k}" aria-label="${setName(k)} 배지, ${z}개 가운데 ${a}개">${BADGES.some(b => b.set === k && P.album.unread.includes(b.id)) ? '<em class="new-tag">NEW</em>' : ''}<span class="pic">${k === 'all' ? STAR(40) : gameIcon(k)}</span><b>${setName(k)}</b><small>${a} / ${z}</small><span class="bar8"><i style="width:${a * 100 / z}%"></i></span></button>`; }).join('')}</div></div>${badgeDialog}`;
+    <div class="bsets${badgeGrp > 1 ? ' one' : ''}">${(badgeGrp === PICK_GROUPS.length + 2 ? ['story'] : badgeGrp > 1 ? PICK_GROUPS[badgeGrp - 2][2] : badgeGrp ? ['all'] : ['all', ...PICK_GROUPS.flatMap(g => g[2]), 'story']).map(k => { const [a, z] = setGot(k); return `<button data-act="badge-set" data-k="${k}" aria-label="${setName(k)} 배지, ${z}개 가운데 ${a}개">${BADGES.some(b => b.set === k && P.album.unread.includes(b.id)) ? '<em class="new-tag">NEW</em>' : ''}<span class="pic">${k === 'all' ? STAR(40) : gameIcon(k)}</span><b>${setName(k)}</b><small>${a} / ${z}</small><span class="bar8"><i style="width:${a * 100 / z}%"></i></span></button>`; }).join('')}</div></div>${badgeDialog}`;
 }
-let badgeOf = 'all', badgeGrp = 0; // badgeGrp: 0 전체, 1 공통, 2~6 놀이 묶음, 7 이야기
+let badgeOf = 'all', badgeGrp = 0; // badgeGrp: 0 전체, 1 공통, 그다음 놀이 묶음, 마지막 이야기
 function vBadges() {
   const list = BADGES.filter(b => b.set === badgeOf), [a, z] = setGot(badgeOf);
   return `${header()}${bookTop()}<div class="scroll"><div class="cardx badge-list"><div class="row" style="gap:10px;margin-bottom:10px"><button class="nzb" data-back data-act="album-open">배지 묶음</button><b style="flex:1;font-size:19px">${setName(badgeOf)} 배지</b><b class="muted">${a} / ${z}</b></div>
@@ -2391,7 +2453,7 @@ const GAMES = {
   scale: { name: '저울 추리', n: 3, lv: ['가장 무거운 것', '무겁고 가벼운 것', '과일 네 가지', '같은 무게', '두 번 바꾸기', '과일 다섯 가지', '두 개의 무게', '섞인 접시', '세 번 바꾸기', '저울 박사'], say: z => z.q === 'same' ? `${FNAME[z.ql[0]]} ${z.ql.length}개는 ${FNAME[z.of]} 몇 개와 무게가 같을까요?` : `가장 ${z.q === 'max' ? '무거운' : '가벼운'} 과일은 무엇일까요? 내려간 쪽이 무거워요!` },
   nono: { name: '네모 그림', lv: ['세 칸 그림', '네 칸 그림', '다섯 칸 그림', '다섯 칸 도전', '여섯 칸 그림', '여섯 칸 도전', '일곱 칸 그림', '일곱 칸 도전', '여덟 칸 그림', '네모 박사'], say: () => '줄 끝의 수만큼 이어서 칠해요. 안 칠할 칸은 한 번 더 눌러 표시해요!' },
   cars: { name: '자동차 빼기', lv: ['길 열기', '조금 막힌 길', '넓은 주차장', '꽉 막힌 길', '주차장 박사', '스무 번 넘게', '더 꽉 막힌 길', '아주 긴 길', '거의 서른 번', '서른두 번 넘게'], say: () => '차를 앞뒤로 밀어서 빨간 차가 나갈 길을 만들어 줘요!' },
-  robo: { name: '길 찾기 명령', lv: ['화살표', '돌이 많은 길', '별 줍기', '앞으로와 돌기', '돌면서 별 줍기', '긴 명령', '넓은 들판', '돌이 가득한 들판', '아주 넓은 들판', '명령 박사', '같은 명령 묶기', '통째로 되풀이', '틀린 곳 찾기', '색깔 규칙', '코딩 박사'], say: z => z.lv > 10 ? ['같은 화살표를 또 누르면 곱하기 2, 곱하기 3이 돼요!', '상자 안 명령을 통째로 되풀이해요!', '명령 하나가 틀렸어요. 찾아서 고쳐 봐요!', '색깔 칸에서 어느 쪽으로 돌지 정해요!', '별을 줍고 집까지 가게 규칙을 정해요!'][z.lv - 11] : (z.star != null ? '별을 줍고 집으로 가요! ' : '집까지 데려다줘요! ') + (z.turn ? '앞으로 가기와 돌기를 차례로 놓고 출발을 눌러요' : '화살표를 차례로 놓고 출발을 눌러요') },
+  robo: { name: '길 찾기 명령', lv: ['화살표', '돌이 많은 길', '별 줍기', '앞으로와 돌기', '돌면서 별 줍기', '긴 명령', '넓은 들판', '돌이 가득한 들판', '아주 넓은 들판', '명령 박사', '같은 명령 묶기', '통째로 되풀이', '틀린 곳 찾기', '색깔 규칙', '코딩 박사', '막힐 때까지', '쭉 가며 별 줍기'], say: z => z.lv > 10 ? ['같은 화살표를 또 누르면 곱하기 2, 곱하기 3이 돼요!', '상자 안 명령을 통째로 되풀이해요!', '명령 하나가 틀렸어요. 찾아서 고쳐 봐요!', '색깔 칸에서 어느 쪽으로 돌지 정해요!', '별을 줍고 집까지 가게 규칙을 정해요!', '화살표 하나로 막힐 때까지 쭉 가요!', '막힐 때까지 쭉쭉 가서 별도 줍고 집에 가요!'][z.lv - 11] : (z.star != null ? '별을 줍고 집으로 가요! ' : '집까지 데려다줘요! ') + (z.turn ? '앞으로 가기와 돌기를 차례로 놓고 출발을 눌러요' : '화살표를 차례로 놓고 출발을 눌러요') },
   path: { name: '한 번에 지나가기', lv: ['작은 길', '열두 칸 길', '스무 칸 길', '꼬불꼬불 길', '아주 긴 길', '서른 칸 넘는 길', '일곱 칸 판', '마흔 칸 길', '더 긴 길', '길 박사'], say: () => '손가락으로 끌어서 모든 칸을 한 번씩만 지나가요!' },
   memo: { name: '카드 뒤집기', lv: ['짝 세 개', '짝 네 개', '짝 여섯 개', '닮은 그림', '짝 열 개', '짝 열두 개', '닮은 그림 많이', '짝 열네 개', '짝 열다섯 개', '기억 박사'], say: () => '카드를 두 장씩 뒤집어서 같은 그림을 찾아요!' },
   simon: { name: '순서 따라 하기', n: 3, lv: ['세 번 누르기', '네 번 누르기', '다섯 번 누르기', '여섯 번 누르기', '일곱 번 누르기', '여덟 번 누르기', '아홉 번 누르기', '열 번 누르기', '열한 번 누르기', '열두 번 누르기'], say: () => '반짝이는 순서를 잘 보고 똑같이 눌러 봐요!' },
@@ -2402,12 +2464,16 @@ const GAMES = {
   gone: { name: '사라진 그림 찾기', n: 3, lv: ['그림 네 개', '그림 다섯 개', '자리도 바뀌어요', '그림 여덟 개', '그림 아홉 개', '두 개가 사라져요', '아홉 개에서 두 개', '그림 열두 개', '열두 개에서 두 개', '세 개가 사라져요'], say: z => Q.st.hid ? (z.ans.length > 1 && Array.isArray(z.ans) ? `사라진 그림 ${z.ans.length}개를 모두 찾아요!` : '무엇이 사라졌을까요?') : '그림을 잘 보고 외워요!' },
   pipe: { name: '물길 잇기', lv: ['작은 꽃밭', '조금 큰 꽃밭', '꽃 두 송이', '꽃 세 송이', '꽃 네 송이', '꽃 여섯 송이', '넓은 꽃밭', '꽃 일곱 송이', '아주 넓은 꽃밭', '꽃 여덟 송이'], say: () => '관을 눌러 돌려서 물이 꽃까지 가게 이어 줘요!' },
   pour: { name: '색 물병 나누기', lv: ['두 가지 색', '세 가지 색', '빈 병 하나', '네 가지 색', '여섯 가지 색', '일곱 가지 색', '여덟 가지 색', '키 큰 병', '키 큰 병 일곱 색', '물병 박사'], say: () => '물병을 누르고 부을 병을 눌러요. 같은 색끼리 모아 봐요!' },
+  sig: { name: '비밀 신호', lv: ['작은 그림', '다섯 칸 그림', '여섯 칸 그림', '묶어서 말하기', '큰 묶음 신호', '불빛으로 수 만들기', '더 큰 수', '글자 신호', '신호로 바꾸기', '틀린 칸 찾기'], say: z => ({ paint: '1은 칠하고 0은 비워요. 무슨 그림이 나올까요?', rle: '색과 수를 보고 그만큼 이어서 칠해요!', num: '불을 켜서 왼쪽 수를 만들어요. 위에 쓴 수를 더하면 돼요!', word: '글자표에서 수를 찾고, 불을 켜서 그 수를 만들어요!', send: '그림을 신호로 바꿔요. 칠한 칸은 1, 빈칸은 0이에요!', err: '줄마다 칠한 칸이 둘씩 짝이 맞았는데 한 칸만 바뀌었어요. 어느 칸일까요?' })[z.t] },
+  sort: { name: '줄 세우기', lv: ['키 작은 순서', '막대 다섯 개', '옆끼리만 바꾸기', '선물 무게 재기', '작은 수부터', '선물 네 개', '큰 수부터', '가나다 순서', '옆끼리만 수 놓기', '선물 다섯 개'], say: z => z.t === 'gift' ? '선물을 두 개씩 저울에 올려 보고, 가벼운 것부터 줄 세워요!' : `${z.t === 'word' ? '가나다 차례로' : z.desc ? '큰 수부터' : z.t === 'num' ? '작은 수부터' : '작은 것부터'} 줄 세워요. ${z.adj ? '바로 옆 친구와만 바꿀 수 있어요!' : '두 개를 차례로 누르면 자리가 바뀌어요!'}` },
+  func: { name: '내 명령 만들기', lv: ['내 명령 쓰기', '내 명령 채우기', '만들고 쓰기', '화살표도 같이', '세 칸 명령', '섞어서 쓰기', '명령 두 개', '두 개 채우기', '두 개로 길 찾기', '명령 속의 명령'], say: z => z.give === 'm' ? '차례는 정해져 있어요. 내 명령 상자에 화살표를 넣어 봐요!' : z.give ? '묶어 둔 내 명령을 차례로 놓아 집까지 가요!' : z.nest ? '● 상자 안에 ★도 넣을 수 있어요!' : '되풀이되는 움직임을 상자에 묶고, 차례로 놓아 봐요!' },
+  quest: { name: '이야기 미션' },
   beam: { name: '빛 보내기', lv: ['거울 두 개', '거울 세 개', '별 두 개', '거울 다섯 개', '별 세 개', '거울 여덟 개', '넓은 밤하늘', '별 네 개', '거울 열 개', '별 다섯 개'], say: z => z.stars.length > 1 ? '거울을 눌러 돌려서 빛이 별을 모두 지나가게 해요!' : '거울을 눌러 돌려서 빛이 별까지 가게 해요!' },
 };
 const FNAME = { apple: '사과', pear: '배', grape: '포도', melon: '수박', berry: '딸기' };
-const GKEYS = Object.keys(GAMES).slice(1), G_MAX = 10;
+const GKEYS = Object.keys(GAMES).filter(k => k !== 'piece' && k !== 'quest'), G_MAX = 10;
 const gNeed = n => (n <= 5 ? 3 : 5); // n단계를 여는 데 앞 단계를 혼자 풀어야 하는 수
-const PICK_GROUPS = [['모양', '#C85A17', ['piece', 'blocks', 'mirror', 'same']], ['집중', '#C2417D', ['memo', 'simon', 'gone', 'set3']], ['생각', '#4460E0', ['sudo', 'scale', 'nono', 'code']], ['길', '#2E7D3C', ['robo', 'path', 'pipe', 'beam']], ['옮기기', '#7A4BB5', ['cars', 'hop', 'slip', 'pour']]]; // 묶음마다 4가지: 카드 크기와 자리가 늘 같아요
+const PICK_GROUPS = [['모양', '#C85A17', ['piece', 'blocks', 'mirror', 'same']], ['집중', '#C2417D', ['memo', 'simon', 'gone', 'set3']], ['생각', '#4460E0', ['sudo', 'scale', 'nono', 'code']], ['길', '#2E7D3C', ['robo', 'path', 'pipe', 'beam']], ['옮기기', '#7A4BB5', ['cars', 'hop', 'slip', 'pour']], ['코딩', '#4B5B9E', ['quest', 'sig', 'sort', 'func']]]; // 묶음마다 4가지: 카드 크기와 자리가 늘 같아요
 let Q = null, gRun = null, gDrag = null;
 const gsOf = k => P.gs[k] || (P.gs[k] = { lv: P.gst[k] || 1, lvs: {}, cur: null });
 const gSolo = (k, n) => ((P.gs[k] || { lvs: {} }).lvs[n] || [0, 0])[1];
@@ -2418,7 +2484,7 @@ const codeTop = k => { if (k !== 'robo') return 0; let n = 11; while (n < CODE_M
 const gOpen = (k, n) => n <= gTop(k) || n > G_MAX && n <= codeTop(k);
 
 function gStart(z) {
-  return { sudo: () => ({ b: z.b.slice(), sel: z.b.indexOf(0) }), cars: () => ({ cars: z.cars.map(c => ({ ...c })), n: 0 }), robo: () => ({ cmd: '', pos: z.start, ...(z.lv === 11 ? { prog: [] } : z.lv === 12 ? { box: '', n: 2 } : z.lv === 13 ? { fix: z.prog, sel: null } : z.lv > 13 ? { rule: '?'.repeat(z.sol.length) } : {}) }), path: () => ({ done: [z.start] }), mirror: () => ({ a: Array(z.W * z.H).fill(0), c: 1 }), nono: () => ({ a: Array(z.w * z.h).fill(-1) }),
+  return { sig: () => ({ a: z.t === 'err' ? z.a.slice() : Array(z.w * z.h).fill(0) }), sort: () => ({ a: z.v.slice(), sel: null, n: 0, c: 0, cmp: null }), func: () => ({ A: z.give.includes('A') ? z.sol.A : '', B: z.give.includes('B') ? z.sol.B : '', m: z.give === 'm' ? z.sol.m : '', on: z.give === 'm' || !z.give ? 'A' : 'm', pos: z.start }), sudo: () => ({ b: z.b.slice(), sel: z.b.indexOf(0) }), cars: () => ({ cars: z.cars.map(c => ({ ...c })), n: 0 }), robo: () => ({ cmd: '', pos: z.start, ...(z.lv === 11 ? { prog: [] } : z.lv === 12 ? { box: '', n: 2 } : z.lv === 13 ? { fix: z.prog, sel: null } : z.far ? { seq: '' } : z.lv > 13 ? { rule: '?'.repeat(z.sol.length) } : {}) }), path: () => ({ done: [z.start] }), mirror: () => ({ a: Array(z.W * z.H).fill(0), c: 1 }), nono: () => ({ a: Array(z.w * z.h).fill(-1) }),
     memo: () => ({ open: [], done: [], seen: [], errs: 0 }), simon: () => ({ pos: 0, on: null, shown: 0 }), code: () => ({ rows: [], cur: Array(z.n).fill(null), know: [] }), set3: () => ({ sel: [] }), hop: () => ({ pegs: z.pegs.slice(), sel: null, h: [] }), slip: () => ({ p: z.start, n: 0, way: [z.start] }),
     gone: () => ({ out: [], hid: 0, on: 0 }), pipe: () => ({ a: z.a.slice(), lock: [] }), pour: () => ({ b: z.b, sel: null, h: [] }), beam: () => ({ m: { ...z.m }, n: 0, lock: [] }) }[z.g]?.() || { out: [] };
 }
@@ -2438,7 +2504,7 @@ function sayHow(k, text, force) {
 const sayQ = force => sayHow(Q.k + (Q.st.hid ? '-hid' : ''), qSay(), force);
 function nextQ(k) { const s = gsOf(k); s.cur = newQ(k, s.lv, Math.random, 'play'); saveP(); }
 // 오늘의 퍼즐은 날마다 다른 놀이 (조각 채우기는 두 번)
-const TODAY_ORDER = ['piece', 'sudo', 'cars', 'blocks', 'memo', 'pipe', 'mirror', 'path', 'code', 'beam', 'piece', 'scale', 'robo', 'same', 'simon', 'nono', 'slip', 'set3', 'pour', 'hop', 'gone'];
+const TODAY_ORDER = ['piece', 'sudo', 'cars', 'blocks', 'memo', 'pipe', 'mirror', 'path', 'code', 'beam', 'piece', 'scale', 'robo', 'same', 'simon', 'nono', 'slip', 'set3', 'pour', 'hop', 'gone', 'sig', 'sort', 'func'];
 function todayKind() { return TODAY_ORDER[Math.floor(Date.parse(today() + 'T00:00:00Z') / 864e5) % TODAY_ORDER.length]; }
 
 /* --- 놀이 고르기 --- */
@@ -2451,12 +2517,13 @@ function gameIcon(k) {
     code: () => svgV(0, 0, 3, 2, [0, 3, 1].map((k, i) => ballAt(i + .5, .5, k, .42)).join('') + '<circle cx=".9" cy="1.45" r=".2" fill="#4CAF50"/><circle cx="1.5" cy="1.45" r=".2" fill="#F5B700"/><circle cx="2.1" cy="1.45" r=".18" fill="#fff" stroke="#B79F7A" stroke-width=".06"/>'),
     hop: () => hopSVG({ s: 3 }, { pegs: [3, 4], sel: 3 }), slip: () => slipSVG({ s: 3, walls: [2, 7], goal: 5 }, { p: 6, way: [] }),
     gone: () => goneSVG({ w: 2, pics: [1, 1, 1, 1] }, ['car', 'flower', null, 'fish'], 1), pipe: () => pipeSVG({ s: 2, src: 0, goal: [3] }, [2, 12, 0, 1].map((m, i) => (i === 2 ? 3 : m))),
+    quest: () => '<svg viewBox="0 0 60 48" aria-hidden="true"><rect x="3" y="5" width="54" height="38" rx="8" fill="#BFE6FA"/><path d="M3 33q14-9 28-2t26-3v7a8 8 0 0 1-8 8H11a8 8 0 0 1-8-8z" fill="#7FC76C"/><path d="M22 38V12" stroke="#6B4A2E" stroke-width="3" stroke-linecap="round"/><path d="M23 12h19l-6 6.500 6 6.500H23z" fill="#D7403A"/><path d="M29 14.500l1.300 2.600 2.900.4-2.100 2 .5 2.900-2.600-1.400-2.600 1.400.5-2.900-2.100-2 2.900-.4z" fill="#FFD75E"/></svg>', sig: () => sigSVG({ t: 'pic', w: 5, h: 5, c: 0 }, { a: [...'0101011111111110111000100'].map(Number) }), sort: () => sortSVG({ t: 'bar', n: 4 }, { a: [2, 4, 1, 3] }), func: () => svgV(0, 0, 60, 44, funcTag('A', 6, 6, 48, 16) + `<g transform="translate(8 25)">${['1', '0', '1'].map((c, i) => `<g transform="translate(${i * 15.5} 0)"><rect width="13.500" height="13.500" rx="4" fill="#FFE1C9"/><path transform="rotate(${c * 90} 6.750 6.750)" d="M6.750 10.500V3.500M3.800 6.300l3-3 3 3" fill="none" stroke="#A84D14" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></g>`).join('')}</g>`),
     pour: () => pourSVG({ h: 3 }, [[0, 0], [1, 1, 1], [2]], null), beam: () => beamSVG({ s: 3, from: 6, d: 1, walls: [], stars: [2] }, { 7: 0, 1: 0 }) }[k]();
 }
 let pickG = null; // 고른 묶음. 비어 있으면 마지막에 한 놀이의 묶음
 function vPick() {
-  const lvT = k => k === 'piece' ? `${unlocked()} / ${MAX_LV}단계` : `${gTop(k)} / ${G_MAX}단계${k === 'robo' ? ' · 코딩' : ''}`;
-  const gi = pickG ?? Math.max(0, PICK_GROUPS.findIndex(g => g[2].includes(P.gk))), ks = PICK_GROUPS[gi][2], fresh = k => k !== 'piece' && !P.gs[k];
+  const lvT = k => k === 'quest' ? `${zqDone()} / ${QUEST.length}개` : k === 'piece' ? `${unlocked()} / ${MAX_LV}단계` : `${gTop(k)} / ${G_MAX}단계${k === 'robo' ? ' · 코딩' : ''}`;
+  const gi = pickG ?? Math.max(0, PICK_GROUPS.findIndex(g => g[2].includes(P.gk))), ks = PICK_GROUPS[gi][2], fresh = k => k === 'quest' ? !zqDone() : k !== 'piece' && !P.gs[k];
   return `${header()}<div class="scroll"><div class="pkh"><b>무슨 퍼즐을 할까요?</b><button data-act="zs-home"><img src="friends/tiger-1.webp" alt="">이야기 만들기</button></div>
     <div class="ptabs" role="group" aria-label="놀이 묶음">${PICK_GROUPS.map(([t, c, l], i) => `<button data-act="pick-group" data-i="${i}" class="${i === gi ? 'on' : ''}" style="--c:${c}" aria-pressed="${i === gi}">${l.some(fresh) ? '<em class="new-tag">NEW</em>' : ''}${t}<small>${l.length}가지</small></button>`).join('')}</div>
     <div class="pgrid">${ks.map(k => `<button class="pcard${(P.gk || 'piece') === k ? ' on' : ''}" data-act="pick-game" data-k="${k}" aria-label="${GAMES[k].name}, ${lvT(k)}">${fresh(k) ? '<em class="new-tag">NEW</em>' : ''}<span class="pic${['nono', 'cars', 'hop'].includes(k) ? ' wood' : ''}">${gameIcon(k)}</span><b>${GAMES[k].name}</b><small>${lvT(k)}</small></button>`).join('')}</div>
@@ -2464,6 +2531,49 @@ function vPick() {
 }
 const backBtn = '<button class="nzb" data-back data-act="tab" data-v="pick" aria-label="놀이 고르기">놀이<span class="lg2"> 고르기</span></button>';
 
+/* --- 코딩 놀이 그림 --- */
+const SIG_C = ['#D7403A', '#2F6FD0', '#2F8F4E', '#8A4BC4'];
+function sigSVG(z, st) {
+  const { w, h } = z, C = SIG_C[z.c], lamp = z.t === 'num' || z.t === 'word', L = z.t === 'pic' || z.t === 'err' ? 0 : z.t === 'send' ? w * .62 + .3 : lamp ? 1.2 : z.t === 'rle' ? 2.6 : w * .36 + .2, T = lamp ? .62 : 0; let o = '';
+  for (let y = 0; y < h; y++) {
+    const row = z.sol?.slice?.(y * w, y * w + w), cy = T + y + .5;
+    if (z.t === 'paint') o += `<text x="${L - .16}" y="${cy + .19}" text-anchor="end" font-size=".54" font-weight="800" letter-spacing=".05" fill="#5A3A22">${row.join('')}</text>`;
+    if (z.t === 'rle') { const g = []; row.forEach(v => { const e = g[g.length - 1]; if (e && e[0] === v) e[1]++; else g.push([v, 1]); }); const k = Math.min(.62, 2.5 / g.length); o += g.map(([v, n], i) => `<g transform="translate(${L - .1 - (g.length - i) * k} ${cy - k / 2 + .03})"><rect width="${k * .9}" height="${k * .9}" rx=".1" fill="${v ? C : '#fff'}" stroke="${v ? C : '#B79F7A'}" stroke-width=".04"/><text x="${k * .45}" y="${k * .64}" text-anchor="middle" font-size="${k * .62}" font-weight="800" fill="${v ? '#fff' : '#5A3A22'}">${n}</text></g>`).join(''); }
+    if (lamp) o += `<text x="${L - .3}" y="${cy + .22}" text-anchor="end" font-size=".62" font-weight="800" fill="#5A3A22">${z.lab[y]}</text>`;
+    if (z.t === 'send') o += row.map((v, x) => `<rect x="${x * .62 + .02}" y="${(h - h * .62) / 2 + y * .62 + .02}" width=".57" height=".57" rx=".08" fill="${v ? C : '#fff'}" stroke="#D9C2AE" stroke-width=".03"/>`).join('');
+    for (let x = 0; x < w; x++) {
+      const i = y * w + x, on = st.a[i], X = L + x, Y = T + y, tap = z.t === 'pic' ? '' : ` data-act="g-cell" data-i="${i}" role="button" aria-label="${y + 1}번째 줄 ${x + 1}번째 칸, ${on ? '켜짐' : '꺼짐'}"`;
+      if (lamp && !y) o += `<text x="${X + .5}" y=".46" text-anchor="middle" font-size=".46" font-weight="800" fill="#A84D14">${2 ** (w - 1 - x)}</text>`;
+      o += `<g${tap}><rect x="${X}" y="${Y}" width="1" height="1" fill="transparent"/>` + (lamp ? `<circle cx="${X + .5}" cy="${Y + .5}" r=".4" fill="${on ? '#FFD23F' : '#6E6258'}" stroke="${on ? '#E39A00' : '#4C423A'}" stroke-width=".06"/>${on ? `<circle cx="${X + .38}" cy="${Y + .36}" r=".1" fill="#fff" opacity=".8"/>` : ''}`
+        : `<rect x="${X + .04}" y="${Y + .04}" width=".92" height=".92" rx=".14" fill="${on && z.t !== 'send' ? C : '#fff'}" stroke="${on ? C : '#D9C2AE'}" stroke-width=".05"/>${z.t === 'send' ? `<text x="${X + .5}" y="${Y + .72}" text-anchor="middle" font-size=".62" font-weight="800" fill="${on ? C : '#8B7768'}">${on}</text>` : ''}`) + '</g>' + (st.bad === i ? glow(X, Y, 1, 1) : '');
+    }
+    if (st.row === y) o += glow(L, T + y, w, 1);
+  }
+  return svgV(-.05, -.05, L + w + .1, T + h + .1, o);
+}
+const sortCol = ['#F2B705', '#3FA35B', '#2F6FD0', '#8A4BC4', '#D7403A', '#1C93A5'];
+const giftAt = (x, y, c, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})"><rect x="-.34" y="-.5" width=".68" height=".5" rx=".07" fill="${c}"/><rect x="-.4" y="-.62" width=".8" height=".2" rx=".06" fill="${c}"/><rect x="-.4" y="-.62" width=".8" height=".2" rx=".06" fill="#fff" opacity=".22"/><path d="M0 0v-.62M0-.62q-.3-.3-.26-.02q.1.08.26.02q.3-.3.26-.02q-.1.08-.26.02" stroke="#FFF3C4" stroke-width=".07" fill="none"/></g>`;
+function sortSVG(z, st) {
+  const n = st.a.length, gift = z.t === 'gift', T = gift ? 2.1 : 0, H = gift ? 1.15 : z.t === 'bar' ? 2.6 : 1.2; let o = '';
+  if (gift) { // 저울
+    const c = st.cmp, t = c ? Math.sign(st.a[c[1]] - st.a[c[0]]) : 0, m = n / 2, a = t * .16;
+    o += `<path d="M${m} 1.75V.62" stroke="#8A5E33" stroke-width=".12"/><path d="M${m - .5} 1.8h1" stroke="#8A5E33" stroke-width=".16" stroke-linecap="round"/><path d="M${m - 1.1} ${.66 - a}L${m + 1.1} ${.66 + a}" stroke="#A9743F" stroke-width=".11" stroke-linecap="round"/>${[-1, 1].map((d, k) => `<g transform="translate(${m + d * 1.1} ${.66 + d * a})"><path d="M0 0l-.4 .62h.8z" fill="none" stroke="#A9743F" stroke-width=".04"/><path d="M-.5 .62h1q-.1.2-.5.2t-.5-.2z" fill="#D9A05B"/>${c ? giftAt(0, .62, sortCol[z.col[st.a[c[k]] - 1]], .74) : ''}</g>`).join('')}`;
+  }
+  st.a.forEach((v, i) => {
+    const hot = st.sel === i || (st.cmp || []).includes(i), body = gift ? giftAt(i + .5, T + .95, sortCol[z.col[v - 1]], 1.05) : z.t === 'bar' ? `<rect x="${i + .18}" y="${2.45 - v * 2.2 / n}" width=".64" height="${v * 2.2 / n}" rx=".12" fill="${sortCol[(v - 1) % 6]}"/>` : `<rect x="${i + .06}" y=".2" width=".88" height=".8" rx=".16" fill="#fff" stroke="#C85A17" stroke-width=".04"/><text x="${i + .5}" y="${z.t === 'word' ? .7 : .76}" text-anchor="middle" font-size="${z.t === 'word' ? .33 : .46}" font-weight="800" fill="#5A3A22">${z.t === 'word' ? SORT_WORD[v] : v}</text>`;
+    o += `<g data-act="g-cell" data-i="${i}" role="button" aria-label="${i + 1}번째 ${z.t === 'word' ? SORT_WORD[v] : z.t === 'num' ? v : gift ? '선물' : '막대, 높이 ' + v}${st.sel === i ? ', 골랐어요' : ''}"><rect x="${i}" y="${T}" width="1" height="${H}" rx=".14" fill="${hot ? '#FFE9A8' : 'transparent'}"/>${body}</g>${(st.hint || []).includes(i) ? glow(i, T, 1, H) : ''}`;
+  });
+  if (z.t === 'bar') o += `<path d="M.05 2.5h${n - .1}" stroke="#A9743F" stroke-width=".08" stroke-linecap="round"/>`;
+  return svgV(-.05, -.05, n + .1, T + H + .1, o);
+}
+const FUNC_C = { A: '#6B4FC0', B: '#1C7F8C' }, FUNC_N = { A: '★', B: '●' };
+const funcTag = (c, x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${FUNC_C[c]}"/><path transform="translate(${x + w / 2} ${y + h / 2}) scale(.62)" d="M0-9.500l2.900 5.900 6.500.9-4.700 4.600 1.100 6.500L0 5.300l-5.800 3.100 1.100-6.500-4.700-4.600 6.500-.9z" fill="#FFD75E"/>`;
+const funcIcon = c => FUNC_C[c] ? `<b class="fnt" style="--c:${FUNC_C[c]}">${FUNC_N[c]}</b>` : cmdIcon(c);
+function funcCtl(z, st) {
+  const box = (k, len) => { const lock = z.give.includes(k); return `<div class="fbox${st.on === k ? ' on' : ''}${lock ? ' lock' : ''}" style="--c:${FUNC_C[k] || '#A84D14'}"><button class="fnm" data-act="f-on" data-k="${k}" ${lock ? 'disabled' : ''} aria-label="${k === 'm' ? '차례로 하기' : FUNC_N[k] + ' 명령'} 상자 고르기" aria-pressed="${st.on === k}">${k === 'm' ? '차례' : FUNC_N[k]}</button>${[...st[k]].map((c, i) => `<button data-act="f-del" data-k="${k}" data-i="${i}" ${lock ? 'disabled' : ''} class="${k === 'm' && st.at === i ? 'at' : ''}${k === 'm' && st.bad === i ? ' bad' : ''}" aria-label="${FUNC_N[c] || CMD_NAME[c]} 빼기">${funcIcon(c)}</button>`).join('')}${range(len - st[k].length, () => '<i class="slot"></i>').join('')}</div>`; };
+  const two = !!z.sol.B, can = st.on === 'm' ? ['A', ...(two ? ['B'] : [])] : st.on === 'B' && z.nest ? ['A'] : [];
+  return `<div class="gctl fctl"><div class="fboxes">${box('A', z.sol.A.length)}${two ? box('B', z.sol.B.length) : ''}${box('m', z.sol.m.length)}</div><div class="cmdrow">${[...can, '3', '0', '2', '1'].map(c => `<button data-act="f-put" data-c="${c}" ${FUNC_C[c] ? `style="background:${FUNC_C[c]}"` : ''} aria-label="${FUNC_N[c] ? FUNC_N[c] + ' 명령' : CMD_NAME[c]}">${FUNC_C[c] ? `<b style="font-size:24px">${FUNC_N[c]}</b>` : cmdIcon(c)}</button>`).join('')}<button class="btn pri" data-act="g-run">출발!</button></div></div>`;
+}
 /* --- 놀이 화면 --- */
 function newToday() {
   if (P.tday && P.tday.d === today()) return;
@@ -2480,7 +2590,7 @@ function vGame() {
   const isT = Q.mode === 'today', g = GAMES[Q.k], v = (act, ic, t) => `<button class="btn line" style="flex:0 0 78px;flex-direction:column;gap:0;font-size:12.5px;font-weight:800" data-act="${act}">${ic}<span>${t}</span></button>`;
   // 앱을 껐다 켜거나 화면을 다시 그리면 잠깐 보이던 것은 거둠
   if (!gRun && Q.k === 'simon') Q.st.on = null;
-  if (!gRun && !Q.won && Q.k === 'robo') Object.assign(Q.st, { pos: qz().start, at: null, got: 0 });
+  if (!gRun && !Q.won && ['robo', 'func'].includes(Q.k)) Object.assign(Q.st, { pos: qz().start, at: null, got: 0 });
   if (!gRun && Q.k === 'gone' && !Q.st.hid) Q.st.on = 0;
   if (Q.k === 'memo' && Q.st.open.length === 2) Q.st.open = [];
   if (Q.won && !Q.paid) { const q = Q; setTimeout(() => finishGame(q), 600); }
@@ -2520,6 +2630,9 @@ function gBody() {
     pour: () => gPaper(pourSVG(z, st.b, st.sel, st.sel == null ? [] : range(st.b.length, j => j).filter(j => pourOk(z, st.b, st.sel, j)), st.hint || [])) + `<div class="gctl row2"><div class="gmsg">같은 색 위나 빈 병에만 부을 수 있어요</div><button class="btn line" data-act="g-back" ${st.h.length && !Q.won ? '' : 'disabled'}>한 번 뒤로</button></div>`,
     beam: () => `<div class="gmain night${Q.won ? ' won' : ''}">${beamSVG(z, st.m, st.bad)}</div>` + gMsg(`별 ${z.stars.length}개 가운데 ${beamHit(z, st.m).length}개에 불이 켜졌어요`),
     nono: () => gWood(nonoSVG(z, st.a, st.bad)),
+    sig: () => gPaper(sigSVG(z, st)) + (z.t === 'word' ? `<div class="gctl"><div class="abc" aria-label="글자표">${[...SIG_ABC].map((c, i) => `<span><b>${c}</b>${i + 1}</span>`).join('')}</div></div>` : z.t === 'num' ? gMsg('불을 켠 칸의 수를 모두 더해 봐요') : Q.won && z.name ? gMsg(`${z.name}${josa(z.name, '이')} 나왔어요!`) : z.t === 'err' ? gMsg('칠한 칸이 1개, 3개, 5개인 줄을 찾아봐요') : ''),
+    sort: () => gPaper(sortSVG(z, st)) + (z.t === 'gift' ? `<div class="gctl"><div class="gmsg">${st.cmp ? `${st.a[st.cmp[0]] < st.a[st.cmp[1]] ? '왼쪽이' : '오른쪽이'} 더 가벼워요` : '선물 두 개를 눌러 저울에 올려요'}</div><button class="btn line" data-act="s-swap" ${st.cmp && !Q.won ? '' : 'disabled'}>두 개 자리 바꾸기</button><button class="btn pri" data-act="s-done" ${Q.won ? 'disabled' : ''}>다 됐어요!</button></div>` : gMsg(`${st.n}번 바꿨어요 · 가장 적게는 ${z.min}번이에요`)),
+    func: () => gWood(roboSVG(z, st.pos, st.got)) + funcCtl(z, st),
     memo: () => gWood(memoSVG(z, st)) + gMsg(`찾은 짝 ${st.done.length} / ${z.cards.length / 2} · 본 카드를 또 틀림 ${st.errs}번 (${z.ok}번까지 괜찮아요)`),
     simon: () => gPaper(gDots() + simonSVG(st.on)) + `<div class="gctl">${st.shown || gRun ? '' : `<button class="btn pri" data-act="g-show">순서 보여 주기</button>`}<div class="gmsg">${gRun ? '잘 보고 외워요…' : st.shown ? `${z.seq.length}개 가운데 ${Math.min(st.pos + 1, z.seq.length)}번째를 눌러요` : `${z.seq.length}번 반짝여요`}</div></div>`,
     code: () => gPaper(codeSVG(z, st, Q.won) + `<div class="ckey"><span><i style="background:#4CAF50"></i>색도 자리도 맞아요</span><span><i style="background:#F5B700"></i>색만 맞아요</span></div>`) + `<div class="gctl"><div class="gopts num${z.c > 6 ? ' n8' : z.c > 4 ? ' n6' : ''}" style="--n:${z.c}">${range(z.c, i => `<button data-act="g-put" data-i="${i}" aria-label="${BALLS[i][0]}">${ballSVG(i)}</button>`).join('')}</div><button class="btn pri" data-act="g-try" ${st.cur.includes(null) || Q.won ? 'disabled' : ''}>맞혀 보기 · ${st.rows.length + (Q.won ? 0 : 1)}번째 (${z.par}번까지 괜찮아요)</button></div>`,
@@ -2534,6 +2647,7 @@ function codeCtl(z, st) {
   if (z.lv === 11) return `<div class="gctl"><div class="cmds big" aria-label="놓은 명령">${st.prog.map(([c, n], i) => `<button data-act="g-less" data-i="${i}" class="${st.at === i ? 'at' : ''}${st.bad === i ? ' bad' : ''}" aria-label="${CMD_NAME[c]} ${n}번. 누르면 한 번 줄어요">${cmdIcon(c)}<b>×${n}</b></button>`).join('')}${range(z.slots - st.prog.length, () => '<i class="slot"></i>').join('')}</div>${arrows}</div>`;
   if (z.lv === 12) return `<div class="gctl"><div class="cmds big"><div class="cbox">${[...st.box].map((c, i) => `<button data-act="g-less" data-i="${i}" class="${st.at === i ? 'at' : ''}${st.bad === i ? ' bad' : ''}" aria-label="${CMD_NAME[c]} 빼기">${cmdIcon(c)}</button>`).join('')}${range(z.len - st.box.length, () => '<i class="slot"></i>').join('')}<button class="times" data-act="g-times" aria-label="${st.n}번 되풀이. 누르면 바뀌어요">×${st.n}</button></div></div>${arrows}</div>`;
   if (z.lv === 13) return `<div class="gctl"><div class="cmds big" aria-label="놓인 명령">${[...st.fix].map((c, i) => `<button data-act="g-less" data-i="${i}" class="${st.at === i ? 'at' : st.sel === i ? 'sel' : ''}${st.bad === i ? ' bad' : ''}" aria-pressed="${st.sel === i}" aria-label="${i + 1}번째 명령 ${CMD_NAME[c]}">${cmdIcon(c)}</button>`).join('')}</div>${arrows}</div>`;
+  if (z.far) return `<div class="gctl"><div class="cmds big" aria-label="놓은 명령">${[...st.seq].map((c, i) => `<button data-act="g-less" data-i="${i}" class="${st.at === i ? 'at' : ''}${st.bad === i ? ' bad' : ''}" aria-label="막힐 때까지 ${CMD_NAME[c]} 빼기">${cmdIcon(c)}<b>쭉</b></button>`).join('')}${range(z.slots - st.seq.length, () => '<i class="slot"></i>').join('')}</div>${arrows}</div>`;
   return `<div class="gctl"><div class="cmds big rules">${[...st.rule].map((c, i) => `<button data-act="g-rule" data-i="${i}" class="${st.bad === i ? 'bad' : ''}" aria-label="${TILE_NAME[i]} 칸이면 ${c === '?' ? '아직 안 정함' : CMD_NAME[c]}. 누르면 바뀌어요"><i style="background:${TILE[i]}"></i>${c === '?' ? '<b>?</b>' : cmdIcon(c)}</button>`).join('')}</div><div class="cmdrow">${tip('색깔 칸을 만나면 돌고, 아니면 앞으로 가요')}${go}</div></div>`;
 }
 // 놓은 것을 한 칸씩 가는 명령으로 풀기. at: 몇 번째 단추가 움직이는지
@@ -2541,6 +2655,7 @@ function codeCmd(z, st) {
   if (z.lv === 11) return { cmd: st.prog.map(([c, n]) => c.repeat(n)).join(''), at: st.prog.flatMap(([, n], i) => Array(n).fill(i)) };
   if (z.lv === 12) return { cmd: st.box.repeat(st.n), at: range(st.box.length * st.n, i => i % st.box.length) };
   if (z.lv === 13) return { cmd: st.fix, at: range(st.fix.length, i => i) };
+  if (z.far) { let p = z.start, got = z.star == null, cmd = '', at = []; [...st.seq].forEach((c, i) => { const o = roboFar(z, p, c, got); cmd += c.repeat(o.n); at.push(...Array(o.n).fill(i)); p = o.p; got = o.got; }); return { cmd, at }; }
   return { ...codeRun(z, st.rule), at: [] };
 }
 const codeEdit = f => { const st = Q.st; if (gRun || Q.won) return; f(st, qz()); Object.assign(st, { bad: null, pos: qz().start, got: 0 }); SFX.tap(); saveP(); drawG(); };
@@ -2552,7 +2667,7 @@ function gWin() {
 }
 function gCheck() {
   const z = qz(), st = Q.st;
-  const ok = { sudo: () => st.b.join() === z.sol.join(), cars: () => st.cars[0].x + st.cars[0].l === z.s, path: () => st.done.length === z.cells.length, mirror: () => z.sol.every((v, i) => (z.given[i] || st.a[i]) === v), nono: () => z.sol.every((v, i) => (st.a[i] === 1) === !!v), memo: () => st.done.length === z.cards.length / 2, hop: () => st.pegs.length === 1, slip: () => st.p === z.goal, pipe: () => z.goal.every(g => pipeWet(z, st.a).has(g)), pour: () => pourDone(z, st.b), beam: () => beamHit(z, st.m).length === z.stars.length }[Q.k]?.();
+  const ok = { sig: () => z.t !== 'err' && z.sol.every((v, i) => st.a[i] === v), sort: () => z.t !== 'gift' && sortOk(z, st), sudo: () => st.b.join() === z.sol.join(), cars: () => st.cars[0].x + st.cars[0].l === z.s, path: () => st.done.length === z.cells.length, mirror: () => z.sol.every((v, i) => (z.given[i] || st.a[i]) === v), nono: () => z.sol.every((v, i) => (st.a[i] === 1) === !!v), memo: () => st.done.length === z.cards.length / 2, hop: () => st.pegs.length === 1, slip: () => st.p === z.goal, pipe: () => z.goal.every(g => pipeWet(z, st.a).has(g)), pour: () => pourDone(z, st.b), beam: () => beamHit(z, st.m).length === z.stars.length }[Q.k]?.();
   if (ok) gWin(); else { saveP(); drawG(); }
 }
 function gOpt(i) {
@@ -2587,6 +2702,21 @@ function memoTap(i) {
   }
   gCheck();
 }
+/* --- 비밀 신호, 줄 세우기 --- */
+function sigTap(i) {
+  const z = qz(), st = Q.st; st.bad = st.row = null;
+  if (z.t === 'err') { if (i === z.sol) { st.a[i] ^= 1; gWin(); } else { Q.miss++; SFX.bad(); saveP(); drawG(); const m = '그 칸이 있는 가로줄과 세로줄을 다시 세어 봐요!'; toast(m); speak(m); } return; }
+  st.a[i] ^= 1; if (st.a[i] !== z.sol[i]) Q.slip = 1; SFX.tap(); gCheck();
+}
+const sortOk = (z, st) => st.a.join() === sortSol(z).join();
+function sortTap(i) {
+  const z = qz(), st = Q.st; st.hint = null;
+  if (z.t === 'gift') { if (st.cmp) st.cmp = null; if (st.sel == null || st.sel === i) st.sel = st.sel === i ? null : i; else { st.cmp = [st.sel, i].sort((a, b) => a - b); st.sel = null; st.c++; } SFX.tap(); saveP(); drawG(); return; }
+  if (st.sel == null || st.sel === i) { st.sel = st.sel === i ? null : i; SFX.tap(); drawG(); return; }
+  if (z.adj && Math.abs(st.sel - i) > 1) { st.sel = i; SFX.tap(); drawG(); toast('바로 옆 친구와만 바꿀 수 있어요!'); return; }
+  sortSwap(st.sel, i);
+}
+function sortSwap(i, j) { const st = Q.st; [st.a[i], st.a[j]] = [st.a[j], st.a[i]]; st.n++; st.sel = st.cmp = null; SFX.snap(); gCheck(); }
 /* --- 순서 따라 하기 --- */
 const padTone = i => tone([[[330, 392, 494, 587][i], 0, .3, 'sine', .14]]);
 function simonShow() {
@@ -2660,6 +2790,13 @@ function gHint() {
   if (Q.k === 'gone' && !st.hid) { const m = '그림 이름을 차례로 소리 내어 말해 보면 잘 외워져요!'; toast(m, 3500); speak(m); return; } // 외우는 방법은 힌트로 세지 않음
   const msg = ({
     blocks: () => { if (z.q === 'count' && !st.nums) { st.nums = 1; return '위에 쓴 수는 그 자리에 쌓인 개수예요. 모두 더해 봐요!'; } return dropOne(); },
+    sig: () => {
+      if (z.t === 'err') { const n = y => range(z.w, x => st.a[y * z.w + x]).reduce((a, b) => a + b, 0), y = range(z.h, k => k).find(k => n(k) % 2); if (st.row === y) { st.bad = z.sol; return '반짝이는 칸이에요. 눌러 봐요!'; } st.row = y; return '반짝이는 줄에 잘못된 칸이 있어요. 세로줄도 세어 봐요!'; }
+      const w = st.a.findIndex((v, i) => v && !z.sol[i]), i = w >= 0 ? w : z.sol.findIndex((v, i) => v && !st.a[i]); if (i < 0) return ''; st.a[i] = z.sol[i]; st.bad = i; return w >= 0 ? '이 칸은 0이에요. 다시 비웠어요!' : '한 칸을 켰어요. 신호를 다시 살펴봐요!'; },
+    sort: () => {
+      const g = sortSol(z); if (z.t === 'gift') { const i = range(z.n - 1, k => k).find(k => st.a[k] > st.a[k + 1]); if (i == null) return '가벼운 것부터 잘 섰어요. [다 됐어요]를 눌러요!'; st.cmp = [i, i + 1]; st.sel = null; return '왼쪽이 더 무거워요. 자리를 바꿔 봐요!'; }
+      st.sel = null; if (z.adj) { const i = range(z.n - 1, k => k).find(k => g.indexOf(st.a[k]) > g.indexOf(st.a[k + 1])); st.hint = [i, i + 1]; } else { const i = st.a.findIndex((v, k) => v !== g[k]); st.hint = [i, st.a.indexOf(g[i])]; } return '반짝이는 두 개를 바꿔 봐요!'; },
+    func: () => { Object.assign(st, { bad: null, pos: z.start, got: 0 }); for (const k of ['A', 'B', 'm']) { if (st[k] === z.sol[k]) continue; let i = 0; while (st[k][i] && st[k][i] === z.sol[k][i]) i++; st[k] = z.sol[k].slice(0, i + 1); st.on = k; return `${k === 'm' ? '차례에' : FUNC_N[k] + ' 상자에'} ${i + 1}번째를 맞게 놓았어요!`; } return '이제 출발을 눌러 봐요!'; },
     pipe: () => { let i = null; for (const g of z.goal) { const way = []; for (let k = g; k !== z.src; k = z.from[k]) way.unshift(k); i = [z.src, ...way].find(k => st.a[k] !== z.sol[k]); if (i != null) break; } if (i == null) return ''; st.a[i] = z.sol[i]; st.lock.push(i); st.bad = i; return '반짝이는 관을 맞는 쪽으로 돌렸어요!'; },
     beam: () => { const i = z.used.find(k => st.m[k] !== z.sol[k]); if (i == null) return ''; st.m[i] = z.sol[i]; st.lock.push(i); st.bad = i; return '반짝이는 거울을 맞는 쪽으로 돌렸어요!'; },
     pour: () => { let back = 0; if (!st.plan || !st.plan.length) { let s = pourSolve(z, st.b); while (!s && st.h.length) { st.b = st.h.pop(); back = 1; s = pourSolve(z, st.b); } if (!s) { st.b = z.b; back = 1; s = pourSolve(z, z.b); } st.plan = s; } if (!st.plan || !st.plan.length) return ''; const [a, b] = st.plan[0]; st.sel = a; st.hint = [b]; return (back ? '여기까지 돌아왔어요. ' : '') + '고른 병의 물을 반짝이는 병에 부어 봐요!'; },
@@ -2691,26 +2828,27 @@ function codeHint(z, st) {
   if (z.lv === 11) { const k = z.sol.findIndex((x, i) => String(st.prog[i]) !== String(x)); if (k < 0) return ready; st.prog = z.sol.slice(0, k + 1).map(x => x.slice()); return `${k + 1}번째 명령을 맞게 놓았어요!`; }
   if (z.lv === 12) { let k = 0; while (k < z.len && st.box[k] === z.sol.a[k]) k++; if (k < z.len) { st.box = z.sol.a.slice(0, k + 1); return '상자에 명령을 하나 넣었어요!'; } if (st.n !== z.sol.n) { st.n = z.sol.n; return '몇 번 되풀이할지 맞췄어요!'; } return ready; }
   if (z.lv === 13) { if (st.fix === z.sol) return ready; const other = [...st.fix].findIndex((c, i) => i !== z.bug && c !== z.sol[i]); if (other >= 0) { st.fix = z.prog; st.sel = null; return '다른 명령은 맞아요. 처음 모습으로 돌려놓았어요!'; } if (st.sel === z.bug) { st.fix = z.sol; return '틀린 명령을 고쳤어요!'; } st.sel = z.bug; return '노란 칸의 명령이 틀렸어요. 어떤 화살표가 맞을까요?'; }
+  if (z.far) { let k = 0; while (st.seq[k] && st.seq[k] === z.sol[k]) k++; if (k === z.sol.length) return ready; st.seq = z.sol.slice(0, k + 1); return `${k + 1}번째 명령을 맞게 놓았어요!`; }
   const k = [...z.sol].findIndex((c, i) => st.rule[i] !== c); if (k < 0) return ready; st.rule = st.rule.slice(0, k) + z.sol[k] + st.rule.slice(k + 1); return `${TILE_NAME[k]} 칸 규칙을 맞게 정했어요!`;
 }
 /* --- 길 찾기: 놓은 명령대로 한 칸씩 --- */
 function gGo() {
   const z = qz(), st = Q.st, q = Q; if (gRun || q.won) return;
   let at = null, loop = false;
-  if (z.lv > 10) {
-    if (z.lv > 13 && st.rule.includes('?')) { const m = '색깔 칸마다 도는 쪽을 먼저 정해요!'; toast(m); speak(m); return; }
-    const c = codeCmd(z, st); st.cmd = c.cmd; at = c.at; loop = !!c.loop;
+  if (z.lv > 10 || z.g === 'func') {
+    if (z.tiles && st.rule.includes('?')) { const m = '색깔 칸마다 도는 쪽을 먼저 정해요!'; toast(m); speak(m); return; }
+    const c = z.g === 'func' ? { cmd: funcOut(st, st.m), at: [...st.m].flatMap((x, i) => [...funcOut(st, x)].map(() => i)) } : codeCmd(z, st); st.cmd = c.cmd; at = c.at; loop = !!c.loop;
   }
-  if (!st.cmd) { toast('먼저 명령을 놓아 봐요!'); speak('먼저 명령을 놓아 봐요!'); return; }
+  if (!st.cmd) { const m = z.g === 'func' && st.m ? '내 명령 상자를 먼저 채워 봐요!' : '먼저 명령을 놓아 봐요!'; toast(m); speak(m); return; }
   let i = 0, p = z.start, got = z.star == null; Object.assign(st, { pos: p, got: 0, at: null, bad: null }); drawG();
-  const end = (msg, bad) => { gRun = null; st.at = null; if (bad != null) { st.bad = bad; SFX.bad(); } if (Q === q) drawG(); if (msg) { toast(msg, 3200); speak(msg); } saveP(); };
+  const end = (msg, bad) => { gRun = null; st.at = null; if (msg) q.slip = 1; if (bad != null) { st.bad = bad; SFX.bad(); } if (Q === q) drawG(); if (msg) { toast(msg, 3200); speak(msg); } saveP(); };
   const step = () => {
     if (Q !== q || !document.getElementById('gplay')) { gRun = null; Object.assign(st, { pos: z.start, at: null, got: 0 }); return; }
-    if (i >= st.cmd.length || loop && i > 30) { end(loop ? '계속 돌기만 해요. 규칙을 바꿔 봐요!' : p.y * z.s + p.x === z.goal ? '별을 먼저 주워야 해요!' : z.lv > 10 ? '아직 집에 못 갔어요. 다시 살펴봐요!' : '아직 집에 못 갔어요. 명령을 더 놓아 봐요!'); return; }
-    const n = roboStep(z, p, st.cmd[i]); if (!n) { end(z.lv > 13 ? '쿵! 규칙을 바꿔 봐요' : z.lv > 10 ? '쿵! 어디가 다를까요?' : `쿵! ${i + 1}번째 명령을 바꿔 봐요`, at ? at[i] ?? null : i); if (z.lv > 13) SFX.bad(); return; }
+    if (i >= st.cmd.length || loop && i > 30) { end(loop ? '계속 돌기만 해요. 규칙을 바꿔 봐요!' : p.y * z.s + p.x === z.goal ? '별을 먼저 주워야 해요!' : z.lv > 10 || at ? '아직 집에 못 갔어요. 다시 살펴봐요!' : '아직 집에 못 갔어요. 명령을 더 놓아 봐요!'); return; }
+    const n = roboStep(z, p, st.cmd[i]); if (!n) { end(z.tiles ? '쿵! 규칙을 바꿔 봐요' : at ? '쿵! 어디가 다를까요?' : `쿵! ${i + 1}번째 명령을 바꿔 봐요`, at ? at[i] ?? null : i); if (z.tiles) SFX.bad(); return; }
     p = n; st.pos = p; st.at = at ? at[i] ?? null : i; i++; if (!got && p.y * z.s + p.x === z.star) { got = true; st.got = 1; SFX.ok(); } else SFX.tap();
     drawG(); if (got && p.y * z.s + p.x === z.goal) { gRun = null; st.at = null; gWin(); return; }
-    gRun = setTimeout(step, z.lv > 10 ? 300 : 420);
+    gRun = setTimeout(step, at ? 300 : 420);
   };
   gRun = setTimeout(step, 250);
 }
@@ -2719,7 +2857,7 @@ function gStopRun() { clearTimeout(gRun); gRun = null; }
 /* --- 누르기 --- */
 const GACT = {
   'pick-group': d => { pickG = +d.i; SFX.tap(); render(); speak(PICK_GROUPS[pickG][0] + ' 놀이'); },
-  'pick-game': d => { P.gk = d.k; pickG = null; saveP(); if (d.k === 'piece') { go('play'); sayHow('piece', LV_SAY[GM.pz.lv]); } else { go('game'); sayQ(); } },
+  'pick-game': d => { P.gk = d.k; pickG = null; saveP(); if (d.k === 'quest') GACT['zq-home'](); else if (d.k === 'piece') { go('play'); sayHow('piece', LV_SAY[GM.pz.lv]); } else { go('game'); sayQ(); } },
   'g-opt': d => gOpt(+d.i), 'g-hint': () => gHint(), 'g-run': () => gGo(),
   'g-reset': () => { if (Q.won || Q.st.ok != null || (Q.k === 'simon' && gRun)) return; gStopRun(); if (['path', 'hop', 'pour'].includes(Q.k)) Q.slip = 1; const o = Q.st; Q.st = gStart(qz());
     // 이미 본 것과 맞혀 본 것은 지우지 않음
@@ -2729,7 +2867,7 @@ const GACT = {
   'g-lock': d => { const m = gLock(+d.lv); toast(m); speak(m); },
   'g-cell': d => {
     const z = qz(), st = Q.st, i = +d.i; if (Q.won) return;
-    const T = { memo: memoTap, simon: simonTap, set3: setTap, hop: hopTap, pipe: pipeTap, pour: pourTap, beam: beamTap }[Q.k]; if (T) { T(i); return; }
+    const T = { sig: sigTap, sort: sortTap, memo: memoTap, simon: simonTap, set3: setTap, hop: hopTap, pipe: pipeTap, pour: pourTap, beam: beamTap }[Q.k]; if (T) { T(i); return; }
     if (Q.k === 'code') { if (st.cur[i] != null && !st.know.includes(i)) { st.cur[i] = null; SFX.tap(); saveP(); drawG(); } return; }
     st.bad = null;
     if (Q.k === 'sudo') { if (z.b[i]) return; st.sel = i; SFX.tap(); drawG(); }
@@ -2742,6 +2880,9 @@ const GACT = {
   'g-color': d => { Q.st.c = +d.i; SFX.tap(); drawG(); },
   'g-start': d => { gSetStart(d.k, +d.n); toast(`${d.k ? GAMES[d.k].name : '모든 놀이'}: ${d.n}단계부터 시작해요`); }, 'g-start-more': () => { gstOpen = !gstOpen; gstPaint(); },
   'g-hide': () => goneHide(), 'g-look': () => goneLook(), 'g-clock': () => { P.goneT = !P.goneT; SFX.tap(); saveP(); drawG(); const m = P.goneT ? '정한 시간만 보여 줘요!' : '다 외울 때까지 볼 수 있어요!'; toast(m); speak(m); },
+  's-swap': () => { const c = Q.st.cmp; if (c && !Q.won) sortSwap(...c); }, 's-done': () => { if (Q.won) return; if (sortOk(qz(), Q.st)) { gWin(); return; } Q.miss++; SFX.bad(); saveP(); drawG(); const m = '아직 차례가 아닌 선물이 있어요. 옆끼리 견주어 봐요!'; toast(m); speak(m); },
+  'f-on': d => codeEdit(st => { st.on = d.k; }), 'f-del': d => codeEdit(st => { st[d.k] = st[d.k].slice(0, +d.i) + st[d.k].slice(+d.i + 1); st.on = d.k; }),
+  'f-put': d => codeEdit((st, z) => { if (st[st.on].length < z.sol[st.on].length) st[st.on] += d.c; else { const k = ['A', 'B', 'm'].find(x => !z.give.includes(x) && st[x].length < z.sol[x].length); const m = k ? '이 상자는 꽉 찼어요. 다른 상자를 눌러 봐요!' : '모두 찼어요. 빼고 싶은 것을 눌러 봐요!'; toast(m); speak(m); } if (st[st.on].length === z.sol[st.on].length) { const k = ['A', 'B', 'm'].find(x => !z.give.includes(x) && st[x].length < z.sol[x].length); if (k) st.on = k; } }),
   'g-show': () => simonShow(), 'g-try': () => codeTry(),
   'g-back': () => { const st = Q.st; if (Q.won || !st.h.length) return; if (Q.k === 'pour') st.b = st.h.pop(); else st.pegs = st.h.pop(); st.plan = null; st.sel = st.hint = null; Q.slip = 1; SFX.tap(); saveP(); drawG(); },
   'g-cmd': d => { if (Q.k === 'slip') { slipTap(+d.c); return; } const st = Q.st; if (gRun || Q.won) return; if (st.cmd.length >= 40) { toast('명령이 너무 많아요. 하나씩 빼 봐요!'); return; } Object.assign(st, { cmd: st.cmd + d.c, bad: null, pos: qz().start, got: 0 }); SFX.tap(); saveP(); drawG(); },
@@ -2749,6 +2890,7 @@ const GACT = {
     const say = m => { toast(m); speak(m); };
     if (z.lv === 11) { const e = st.prog[st.prog.length - 1]; if (e && e[0] === d.c) e[1] = Math.min(9, e[1] + 1); else if (st.prog.length < z.slots) st.prog.push([d.c, 1]); else say(`명령은 ${z.slots}칸만 쓸 수 있어요. 놓은 명령을 누르면 줄어요!`); }
     else if (z.lv === 12) { if (st.box.length < z.len) st.box += d.c; else say('상자가 꽉 찼어요. 상자 안 명령을 누르면 빠져요!'); }
+    else if (z.far) { if (st.seq.length < z.slots) st.seq += d.c; else say(`명령은 ${z.slots}칸만 쓸 수 있어요. 놓은 명령을 누르면 빠져요!`); }
     else if (st.sel == null) say('바꿀 명령을 먼저 눌러요!');
     else st.fix = st.fix.slice(0, st.sel) + d.c + st.fix.slice(st.sel + 1);
   }),
@@ -2756,6 +2898,7 @@ const GACT = {
     const i = +d.i;
     if (z.lv === 11) { if (!--st.prog[i][1]) { st.prog.splice(i, 1); for (let k = st.prog.length - 1; k > 0; k--) if (st.prog[k][0] === st.prog[k - 1][0]) { st.prog[k - 1][1] = Math.min(9, st.prog[k - 1][1] + st.prog[k][1]); st.prog.splice(k, 1); } } }
     else if (z.lv === 12) st.box = st.box.slice(0, i) + st.box.slice(i + 1);
+    else if (z.far) st.seq = st.seq.slice(0, i) + st.seq.slice(i + 1);
     else st.sel = i;
   }),
   'g-times': () => codeEdit(st => { st.n = st.n >= 5 ? 2 : st.n + 1; }),
@@ -2838,7 +2981,7 @@ function finishGame(q) {
   gStopRun(); showReward({ k: q.k, q, lv: q.lv, mode: q.mode, hints: q.hints, miss: q.miss, sand: 0, retry: null, newBadges, lvUp, ...a });
 }
 // 다 푼 모습을 작게
-function gThumb(q) { const o = Q; Q = q; const h = gBody(); Q = o; const m = h.match(/<svg[\s\S]*?<\/svg>/); return `<div class="gthumb${['blocks', 'same', 'scale', 'simon', 'code', 'set3', 'pour'].includes(q.k) ? ' paper' : q.k === 'beam' ? ' night' : ''}">${m ? m[0] : ''}</div>`; }
+function gThumb(q) { const o = Q; Q = q; const h = gBody(); Q = o; const m = h.match(/<svg[\s\S]*?<\/svg>/); return `<div class="gthumb${['blocks', 'same', 'scale', 'simon', 'code', 'set3', 'pour', 'sig', 'sort'].includes(q.k) ? ' paper' : q.k === 'beam' ? ' night' : ''}">${m ? m[0] : ''}</div>`; }
 
 /* --- 새 놀이 배지: 놀이마다 25개 ---
    gs[놀이]에 run·best(이어서 혼자), sp { a, b, a5 }(그 놀이만의 배지용 수)를 모음 */
@@ -2855,6 +2998,9 @@ const ACE = { // 힌트 없이 풀면서 이것까지 지키면 a, 5단계면 a5
   pour: ['뒤로 안 가기', '쭉', '한 번도 뒤로 가지 않고', q => !q.slip],
   beam: ['적게 돌리기', '적', '거울을 가장 적게 돌려서', q => q.st.n <= q.zs[0].used.filter(i => q.zs[0].m[i] !== q.zs[0].sol[i]).length],
   slip: ['가장 짧은 길', '짧', '가장 적게 움직여서', q => q.st.n === q.zs[0].min],
+  sig: ['실수 없이', '딱', '틀린 칸을 한 번도 안 켜고', q => !q.slip && !q.miss],
+  sort: ['적게 바꾸기', '적', '가장 적게 바꾸거나 적게 재어 보고', q => (q.zs[0].t === 'gift' ? q.st.c : q.st.n) <= q.zs[0].min],
+  func: ['한 번에 도착', '척', '첫 출발에 바로 도착해서', q => !q.slip],
   nono: ['한 번에 칠하기', '딱', '칠한 칸을 한 번도 안 바꾸고', q => !q.slip],
 };
 const FINE = { // 3문제가 한 판인 놀이: [기호, 이름, 방법, 셀 것, 목표]
@@ -2898,9 +3044,9 @@ const ZB = { // [묶음, 그림, 이름, 문장, 처음 값, 가장 큰 수]
   jump: ['m', zi('M4 18C6 5 17 5 19 16M19 16l-4.500-1M19 16l1.600-4'), '폴짝', n => `${n}번 폴짝 뛰기`, 1, 9], spin: ['m', zi('M19 12a7 7 0 1 1-2.200-5.100M17.500 3v4.200h-4.200'), '빙글', n => `${n}바퀴 돌기`, 1, 9], shake: ['m', zi('M9 5h6v14H9zM5 8v8M2 10v4M19 8v8M22 10v4'), '흔들', n => `${n}번 흔들흔들`, 1, 9], home: ['m', zi('M4 11.500 12 4l8 7.500M6.500 10v9.500h11V10M10.500 19.500V14h3v5.500'), '제자리', () => '처음 자리로 돌아가기'],
   say: ['k', zi('M4 5h16v11h-9l-4 4v-4H4zM8 10.500h8'), '말하기', v => `${v} 말하기`], big: ['k', zi('M4 10V4h6M20 14v6h-6M4 4l6 6M20 20l-6-6'), '커지기', () => '커지기'], small: ['k', zi('M10 4v6H4M14 20v-6h6M10 10 4 4M14 14l6 6'), '작아지기', () => '작아지기'], hide: ['k', zi('M3 12s3.500-6 9-6 9 6 9 6-3.500 6-9 6-9-6-9-6zM4 20 20 4'), '숨기', () => '숨기 · 다시 나오기'], turn: ['k', zi('M12 3v18M9 7 3.500 17H9zM15 7l5.500 10H15z'), '뒤돌기', () => '반대쪽 보기'], color: ['k', zi('M12 3.500S5.500 11 5.500 15a6.500 6.500 0 0 0 13 0C18.500 11 12 3.500 12 3.500zM9 15.500a3 3 0 0 0 3 3'), '색깔', () => '색깔 바꾸기'], emo: ['k', zi('M12 20S4 15 4 9.500A4.200 4.200 0 0 1 12 7.500a4.200 4.200 0 0 1 8 2C20 15 12 20 12 20z'), '기분', v => `${v} 띄우기`], scene: ['k', zi('M3.500 5h17v14h-17zM3.500 16l5-5 4 4 3-3 5 4.500M15.500 8.500v.01'), '배경', v => `${v}${josa(v, '으로')} 배경 바꾸기`],
   snd: ['a', zi('M4 9.500v5h3.500L12 19V5L7.500 9.500zM16 9a4 4 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11'), '소리', v => `${v} 소리 내기`], mic: ['a', zi('M12 4a2.600 2.600 0 0 0-2.600 2.600v4.800a2.600 2.600 0 0 0 5.200 0V6.600A2.600 2.600 0 0 0 12 4zM6 11.500a6 6 0 0 0 12 0M12 17.500V21'), '내 목소리', () => '내 목소리 들려주기'], song: ['a', zi('M9 18V5.500l10-2V16M9 18a2.700 2.700 0 1 1-5.400 0A2.700 2.700 0 0 1 9 18zM19 16a2.700 2.700 0 1 1-5.400 0 2.700 2.700 0 0 1 5.400 0z'), '노래', v => `${v} 노래하기`],
-  rep: ['c', zi('M5 11V9a3 3 0 0 1 3-3h10M15 3l3 3-3 3M19 13v2a3 3 0 0 1-3 3H6M9 21l-3-3 3-3'), '되풀이', n => `${n}번 되풀이하기`, 2, 9], wait: ['c', zi('M12 7v5l3 2M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17z'), '기다리기', n => `${n}초 기다리기`, 1, 5],
+  rep: ['c', zi('M5 11V9a3 3 0 0 1 3-3h10M15 3l3 3-3 3M19 13v2a3 3 0 0 1-3 3H6M9 21l-3-3 3-3'), '되풀이', n => `${n}번 되풀이하기`, 2, 9], wait: ['c', zi('M12 7v5l3 2M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17z'), '기다리기', n => `${n}초 기다리기`, 1, 5], add: ['c', zi('M4 5h16v14H4zM12 9v6M9 12h6'), '숫자 상자', n => `숫자 상자에 ${n} 더하기`, 1, 9],
 };
-const ZG = [['s', '시작', ['go', 'tap', 'meet']], ['m', '움직이기', ['r', 'l', 'u', 'd', 'jump', 'spin', 'shake', 'home']], ['k', '모습', ['say', 'emo', 'big', 'small', 'hide', 'turn', 'color', 'scene']], ['a', '소리', ['snd', 'song', 'mic']], ['c', '되풀이', ['rep', 'wait']]];
+const ZG = [['s', '시작', ['go', 'tap', 'meet']], ['m', '움직이기', ['r', 'l', 'u', 'd', 'jump', 'spin', 'shake', 'home']], ['k', '모습', ['say', 'emo', 'big', 'small', 'hide', 'turn', 'color', 'scene']], ['a', '소리', ['snd', 'song', 'mic']], ['c', '되풀이·수', ['rep', 'wait', 'add']]];
 const ZSND = { 딩동: [[784, 0, .3, 'sine', .2], [587, .22, .5, 'sine', .2]], 뿅: [[420, 0, .08, 'triangle', .2], [840, .06, .16, 'triangle', .2]], 빵빵: [[330, 0, .16, 'sawtooth', .09], [330, .24, .26, 'sawtooth', .09]], 둥둥: [[110, 0, .22, 'sine', .4], [110, .28, .3, 'sine', .4]], 반짝: [[1047, 0, .12, 'sine', .13], [1319, .09, .12, 'sine', .13], [1568, .18, .12, 'sine', .13], [2093, .27, .3, 'sine', .13]], 어어: [[392, 0, .22, 'triangle', .2], [294, .24, .4, 'triangle', .2]] };
 const ZEMO = { 하트: '❤️', 신남: '🎵', 궁금: '❓', 깜짝: '❗', 졸림: '💤', 반짝: '⭐' };
 // 옛 노래 첫머리: [음 높이(Hz), 박]. 한 박 0.36초
@@ -2971,8 +3117,41 @@ const zCast = () => zw.actors.map((a, i) => `<button class="${i === zcur ? 'on' 
 const zPick = (t, label) => `<button class="zb" style="--c:${ZC[ZB[t][0]]}" data-act="zs-put" data-t="${t}" aria-label="${ZB[t][2]}">${ZB[t][1]}${label ? `<span>${ZB[t][2]}</span>` : ''}</button>`;
 const zPal = () => P.story.mode === 'text' ? `<div class="zall">${ZG.flatMap(g => g[2]).map(t => zPick(t)).join('')}</div>` : `<div class="zgrp">${ZG.map(([c, n], i) => `<button class="${i === zgrp ? 'on' : ''}" style="--c:${ZC[c]}" data-act="zs-grp" data-i="${i}" aria-pressed="${i === zgrp}">${n}</button>`).join('')}</div><div class="zpick">${ZG[zgrp][2].map(t => zPick(t, true)).join('')}</div>`;
 const zCard = (w, i, demo) => `<div class="zcard"><button data-act="${demo ? 'zs-demo' : 'zs-open'}" data-i="${i}">${zStage(w)}<b>${esc(w.name)}</b></button>${demo ? '' : `<button class="zdel" data-act="zs-del" data-i="${i}" aria-label="${esc(w.name)} 지우기">×</button>`}</div>`;
+/* --- 이야기 미션: 할 일대로 블록을 붙이면 별을 받아요. 처음 푼 것은 P.quest[번호] = 1. 작품 목록에는 안 들어가요 ---
+   [이름, 할 일, 처음 무대, 맞는지 보기(w), 도움말, 꼭 있어야 하는 일('tap' 누르기 · 'meet' 만나기)] */
+const zFlat = l => l.flatMap(b => b.t === 'rep' ? range(b.n, () => zFlat(b.in)).flat() : [b]), zSum = (l, t) => zFlat(l).reduce((n, b) => n + (b.t === t ? b.n || 1 : 0), 0), zAt = (l, t) => zFlat(l).findIndex(b => b.t === t), zNet = l => [zSum(l, 'r') - zSum(l, 'l'), zSum(l, 'u') - zSum(l, 'd')];
+const QUEST = [
+  ['세 칸 가기', '호리를 오른쪽으로 딱 3칸 가게 해요.', [['tiger', 15, 0]], w => zNet(w.actors[0].go) + '' === '3,0', "'오른쪽' 블록을 붙이고 숫자를 눌러 3으로 바꿔요."],
+  ['폴짝폴짝', '토리를 2번 폴짝 뛰게 해요.', [['rabbit', 45, 0]], w => zSum(w.actors[0].go, 'jump') === 2, "'폴짝' 블록의 숫자를 2로 바꾸거나 두 개를 붙여요."],
+  ['인사하고 돌기', '고미가 먼저 말하고, 그다음 빙글 돌게 해요.', [['bear', 45, 0]], w => { const l = w.actors[0].go, a = zAt(l, 'say'), b = zAt(l, 'spin'); return a >= 0 && b > a; }, "'말하기' 아래에 '빙글'을 붙여요. 차례가 중요해요."],
+  ['커졌다 작아졌다', '미르가 커졌다가 다시 작아지게 해요.', [['dragon', 45, 0]], w => { const l = w.actors[0].go, a = zAt(l, 'big'), b = zAt(l, 'small'); return a >= 0 && b > a && zSum(l, 'big') === zSum(l, 'small'); }, "'커지기'와 '작아지기'를 같은 수만큼 차례로 붙여요."],
+  ['톡 누르면', '구리를 누르면 소리가 나게 해요.', [['frog', 45, 0]], w => zAt(w.actors[0].tap, 'snd') >= 0, "'누르면' 블록을 고른 다음 '소리'를 붙여요. 시작한 뒤 구리를 눌러 봐요.", 'tap'],
+  ['네모나게 한 바퀴', '빙이가 오른쪽, 위, 왼쪽, 아래로 돌아 제자리에 오게 해요.', [['penguin', 30, 0]], w => { const l = w.actors[0].go; return zNet(l) + '' === '0,0' && ['r', 'u', 'l', 'd'].every(t => zAt(l, t) >= 0) && zFlat(l).filter(b => 'ruld'.includes(b.t)).map(b => b.t).join('').replace(/(.)\1+/g, '$1') === 'ruld'; }, '오른쪽으로 간 만큼 왼쪽으로, 위로 간 만큼 아래로 가요.'],
+  ['되풀이 쓰기', "'되풀이'를 써서 달리를 3번 넘게 폴짝 뛰게 해요.", [['horse', 45, 0]], w => { const l = w.actors[0].go; return l.some(b => b.t === 'rep' && b.n >= 2 && zAt(b.in, 'jump') >= 0) && zSum(l, 'jump') >= 3; }, "'되풀이' 안에 '폴짝'을 넣어요."],
+  ['폴짝 가기', "'되풀이' 안에 '폴짝'과 '오른쪽'을 함께 넣어 건너편으로 가요.", [['frog', 5, 0]], w => w.actors[0].go.some(b => b.t === 'rep' && b.n >= 2 && zAt(b.in, 'jump') >= 0 && zAt(b.in, 'r') >= 0) && zSum(w.actors[0].go, 'r') >= 6, '되풀이하는 수와 오른쪽 칸 수를 곱해서 6칸이 넘게 해요.'],
+  ['기다렸다 대답하기', '꿀이가 말한 다음, 나비가 기다렸다가 대답하게 해요.', [['pig', 20, 0], ['cat', 75, 0]], w => w.actors.length > 1 && zAt(w.actors[0].go, 'say') >= 0 && (l => { const a = zAt(l, 'wait'), b = zAt(l, 'say'); return a >= 0 && b > a; })(w.actors[1].go), "나비를 고르고 '기다리기' 아래에 '말하기'를 붙여요."],
+  ['만나면 하트', '찍이가 무리에게 가서 만나면, 무리가 하트를 띄우게 해요.', [['mouse', 8, 0], ['ox', 82, 0]], w => w.actors.length > 1 && zFlat(w.actors[1].meet).some(b => b.t === 'emo' && b.v === '하트'), "찍이는 '오른쪽'으로 가고, 무리에게는 '만나면' 아래에 '기분'을 붙여요.", 'meet'],
+  ['숫자 세기', '꼬꼬를 누를 때마다 숫자 상자가 커지게 하고, 5보다 크게 만들어요.', [['chicken', 45, 0]], w => zAt(w.actors[0].tap, 'add') >= 0, "'누르면' 아래에 '숫자 상자'를 붙이고, 시작한 뒤 여러 번 눌러요.", 'tap', run => run.num > 5],
+  ['나만의 이야기', "친구 2명과 블록 10개로 이야기를 만들어요. '되풀이'와 '누르면'도 꼭 써요.", [['tiger', 15, 0], ['rabbit', 75, 0]], w => w.actors.length > 1 && zCount(w) >= 10 && w.actors.some(a => ZON.some(on => a[on].some(b => b.t === 'rep' && b.in.length))) && w.actors.some(a => a.tap.length), '두 친구 모두에게 할 일을 주고, 누르는 친구도 만들어요.', 'tap'],
+];
+let zq = null, zqList = false; // zq 지금 하는 미션 번호
+const zqDone = () => QUEST.filter((_, i) => P.quest[i]).length, zqWork = i => zNew(QUEST[i][2], QUEST[i][0], ['field', 'field', 'room', 'space', 'sea', 'snow', 'field', 'sea', 'room', 'field', 'field', 'night'][i]);
+const zqSay = () => { const m = `미션 ${zq + 1}. ${QUEST[zq][1]}`; toast(QUEST[zq][1], 4500); speak(m); };
+const vQuest = () => `${header()}<div class="scroll zlist"><div class="ztop"><button class="nzb" data-back data-act="tab" data-v="pick">퍼즐 놀이</button><h2>이야기 미션</h2><b class="zqn">${zqDone()} / ${QUEST.length}</b></div><div class="zcards">${QUEST.map((q, i) => `<div class="zcard zq${P.quest[i] ? ' ok' : ''}"><button data-act="zq-open" data-i="${i}" aria-label="미션 ${i + 1}, ${q[0]}${P.quest[i] ? ', 해냈어요' : ''}">${zStage(zqWork(i))}<b>${i + 1}. ${q[0]}</b></button>${P.quest[i] ? `<i class="zqk" aria-hidden="true">${zi('M5 12.500l4.500 4.500L19 7.500')}</i>` : ''}</div>`).join('')}</div></div>${tabs()}`;
+// 할 일을 마칠 때마다 맞는지 봐요. 'tap'과 'meet' 미션은 정말 누르거나 만나야 해요
+function zqTry(run, on) {
+  if (zq == null || zrun !== run) return; run.did = (run.did || new Set()).add(on); const [, , , ok, tip, need, more] = QUEST[zq], good = ok(zw);
+  if (good && (!need || run.did.has(need)) && (!more || more(run))) { if (!run.n) zqWin(); return; }
+  if (!run.n && !run.told && (!good || !need)) { run.told = 1; toast(tip, 5000); speak(tip); }
+}
+function zqWin() {
+  const i = zq, first = !P.quest[i]; zStop(); P.quest[i] = 1;
+  const a = award('quest' + i, first ? 3 : 1, 0, `이야기 미션 ${i + 1}`), nb = checkBadges(); saveP(); SFX.win(); zw = null; zq = null; zqList = true; render();
+  const m = `해냈어요!${a.give ? ` 별 ${a.give}개를 받았어요.` : ''}${zBadgeSay(nb)}`; toast(m, 4000); speak(m); openGift(giftList({ ...a, newBadges: nb })); checkBook();
+}
 function vStory() {
-  if (zw) { const m = P.story.mode; return `${header()}<div class="scroll zs ${m}"><div class="ztop"><button class="nzb" data-back data-act="zs-home">내 작품</button><button class="zname" data-act="zs-name" aria-label="이름 바꾸기">${esc(zw.name || '새 이야기')}</button><div class="zmode" role="group" aria-label="블록 모양">${[['block', '블록'], ['text', '문장']].map(([k, n]) => `<button class="${m === k ? 'on' : ''}" data-act="zs-mode" data-m="${k}" aria-pressed="${m === k}">${n}</button>`).join('')}</div><button class="zsave" data-act="zs-save">저장</button></div>
+  if (!zw && zqList) return vQuest();
+  if (zw) { const m = P.story.mode; return `${header()}<div class="scroll zs ${m}"><div class="ztop">${zq != null ? `<button class="nzb" data-back data-act="zq-home">미션</button><button class="zname zqt" data-act="zq-say" aria-label="할 일 다시 듣기">${QUEST[zq][1]}</button>` : `<button class="nzb" data-back data-act="zs-home">내 작품</button><button class="zname" data-act="zs-name" aria-label="이름 바꾸기">${esc(zw.name || '새 이야기')}</button>`}<div class="zmode" role="group" aria-label="블록 모양">${[['block', '블록'], ['text', '문장']].map(([k, n]) => `<button class="${m === k ? 'on' : ''}" data-act="zs-mode" data-m="${k}" aria-pressed="${m === k}">${n}</button>`).join('')}</div>${zq != null ? '' : '<button class="zsave" data-act="zs-save">저장</button>'}</div>
     <div class="zleft">${zStage(zw, true)}<div class="zcast" id="zCast">${zCast()}</div></div><div class="zedit" id="zScript">${zScript()}</div><div class="zpal" id="zPal">${zPal()}</div></div>${tabs()}`; }
   const l = P.story.list;
   return `${header()}<div class="scroll zlist"><div class="ztop"><button class="nzb" data-back data-act="tab" data-v="pick">퍼즐 놀이</button><h2>이야기 만들기</h2></div>
@@ -2984,16 +3163,16 @@ function zOpen(w) { zw = w; zcur = 0; zat = zFirst(); zgrp = 1; go('story'); zRe
 const zReady = () => { const b = app.querySelector('.zplay'); if (b) { b.innerHTML = zPlayBtn(); b.classList.toggle('stop', !!zrun); } };
 // 고친 것을 저장해요. 새 작품과 구경하던 작품은 처음 고칠 때 목록에 들어가요
 function zKeep() {
-  const l = P.story.list; zw.at = Date.now();
+  if (zq != null) return; const l = P.story.list; zw.at = Date.now();
   if (!l.includes(zw)) { if (!zw.name) { const n = zName(zw.actors[0]) + '의 이야기'; let k = 1; while (l.some(w => w.name === `${n} ${k}`)) k++; zw.name = `${n} ${k}`; const e = app.querySelector('.zname'); if (e) e.textContent = zw.name; } l.push(zw); }
   saveP();
 }
-const zFull = () => { const f = P.story.list.length >= ZS_MAX && !P.story.list.includes(zw); if (f) { const m = `작품은 ${ZS_MAX}개까지 모을 수 있어요. 안 쓰는 작품을 지워 주세요.`; toast(m, 3500); speak(m); } return f; };
+const zFull = () => { const f = zq == null && P.story.list.length >= ZS_MAX && !P.story.list.includes(zw); if (f) { const m = `작품은 ${ZS_MAX}개까지 모을 수 있어요. 안 쓰는 작품을 지워 주세요.`; toast(m, 3500); speak(m); } return f; };
 /* --- 움직이기 --- */
 function zStop() {
   if (!zrun) return; const run = zrun; zrun = null; run.stop.forEach(f => f()); hush();
   if (zw) app.querySelectorAll('.zs .zact').forEach((e, i) => { const a = zw.actors[i]; if (!a) return; e.style.cssText = `--x:${a.x / 100};--y:${a.y / 100}`; e.querySelectorAll('em').forEach(m => m.remove()); });
-  if (zw && run.bg) zScene(zw.bg);
+  if (zw && run.bg) zScene(zw.bg); app.querySelector('.znumb')?.remove();
   app.querySelector('.zs')?.classList.remove('run'); zReady();
 }
 function zScene(k) { const s = app.querySelector('.zs .zstg'); if (!s) return; s.style.background = ZBG[k][1]; s.querySelector('.zbg').outerHTML = zbgSVG(k); }
@@ -3018,7 +3197,7 @@ function zMeet(run, first) {
 async function zScriptRun(run, i, on) {
   if (run.tap.has(i + on)) return; run.tap.add(i + on); run.n++;
   await zDo(run, i, zw.actors[i][on]); if (zrun !== run) return;
-  run.tap.delete(i + on); run.n--;
+  run.tap.delete(i + on); run.n--; zqTry(run, on); if (zrun !== run) return;
   if (!run.n && !zw.actors.some(a => a.tap.length)) { await zWait(run, 1200); if (zrun === run) zStop(); }
 }
 const zWait = (run, ms) => new Promise(ok => { const done = () => { clearTimeout(h); run.stop.delete(done); ok(); }, h = setTimeout(done, ms); run.stop.add(done); });
@@ -3041,6 +3220,7 @@ async function zDo(run, i, list) {
     else if (b.t === 'say') { e.querySelector('.zsay')?.remove(); const m = document.createElement('em'); m.className = 'zsay' + (s.x > 55 ? ' lf' : '') + (s.y > 45 ? ' lo' : ''); m.textContent = b.v; e.append(m); speak(b.v); await zWait(run, 1300 + b.v.length * 130); m.remove(); }
     else if (b.t === 'snd') { tone(ZSND[b.v], true); await zWait(run, 650); }
     else if (b.t === 'mic') await zVoice(b.v, run);
+    else if (b.t === 'add') { run.num = (run.num || 0) + b.n; const g = e.parentElement; let m = g.querySelector('.znumb'); if (!m) { m = document.createElement('em'); m.className = 'znumb'; g.append(m); } m.textContent = run.num; await zWait(run, 350); }
     else if (b.t === 'wait') await zWait(run, b.n * 1000);
     else if (b.t === 'rep') { for (let n = 0; n < b.n && b.in.length && zrun === run; n++) await zDo(run, i, b.in); }
   }
@@ -3111,7 +3291,10 @@ function zSaved() {
   if (a) { openGift(giftList({ ...a, newBadges: nb })); checkBook(); }
 }
 const ZKINDS = Object.keys(ZB).length, zc = k => P => { const v = P.story.c[k]; return typeof v === 'number' ? v : Object.keys(v).length; }, zu = t => P => P.story.c.used[t] || 0;
-BADGES.push(...badgeSet('story', '이야기', [
+BADGES.push(...badgeSet('quest', '이야기 미션', [
+  ['미션 해내기', '#4B5B9E', QUEST.map((q, i) => ['quest-' + (i + 1), q[0], String(i + 1), `이야기 미션 ${i + 1}번 해내기`, P => P.quest?.[i] ? 1 : 0, 1])],
+  ['미션 모으기', '#D9A21E', [3, 6, QUEST.length].map((n, i) => ['quest-n' + (i + 1), i === 2 ? '미션 박사' : `미션 ${n}개`, i === 2 ? '박사' : n + '개', i === 2 ? '이야기 미션을 모두 해내기' : `이야기 미션을 ${n}개 해내기`, P => QUEST.filter((_, k) => P.quest?.[k]).length, n])],
+]), ...badgeSet('story', '이야기', [
   ['작품 만들기', '#C4570F', [1, 3, 5, 10, 20].map(n => ['story-n' + n, n === 1 ? '첫 이야기' : `이야기 ${n}편`, String(n), `블록을 3개 이상 쓴 이야기를 ${n}편 저장하기`, zc('made'), n])],
   ['날마다 만들기', '#2F8F4E', [2, 5, 10, 30].map(n => ['story-d' + n, `${n}일 작가`, n + '일', `${n}일 동안 이야기를 저장해 별 받기`, zc('days'), n])],
   ['블록 모으기', '#2F6FD0', [5, 10, 15, 20, ZKINDS].map((n, i) => ['story-k' + (i + 1), i === 4 ? '블록 박사' : `블록 ${n}가지`, i === 4 ? '박사' : String(n), i === 4 ? '모든 블록을 이야기에 써 보기' : `서로 다른 블록 ${n}가지를 이야기에 써 보기`, zc('used'), n])],
@@ -3121,8 +3304,8 @@ BADGES.push(...badgeSet('story', '이야기', [
   ['무대 꾸미기', '#C2417D', [['story-bg', '여섯 무대', '6', '배경 6가지를 모두 써 보기', zc('bg'), 6], ['story-fr', '친구 10명', '10', '서로 다른 친구 10명이 이야기에 나오기', zc('fr'), 10], ['story-p30', '시작 30번', '30', '내 이야기에서 시작을 30번 누르기', zc('play'), 30], ['story-p100', '시작 100번', '100', '내 이야기에서 시작을 100번 누르기', zc('play'), 100]]],
 ]));
 Object.assign(GACT, {
-  'zs-home': () => { zw = null; go('story'); zSweep(); },
-  'zs-new': () => { zw = null; if (!zFull()) zOpen(zNew([[met({ id: cur().animal, meet: FRIENDS.find(f => f.id === cur().animal).meet }) ? cur().animal : 'tiger', 20, 0]])); },
+  'zs-home': () => { zw = null; zq = null; zqList = false; go('story'); zSweep(); }, 'zq-home': () => { zw = null; zq = null; zqList = true; go('story'); }, 'zq-open': d => { zq = +d.i; zOpen(zqWork(zq)); zqSay(); }, 'zq-say': () => zqSay(),
+  'zs-new': () => { zw = null; zq = null; if (!zFull()) zOpen(zNew([[met({ id: cur().animal, meet: FRIENDS.find(f => f.id === cur().animal).meet }) ? cur().animal : 'tiger', 20, 0]])); },
   'zs-open': d => zOpen(P.story.list[+d.i]), 'zs-demo': d => { zOpen(ZDEMO[+d.i]()); speak('시작을 눌러 봐요!'); },
   'zs-del': d => { const w = P.story.list[+d.i]; confirmBox({ title: `${esc(w.name)}, 지울까요?`, text: '지운 작품은 되돌릴 수 없어요.', yes: '지우기' }, () => { P.story.list = P.story.list.filter(x => x !== w); saveP(); render(); zSweep(); }); },
   'zs-mode': d => { P.story.mode = d.m; saveP(); render(); zReady(); }, 'zs-play': () => zPlay(),
