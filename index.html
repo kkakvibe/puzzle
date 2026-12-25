@@ -635,6 +635,26 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 @media(max-width:599px){.fbox{padding:4px 6px;gap:4px}.fbox button,.fbox .slot{width:36px;height:36px}.fbox .fnm{min-width:40px;font-size:15px}.fctl .cmdrow{gap:5px}.gctl.fctl .cmdrow button{height:46px}}
 @media(max-width:599px) and (max-height:760px){.fboxes{flex-direction:row;flex-wrap:wrap;gap:5px}.fbox{flex:1 1 auto}.fbox button,.fbox .slot{width:29px;height:32px}.fbox .fnm{min-width:32px;padding:0 5px}.fbox button svg{width:22px;height:22px}}
 @media(orientation:landscape) and (max-height:480px){#app.v-game>header{display:none}.fbox{padding:3px 6px;gap:4px;border-radius:11px}.fboxes{gap:4px}.fbox button,.fbox .slot{width:30px;height:30px}.fbox .fnm{min-width:38px;font-size:14px}html .gctl .cmdrow button,html .gctl .cmdrow .btn.pri{height:38px}.cmds.big{min-height:0;padding:4px}.cmds.big button,.cmds.big .slot{height:36px}.gctl .btn,.gctl .btn.pri{height:38px}.abc{gap:3px}.abc span{padding:1px 0;font-size:12px}.abc b{font-size:15px}}
+
+/* 출처와 사용 조건 화면: 아홉 앱이 같은 것을 써요 (tools/credit) */
+.crv,.crb{--c:#C2571B;--d:#8a3a10;--p:#fdeee4;--crc:#C2571B;--crd:#8a3a10}
+.crv{position:fixed;left:0;right:0;z-index:40;overflow:auto;overscroll-behavior:contain;background:#F6ECDD;color:#26303a;line-height:1.5;word-break:keep-all}
+.crv *{box-sizing:border-box;font-family:inherit}
+.crw{display:flex;flex-direction:column;gap:14px;max-width:1180px;margin:0 auto;padding:16px 20px 28px}
+.crh{display:flex;align-items:center;gap:16px}.crh h2{margin:0;font-size:25px;line-height:1.25;letter-spacing:-.03em;outline:none}.crh span{margin-left:auto;font-size:15px;color:#5d6671}
+.crh button{font-weight:800;font-size:17px;line-height:1.2;border:2px solid var(--c);color:var(--d);background:#fff;border-radius:99px;padding:11px 18px 11px 14px;min-height:44px;white-space:nowrap}
+.crt{display:flex;gap:8px}.crt button{flex:1;text-align:center;background:#fff;color:#26303a;border:2px solid #d9dfe5;border-radius:14px;padding:11px 4px;min-height:46px;font-size:17px;font-weight:800;line-height:1.2}.crt .on{background:var(--c);border-color:var(--c);color:#fff}
+.crl{background:#fff;border:2px solid #dfe4e8;border-radius:20px;padding:4px 20px}
+.crr{display:grid;grid-template-columns:210px 1fr auto;gap:4px 18px;align-items:center;padding:13px 0;border-top:1px solid #e8ecef}.crr:first-child{border:0}
+.crr b{font-size:18px;line-height:1.4}.crr p{margin:0;font-size:16px;line-height:1.5;color:#46515c;overflow-wrap:anywhere}.crr p b{color:#26303a}
+.crr em,.crr button{font-style:normal;font-weight:800;font-size:14.5px;line-height:1.25;color:var(--d);background:var(--p);border:0;border-radius:9px;padding:7px 11px;white-space:nowrap;justify-self:end}.crr button{min-height:44px;padding:7px 15px}
+.crr a{color:var(--d);font-weight:800;white-space:nowrap;padding:6px 2px;text-underline-offset:3px}
+.crr.im{grid-template-columns:74px 1fr auto}.crr img{width:74px;height:56px;object-fit:cover;border-radius:10px;background:#eef1f4}
+.crn{margin:0;font-size:15px;line-height:1.55;color:#5d6671}
+.crx{margin:0;background:#fff;border:2px solid #dfe4e8;border-radius:20px;padding:18px 22px;font-size:15px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;user-select:text;-webkit-user-select:text}
+.crb{font-family:inherit;font-weight:800;font-size:16px;line-height:1.2;border:2px solid var(--crc,#5b6470);background:#fff;color:var(--crd,#26303a);border-radius:14px;padding:12px 18px;min-height:46px;margin-left:auto;white-space:nowrap}
+@media(max-width:600px){.crw{padding:12px 12px 20px;gap:10px}.crh{gap:10px}.crh button{font-size:15px;padding:10px 14px 10px 11px}.crh h2{font-size:20px}.crh span{display:none}.crt{gap:5px}.crt button{font-size:14px;padding:10px 0;border-radius:12px;letter-spacing:-.03em}.crl{padding:2px 14px}.crr{grid-template-columns:1fr;padding:11px 0}.crr p{font-size:14.5px}.crr b{font-size:16px}.crr em,.crr button{font-size:12.5px;padding:4px 8px;justify-self:start}.crr button{padding:4px 14px}.crr.tx{grid-template-columns:1fr auto}.crr.tx button{grid-area:1/2/3/3}.crr.im{grid-template-columns:62px 1fr}.crr.im img{width:62px;height:50px;grid-row:1/3}.crr.im em{grid-column:2}.crx{font-size:13.5px;padding:14px}}
+/* 출처 끝 */
 </style>
 </head>
 <body>
@@ -642,7 +662,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.25.22.02';
+const VERSION = 'v26.12.25.22.24';
 /* ========== 퍼즐 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
 // 조각 21가지: 1~5칸으로 만들 수 있는 모양 전부 (돌리거나 뒤집어서 같은 모양은 하나로 셈)
@@ -3532,7 +3552,7 @@ function vSettings() {
       + row(`${esc(p.name)}의 기록 지우기`, '이 앱의 기록만 지워요. 되돌릴 수 없어요', '<button class="pbtn nzd" data-act="reset-all">기록 지우기</button>')],
     ['퍼즐 설정', row('조각 채우기 시작 단계', `${PLEVELS[P.startLv].name} · 지금 ${unlocked()}단계까지 열려 있어요. 7단계까지는 도장을 모으면, 8단계부터는 앞 단계를 힌트 없이 10번 풀면 열려요`, opts('startlv', P.startLv, PLEVELS.filter(Boolean).map(l => [l.n, l.n]), '조각 채우기 시작 단계'), 1)
       + `<div class="set" id="gstBox">${gStartBox()}</div>`],
-    ['앱 정보', row('버전', '', `<b>${credit()}</b>`) + row('화면 크기', '', `<b>${innerWidth} × ${innerHeight}</b>`) + row('기록이 있는 곳', '이 기기 안에만 저장돼요', '')],
+    ['앱 정보', row('버전', '', `<b>${credit()}</b>`) + row('화면 크기', '', `<b>${innerWidth} × ${innerHeight}</b>`) + row('기록이 있는 곳', '이 기기 안에만 저장돼요', '') + row('출처', '퍼즐을 만든 방법과 참고한 것', '<button class=\"crb\" data-cr>출처와 사용 조건 ›</button>')],
   ];
   return `<div class="prefs"><aside>${G_.map(([n], i) => `<button class="${pgroup === i ? 'on' : ''}" data-act="pgroup" data-i="${i}" aria-pressed="${pgroup === i}"><small>0${i + 1}</small>${n}</button>`).join('')}</aside><div class="pcol">${G_.map(([n, h], i) => `<section class="pbox${pgroup === i ? ' cho' : ''}" data-g="${i}"><h3>${n}</h3>${h}</section>`).join('')}</div></div>`;
 }
@@ -3686,7 +3706,40 @@ if(window.CloseWatcher){
   addEventListener('click',nzArm,true);
   addEventListener('popstate',()=>{nzArm();goBack()});
 }
-function goBack() {
+/* ---------- 출처와 사용 조건 화면: 아홉 앱이 같은 것을 써요 (tools/credit) ----------
+   줄 = [이름, 만든 곳, 조건, 원본 주소, 그림]. 사용 조건 글은 licenses/ 에 있고 인터넷 없이도 열려요 */
+const CR = (() => {
+  let v = null, tab = 0, txt = null, from = null;
+  const h = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const seen = e => { const r = e && e.getBoundingClientRect(); return r && r.height ? r : null; };
+  const place = () => { // 머리줄과 아래 탭 사이에 놓아요
+    const a = seen(document.querySelector('header.sh,header.top')), b = seen(document.querySelector('nav.stab,nav.tabbar,nav.tabs'));
+    v.style.top = Math.max(0, a ? a.bottom : 0) + 'px'; v.style.bottom = (b && b.top > innerHeight / 2 ? Math.max(0, innerHeight - b.top) : 0) + 'px';
+  };
+  const row = ([n, who, lic, url, img]) => { const w = h(who) + (url ? ` <a href="${h(url)}" target="_blank" rel="noopener">원본 ›</a>` : '');
+    return img ? `<div class="crr im"><img src="${h(img)}" alt="" loading="lazy" draggable="false"><p><b>${h(n)}</b><br>${w}</p><em>${h(lic)}</em></div>` : `<div class="crr"><b>${h(n)}</b><p>${w}</p>${lic ? `<em>${h(lic)}</em>` : '<i></i>'}</div>`; };
+  const draw = () => {
+    const T = CREDIT.tabs, [name, rows, note] = T[tab];
+    v.innerHTML = `<div class="crw"><div class="crh"><button type="button" data-crb>‹ ${txt ? '사용 조건 글' : '앱 정보'}</button><h2 tabindex="-1">${txt ? h(txt[0]) : '출처와 사용 조건'}</h2><span>${h(CREDIT.app)}</span></div>`
+      + (txt ? `<pre class="crx">${h(txt[1])}</pre>` : (T.length > 1 ? `<div class="crt">${T.map((t, i) => `<button type="button" class="${i === tab ? 'on' : ''}" aria-pressed="${i === tab}" data-crt="${i}">${h(t[0])}</button>`).join('')}</div>` : '')
+      + `<div class="crl">${name === '사용 조건 글' ? rows.map(([n, who], i) => `<div class="crr tx"><b>${h(n)}</b><p>${h(who)}</p><button type="button" data-crx="${i}">글 보기 ›</button></div>`).join('') : rows.map(row).join('')}</div>` + (note ? `<p class="crn">${h(note)}</p>` : '')) + '</div>';
+    v.scrollTop = 0; v.querySelector('h2').focus({ preventScroll: true });
+  };
+  const close = () => { if (!v) return; v.remove(); v = null; txt = null; document.removeEventListener('click', out, true); removeEventListener('resize', place); if (from && from.isConnected) from.focus(); };
+  const out = e => { if (!v.contains(e.target)) close(); }; // 머리줄이나 아래 탭을 누르면 닫혀요
+  const back = () => { if (!v) return false; if (txt) { txt = null; draw(); } else close(); return true; };
+  const open = b => { if (v) return; from = b; tab = 0; txt = null; v = document.createElement('div'); v.className = 'crv'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-label', '출처와 사용 조건');
+    v.addEventListener('click', async e => { e.stopPropagation(); const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
+      if ('crb' in d) back(); else if (d.crt) { tab = +d.crt; draw(); } else if (d.crx) { const [n, , f] = CREDIT.tabs[tab][1][d.crx]; let s;
+        try { const r = await fetch('licenses/' + f); if (!r.ok) throw 0; s = (await r.text()).replace(/\r/g, '').replace(/([^\n]{45,})\n(?=[^\s\-\d(*•=])/g, '$1 '); } catch (err) { s = '글을 불러오지 못했어요. 인터넷에 연결한 뒤 다시 눌러 주세요.'; }
+        if (v) { txt = [n, s]; draw(); } } });
+    document.body.append(v); place(); draw(); document.addEventListener('click', out, true); addEventListener('resize', place); };
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-cr]'); if (b) open(b); });
+  return { back };
+})();
+const CREDIT = {"app":"퍼즐이랑 놀자!","tabs":[["만든 방법",[["퍼즐 문제와 그림","앱이 스스로 만들거나 새로 그렸어요","직접 만듦"],["놀이 방법","오래전부터 즐겨 온 퍼즐과 여러 보드게임의 놀이 방법을 참고했어요","참고"],["코딩 놀이 순서","CS Unplugged, Code.org의 배우는 순서를 참고했어요","참고"],["목소리","이 기기에 들어 있는 한국어 음성을 써요. 앱에 소리 파일은 없어요","기기 기능"],["캐릭터, 앱 아이콘, 효과음","인공지능 도구로 만든 그림과 소리의 사용 조건을 확인하고 있어요","확인 중"]],"이 앱은 다른 보드게임 회사의 공식 앱이 아니에요."]]};
+/* 출처 화면 끝 */
+function goBack() { if (CR.back()) return;
   if (document.querySelector('.splash')) return;
   const dlg = document.querySelector('dialog[open]'); if (dlg) { dlg.close(); return; }
   const o = [...document.querySelectorAll('.ov')].pop();
