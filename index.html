@@ -696,7 +696,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 @media(orientation:landscape) and (max-height:500px){.gopts.num.n9{grid-template-columns:repeat(5,minmax(0,1fr))}.padk{grid-template-columns:repeat(6,minmax(0,1fr))}.padk button,#app .gopts.num.n9 button{height:40px}.padv output{height:40px}.g-nono,.g-sudo{overflow-y:auto!important}.g-nono .gmain,.g-sudo .gmain{min-height:330px}.g-sudo .gctl{position:sticky;top:0;align-self:start}}
 #app .gmain[data-drag=nono],#app .gmain[data-drag=nono] :not([data-act],[data-act] *){touch-action:pan-y}
 @media(orientation:portrait) and (max-height:760px){.g-func{overflow-y:auto}.g-func .gmain{flex:1 0 210px}}
-@media(orientation:landscape) and (max-height:500px){.g-func,.g-scale{overflow-y:auto!important}.g-func .gctl,.g-scale .gctl{justify-content:safe center}.scales.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.g-func .fcond{padding:1px 8px}.g-func .fboxes{gap:4px}}
+.g-scale .eqq svg{width:min(50px,7vh)}.g-scale .gopts svg{max-width:90%}@media(orientation:landscape) and (max-height:500px){.g-scale .scales:not(.n3):not(.n4){flex-direction:row}.g-scale .scales svg{min-width:0}.g-scale .eqq{padding:1px 8px}.g-scale .eqq svg{width:30px;height:30px}.g-scale .gopts svg{width:32px;height:32px}.g-scale .gopts:has(svg){grid-template-columns:repeat(3,minmax(0,1fr))}.scales.n4{grid-template-columns:repeat(4,minmax(0,1fr))!important}}@media(orientation:landscape) and (max-height:500px){.g-func,.g-scale{overflow-y:auto!important}.g-func .gctl,.g-scale .gctl{justify-content:safe center}.scales.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.g-func .fcond{padding:1px 8px}.g-func .fboxes{gap:4px}}
 .dus{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dup{display:flex;align-items:center;justify-content:center;gap:7px;padding:7px 8px;border-radius:16px;background:#fff;border:2.5px solid var(--line);font-size:16px}.dup svg{width:28px;height:28px;flex:none}.dup span{font-weight:700;color:var(--muted);font-size:14px;white-space:nowrap}.dup span:empty{display:none}.dup.on{border-color:var(--c);box-shadow:0 0 0 2px var(--c)}
 .duc .seg button{font-size:15px;min-height:46px}.duc .seg button:disabled{opacity:.45}.duhow{margin:4px 0 12px;padding-left:22px;text-align:left;display:grid;gap:8px;font-weight:600;line-height:1.5;word-break:keep-all}.g-duel .gmain{padding:8px}.g-duel [data-act]{cursor:pointer}
 @media(orientation:portrait) and (max-height:700px){.g-duel{overflow-y:auto}.g-duel .gmain{flex:1 0 250px}.duc .seg button{min-height:42px}.dup{padding:4px 8px}}
@@ -731,7 +731,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.26.22.55';
+const VERSION = 'v26.12.26.23.15';
 /* ========== 퍼즐 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
 // 조각 21가지: 1~5칸으로 만들 수 있는 모양 전부 (돌리거나 뒤집어서 같은 모양은 하나로 셈)
@@ -2763,9 +2763,12 @@ const bodyAt = (f, o, x, y, s) => `<image href="friends/${f}-${o}.webp" x="${x +
 const meAt = (x, y, s) => bodyAt(cur().animal, P.album.outfit + 1, x, y, s);
 const WEAR_BG = { 1: '#FFF3D6', 3: '#DDEFFB', 5: '#FBE0EA' };
 const wearPic = (f, o) => `<rect x="-.08" y="-.13" width="1.160" height="1.270" rx=".12" fill="${WEAR_BG[o]}"/>` + bodyAt(f, o, 0, 0, 1.160);
-Object.entries({ tiger: '#F5B700', rabbit: '#F27AA8', frog: '#4CAF50', penguin: '#3F8FE0', pig: '#E8483F' }).forEach(([f, c]) => { FRUIT[f] = `<path d="M12 7.500C8 1 3 5 12 7.500 21 5 16 1 12 7.500z" fill="none" stroke="${c}" stroke-width="1.800"/><rect x="1" y="7" width="22" height="17" rx="2.500" fill="${c}" stroke="#5B3A1E" stroke-width=".8"/><circle cx="12" cy="15.600" r="7.600" fill="#FFF7E3"/><svg x="4.600" y="8" width="14.800" height="14.800" viewBox="60 14 200 200"><image href="friends/${f}-1.webp" width="320" height="320"/></svg>`; });
+// 선물 상자: 리본과 뚜껑 아래 창에 얼굴이 다 보이게
+Object.entries({ tiger: '#F5B700', rabbit: '#F27AA8', frog: '#4CAF50', penguin: '#3F8FE0', pig: '#E8483F' }).forEach(([f, c]) => { FRUIT[f] = `<path d="M12 5C9.500-.6 4 1.400 6.200 4.200 7.400 5.400 10 5.200 12 5c2 .2 4.600.4 5.800-.8C20 1.400 14.500-.6 12 5z" fill="#fff" stroke="${c}" stroke-width="1.500" stroke-linejoin="round"/><rect x="1.500" y="7" width="21" height="16.600" rx="1.800" fill="${c}" stroke="#5B3A1E" stroke-width=".7"/><rect x="2.900" y="9" width="18.200" height="13.500" rx="1.400" fill="#FFF9EA"/><image href="friends/head-${f}.webp" x="3.500" y="9.400" width="17" height="12.700"/><rect x=".5" y="4.800" width="23" height="3.500" rx="1.100" fill="${c}" stroke="#5B3A1E" stroke-width=".7"/><rect x="10.200" y="5.150" width="3.600" height="2.800" fill="#fff" opacity=".85"/>`; });
+// 예전에 하던 저울 문제의 과일도 선물 상자로 보여 줘요
+const OLD_F = { apple: 'tiger', pear: 'frog', grape: 'penguin', melon: 'pig', berry: 'rabbit' }, gf = k => OLD_F[k] || k;
 const fr = (k, x, y, s) => `<g transform="translate(${x} ${y}) scale(${s / 24})">${FRUIT[k]}</g>`;
-const fruitSVG = (k, s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true">${FRUIT[k]}</svg>`;
+const fruitSVG = (k, s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true">${FRUIT[gf(k)]}</svg>`;
 // 친구, 그림(PIC), 's모양색'(닮은 도형)을 한 칸 크기 s로. 과일과 도형은 예전에 하던 판을 이어서 볼 때 써요
 const icoAt = (k, x, y, s) => /^s\d/.test(k) ? shapeAt(+k[1], x + s / 2, y + s / 2, SHC[k[2]], s * .4) : PIC[k] ? `<g transform="translate(${x} ${y}) scale(${s})">${PIC[k]()}</g>` : /\d$/.test(k) ? `<g transform="translate(${x} ${y}) scale(${s})">${wearPic(k.slice(0, -1), k.slice(-1))}</g>` : fr(k, x, y, s);
 const icoSVG = (k, s) => `<svg width="${s}" height="${s}" viewBox="0 0 1 1" aria-hidden="true">${icoAt(k, 0, 0, 1)}</svg>`;
@@ -2813,7 +2816,7 @@ function pathSVG(z, done, hint) {
   return svgV(x, y, Math.max(...X) - x + 1, Math.max(...Y) - y + 1, o);
 }
 function scaleSVG(s) {
-  const pan = (it, x) => { const n = it.length, u = n > 3 ? 17 : n > 2 ? 21 : n > 1 ? 26 : 32; return `<path d="M${x - 30} 0h60c-2 10-12 13-30 13s-28-3-30-13z" fill="#C8935A"/>` + it.map((k, i) => k[0] === '#' ? `<path d="M${x - 13} 1L${x - 17} -22h34L${x + 13} 1z" fill="#4B5B7A"/><path d="M${x - 6} -22v-5h12v5" fill="none" stroke="#4B5B7A" stroke-width="4"/><text x="${x}" y="-4" text-anchor="middle" font-size="17" font-weight="900" fill="#fff">${k.slice(1)}</text>` : fr(k, x - n * u / 2 + i * u, -u + 2, u)).join(''); }, d = s.t * 8;
+  const pan = (it, x) => { const n = it.length, u = n > 3 ? 17 : n > 2 ? 22 : n > 1 ? 30 : 37; return `<path d="M${x - 30} 0h60c-2 10-12 13-30 13s-28-3-30-13z" fill="#C8935A"/>` + it.map((k, i) => k[0] === '#' ? `<path d="M${x - 13} 1L${x - 17} -22h34L${x + 13} 1z" fill="#4B5B7A"/><path d="M${x - 6} -22v-5h12v5" fill="none" stroke="#4B5B7A" stroke-width="4"/><text x="${x}" y="-4" text-anchor="middle" font-size="17" font-weight="900" fill="#fff">${k.slice(1)}</text>` : fr(gf(k), x - n * u / 2 + i * u, -u + 1.500, u)).join(''); }, d = s.t * 8;
   return svgV(0, 0, 164, 96, `<path d="M82 46v40" stroke="#8B5A2B" stroke-width="5"/><path d="M58 90h48" stroke="#8B5A2B" stroke-width="7" stroke-linecap="round"/><path d="M36 ${46 + d}L128 ${46 - d}" stroke="#5B3A1E" stroke-width="5" stroke-linecap="round"/><circle cx="82" cy="46" r="5" fill="#FFD54A" stroke="#5B3A1E" stroke-width="2"/><g transform="translate(0 ${42 + d})">${pan(s.l, 34)}</g><g transform="translate(0 ${42 - d})">${pan(s.r, 130)}</g>`);
 }
 const MC = ['#FFF7E3', '#E86FA6', '#5C7CFA', '#4CAF50'];
@@ -3114,7 +3117,7 @@ const GAMES = {
   quest: { name: '이야기 미션' },
   beam: { name: '빛 보내기', lv: ['거울 두 개', '거울 세 개', '별 두 개', '거울 다섯 개', '별 세 개', '거울 여덟 개', '넓은 밤하늘', '별 네 개', '거울 열 개', '별 다섯 개'], say: z => z.stars.length > 1 ? '거울을 눌러 돌려서 빛이 별을 모두 지나가게 해요!' : '거울을 눌러 돌려서 빛이 별까지 가게 해요!' },
 };
-const FNAME = { apple: '사과', pear: '배', grape: '포도', melon: '수박', berry: '딸기' }; FRUITS.forEach(f => { FNAME[f] = FRIENDS.find(x => x.id === f).name + ' 선물'; });
+const FNAME = { apple: '사과', pear: '배', grape: '포도', melon: '수박', berry: '딸기' }; FRUITS.forEach(f => { FNAME[f] = FRIENDS.find(x => x.id === f).name + ' 선물'; }); Object.entries(OLD_F).forEach(([a, b]) => { FNAME[a] = FNAME[b]; });
 Object.assign(GAMES, {
   box: { name: '숫자 상자', nl: lv => BOX_LV[lv] || 1, lv: ['더하기만', '더하고 빼기', '긴 명령', '상자 두 개', '상자에서 상자로', '빈칸 하나', '되풀이', '되풀이 빈칸', '점점 커지는 상자', '빈칸 두 개', '만약에', '되풀이와 상자 둘', '만약에와 빈칸'], say: z => z.goal == null ? '명령을 위에서부터 차례로 따라가요. 상자에는 몇이 들어 있을까요?' : `빈칸에 명령을 넣어 ${QVN[z.ask]} 상자를 ${z.goal}${josa(z.goal, '으로')} 만들어요!` },
   flow: { name: '순서도 길', nl: lv => FLOW_LV[lv].r ? 3 : 1, lv: ['물음 하나', '물음 두 개', '집 네 채', '길게 이어진 길', '빙글빙글 순서도', '빈 물음 하나', '네 집의 빈 물음', '빈 물음 두 개', '두 번 바꾸고 돌기', '빈 물음 세 개', '긴 길의 빈 물음', '물음 여섯 개 중에', '도는 길 채우기'], say: z => z.lp ? z.goal ? `끝날 때 ${z.goal}${josa(z.goal, '이')} 나오게 빈칸을 채워요!` : '순서도를 따라 돌면 마지막에 어떤 수가 나올까요?' : z.fig ? `${flowName(z.fig)}${josa(flowName(z.fig), '은')} 어느 집에 도착할까요?` : '도형이 모두 제 집에 가도록 물음을 채워요!' },
@@ -3265,7 +3268,7 @@ function drawG() {
   const h = app.querySelector('[data-act="g-hint"]'); if (h) h.innerHTML = `${ICON.hint}힌트${Q.hints ? ` <span class="hintn">${Q.hints}</span>` : ''}`;
 }
 const gWood = (h, x = '') => `<div class="gmain wood${Q.won ? ' won' : ''}" ${x}>${h}</div>`, gPaper = h => `<div class="gmain paper${Q.won ? ' won' : ''}">${h}</div>`;
-const padHTML = (z, st) => `<div class="gctl padq"><div class="padv">${fruitSVG(z.of, 40)}<b>=</b><output aria-label="쓴 답">${st.v || '?'}</output></div><div class="padk">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(n => `<button data-act="p-num" data-i="${n}">${n}</button>`).join('')}<button data-act="p-del" aria-label="하나 지우기">⌫</button><button class="go" data-act="p-ok" ${st.v && st.ok == null ? '' : 'disabled'}>확인</button></div></div>`;
+const padHTML = (z, st) => `<div class="gctl padq"><div class="padv">${fruitSVG(z.of, 50)}<b>=</b><output aria-label="쓴 답">${st.v || '?'}</output></div><div class="padk">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(n => `<button data-act="p-num" data-i="${n}">${n}</button>`).join('')}<button data-act="p-del" aria-label="하나 지우기">⌫</button><button class="go" data-act="p-ok" ${st.v && st.ok == null ? '' : 'disabled'}>확인</button></div></div>`;
 const gMsg = t => `<div class="gctl gmsg">${t}</div>`;
 const isAns = i => (Q.k === 'same' ? i === qz().ans : [].concat(qz().ans).includes(qz().opts[i]));
 // 답 고르기 버튼들
@@ -3276,7 +3279,7 @@ function gBody() {
   return {
     blocks: () => gPaper(gDots() + isoSVG(z.h, z.q !== 'count', st.nums)) + gOpts(z.opts.map(v => z.q === 'count' ? v : gridSVG(JSON.parse(v))), z.q === 'count' ? 'num' : 'pics', i => z.q === 'count' ? z.opts[i] + '개' : `${i + 1}번 모양`),
     same: () => gPaper(gDots() + shpSVG(z.t, '#E0702A')) + gOpts(z.opts.map(c => shpSVG(c, '#3FA7D6')), 'shp n' + z.opts.length, i => `${i + 1}번 모양`),
-    scale: () => gPaper(gDots() + `<div class="scales n${z.sc.length}">${z.sc.map(s => scaleSVG(s)).join('')}</div>${z.q === 'same' ? `<div class="eqq">${z.ql.map(k => fruitSVG(k, 40)).join('')}<b>=</b>${fruitSVG(z.of, 40)}<b>× ?</b></div>` : ''}`) + (z.pad ? padHTML(z, st) : gOpts(z.opts.map(v => z.q === 'same' ? v : fruitSVG(v, 46)), 'num', i => z.q === 'same' ? z.opts[i] + '개' : FNAME[z.opts[i]])),
+    scale: () => gPaper(gDots() + `<div class="scales n${z.sc.length}">${z.sc.map(s => scaleSVG(s)).join('')}</div>${z.q === 'same' ? `<div class="eqq">${z.ql.map(k => fruitSVG(k, 50)).join('')}<b>=</b>${fruitSVG(z.of, 50)}<b>× ?</b></div>` : ''}`) + (z.pad ? padHTML(z, st) : gOpts(z.opts.map(v => z.q === 'same' ? v : fruitSVG(v, 58)), 'num', i => z.q === 'same' ? z.opts[i] + '개' : FNAME[z.opts[i]])),
     sudo: () => gWood(sudoSVG(z, st)) + `<div class="gctl gopts num n${z.n}">${range(z.n, i => `<button data-act="g-put" data-i="${i + 1}" aria-label="${z.n === 9 ? i + 1 : PIC_NAME[SUDO_IC[i]]} 놓기">${z.n === 9 ? i + 1 : icoSVG(SUDO_IC[i], 42)}</button>`).join('')}</div>`,
     cars: () => gWood(carsSVG(z, st.cars, st.hint), 'data-drag="cars"') + `<div class="gctl gmsg">${st.n ? `${st.n}번 움직였어요 · ` : ''}가장 짧은 길은 ${z.min}번이에요</div>`,
     robo: () => gWood(roboSVG(z, st.pos, st.got)) + (z.lv > 10 ? codeCtl(z, st) : `<div class="gctl"><div class="cmds${st.cmd.length > 18 ? ' many' : ''}" aria-label="놓은 명령">${[...st.cmd].map((c, i) => `<button data-act="g-del" data-i="${i}" class="${st.at === i ? 'at' : ''}${st.bad === i ? ' bad' : ''}" aria-label="${i + 1}번째 명령 빼기">${cmdIcon(c)}</button>`).join('') || '<span class="muted">여기에 차례로 놓여요. 누르면 빠져요</span>'}</div>
