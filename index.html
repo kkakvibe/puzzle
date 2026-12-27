@@ -771,7 +771,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.27.21.37';
+const VERSION = 'v26.12.27.21.41';
 /* ========== 퍼즐 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
 // 조각 21가지: 1~5칸으로 만들 수 있는 모양 전부 (돌리거나 뒤집어서 같은 모양은 하나로 셈)
@@ -3064,8 +3064,22 @@ function codeSVG(z, st, won) {
   return svgV(-.15, 0, W + .1, H, o);
 }
 function setSVG(z, st) {
-  const w = z.cards.length > 9 ? 4 : 3;
-  return svgV(0, 0, w, Math.ceil(z.cards.length / w) * 1.2, z.cards.map(([c, s, n, f], i) => { const x = i % w, y = Math.floor(i / w) * 1.2, on = st.sel.includes(i), tip = (st.tip || []).includes(i); return cell(i, `<rect x="${x + .05}" y="${y + .05}" width=".9" height="1.1" rx=".13" fill="${st.ok && on ? '#E5F6E2' : on ? '#FFF1CC' : '#fff'}" stroke="${st.ok && on ? '#4CAF50' : on ? '#E0702A' : '#E3D2BA'}" stroke-width="${on ? .06 : .03}"/>${tip ? `<rect class="gglow" x="${x + .05}" y="${y + .05}" width=".9" height="1.1" rx=".13" fill="none" stroke="#FFB300" stroke-width=".08"/>` : ''}` + range(n + 1, k => shapeAt(s, x + .5, y + .6 + (k - n / 2) * .34, SHC[c], z.lv === 1 ? .24 : .13) + (f ? shapeAt(s, x + .5, y + .6 + (k - n / 2) * .34, f === 1 ? '#fff' : '#3A2A1E', f === 1 ? .08 : .06) : '')).join('')); }).join(''));
+  const w=z.cards.length>9?4:3;
+  return svgV(0,0,w*123,Math.ceil(z.cards.length/w)*145,z.cards.map(([c,s,n,f],i)=>{
+    const on=st.sel.includes(i), ok=on&&st.ok, tip=!ok&&(st.tip||[]).includes(i);
+    const edge=ok?'#23895c':on?'#c74778':'#fffefa', bg=ok?'#e5f6e2':on?'#fff1f5':'#fffefa';
+    const symbols=range(n+1,k=>{
+      const y=66+37*(k-n/2),r=z.lv===1?30:16;
+      return shapeAt(s,56,y,['#e45249','#397fd4','#299762'][c],r)+(f?shapeAt(s,56,y,f===1?'#fff':'#392c29',f===1?10:7):'');
+    }).join('');
+    return cell(i,`<g transform="translate(${i%w*123+5.5} ${Math.floor(i/w)*145+4})">
+      <rect y="5" width="112" height="131" rx="17" fill="${ok?'#176344':on?'#ae476b':'#ceaa7c'}"/>
+      <rect x="2" y="2" width="108" height="127" rx="15" fill="${bg}" stroke="${edge}" stroke-width="4"/>
+      ${symbols}
+      ${tip?'<rect class="gglow" x="4" y="4" width="104" height="123" rx="14" fill="none" stroke="#ffb300" stroke-width="6"/>':''}
+      ${on?`<circle cx="94" cy="18" r="12" fill="${edge}"/><path d="M88 18l4 4 8-9" stroke="white" fill="none" stroke-width="3" stroke-linecap="round"/>`:''}
+    </g>`);
+  }).join(''));
 }
 const toriAt = (x, y, on, o = 1) => (on ? `<circle cx="${x + .5}" cy="${y + .5}" r=".48" fill="#FFD54A"/>` : '') + bodyAt('rabbit', o, x, y, 1.080);
 function hopSVG(z, st) {
