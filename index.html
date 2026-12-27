@@ -699,7 +699,10 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 :root{--ra:#B8500F;--rs:#fdeee4;--rb:#f0c3a6}
 .tnote{display:block;font-size:.8em!important;font-weight:600!important;line-height:1.35;opacity:.82;word-break:keep-all}
 /* 조각 채우기 C안. 판과 트레이의 기존 치수, 드래그 좌표는 유지한다. */
-#play > #bw, .piece-c-mini {
+#gplay.g-code .gmain.paper{border:8px solid transparent}
+.g-code .ckey{background:#fff8e6;color:#52321c;border-radius:12px;padding:4px 9px}
+.g-code .ckey i{box-sizing:border-box;text-align:center;font:900 11px/13px sans-serif;color:white}
+#play > #bw, .piece-c-mini, #gplay.g-code .gmain.paper {
   border-color:transparent;
   background:
     repeating-linear-gradient(3deg,#a75d1810 0 1px,transparent 1px 12px) padding-box,
@@ -771,7 +774,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.27.22.05';
+const VERSION = 'v26.12.27.22.37';
 /* ========== 퍼즐 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
 // 조각 21가지: 1~5칸으로 만들 수 있는 모양 전부 (돌리거나 뒤집어서 같은 모양은 하나로 셈)
@@ -3079,15 +3082,27 @@ function simonSVG(on,interactive=true){
  }).join(''));
 }
 const BALLS = [['빨강', '#E8483F'], ['파랑', '#3F8FE0'], ['노랑', '#F5B700'], ['초록', '#4CAF50'], ['보라', '#8558C9'], ['갈색', '#7A4A1E'], ['분홍', '#F5A3C7'], ['회색', '#9AA5AE']];
-const ballAt = (x, y, k, r = .36) => k == null ? `<circle cx="${x}" cy="${y}" r="${r - .03}" fill="#FFF7E3" stroke="#B79F7A" stroke-width=".05" stroke-dasharray=".12 .09"/>` : `<circle cx="${x}" cy="${y}" r="${r}" fill="${BALLS[k][1]}"/><ellipse cx="${x - r * .28}" cy="${y - r * .42}" rx="${r * .33}" ry="${r * .2}" fill="#fff" opacity=".55"/>`;
+let codePaintID=0;
+const ballAt=(x,y,k,r=.36)=>{
+ const id='marble'+(++codePaintID),c=k==null?'#90572d':BALLS[k][1];
+ return `<g transform="translate(${x} ${y}) scale(${r})"><defs><radialGradient id="${id}" cx=".36" cy=".25" r=".78"><stop stop-color="white" stop-opacity=".53"/><stop offset=".48" stop-color="${c}"/><stop offset="1" stop-color="#241124" stop-opacity=".42"/></radialGradient></defs>
+ <circle cy=".06" r="1.09" fill="#ffe8b5"/><circle cy="-.025" r="1.075" fill="#865026"/>
+ ${k==null?'<circle cy=".12" r=".93" fill="#b67c44"/><circle cy=".24" r=".79" fill="#ce9254"/>':`<circle r="1" fill="${c}"/><circle r="1" fill="url(#${id})"/><ellipse cx="-.36" cy="-.49" rx=".29" ry=".145" fill="white" opacity=".8" transform="rotate(-35 -.36 -.49)"/>`}</g>`;
+};
 const ballSVG = k => `<svg width="44" height="44" viewBox="0 0 1 1" aria-hidden="true">${ballAt(.5, .5, k, .44)}</svg>`;
 // 맨 위는 숨은 색, 그 아래 지금까지 맞혀 본 줄(가장 가까운 5줄), 맨 아래는 지금 고르는 줄
 function codeSVG(z, st, won) {
   const n = z.n, W = n + .35 + n * .42, rows = st.rows.slice(won ? -6 : -5), H = Math.max(4.4, 2.5 + rows.length);
-  const marks = (g, y) => { const [a, b] = codeMark(z.ans, g); return range(n, i => `<circle cx="${n + .45 + i * .42}" cy="${y}" r=".15" fill="${i < a ? '#4CAF50' : i < a + b ? '#F5B700' : '#fff'}" stroke="${i < a + b ? 'none' : '#B79F7A'}" stroke-width=".04"/>`).join(''); };
+  const marks=(g,y)=>{
+    const [a,b]=codeMark(z.ans,g);
+    return `<rect x="${n+.22}" y="${y-.28}" width="${n*.42+.04}" height=".56" rx=".25" fill="#fff4d8" stroke="#a26634" stroke-width=".035"/>`+range(n,i=>{
+      const x=n+.45+i*.42;
+      return `<circle cx="${x}" cy="${y}" r=".145" fill="${i<a?'#158357':'#fffdf4'}" stroke="${i<a?'#158357':i<a+b?'#d99300':'#bd9c79'}" stroke-width="${i>=a&&i<a+b ? .065:.026}"/>`+(i<a?`<path d="M${x-.08} ${y}l.06 .06 .11-.13" fill="none" stroke="white" stroke-width=".043" stroke-linecap="round"/>`:'');
+    }).join('');
+  };
   let o = `<rect x="-.1" y=".03" width="${W}" height="1.04" rx=".25" fill="#5B3A1E"/>` + z.ans.map((k, i) => won || st.know.includes(i) ? ballAt(i + .5, .55, k) : `<circle cx="${i + .5}" cy=".55" r=".36" fill="#8B5A2B"/><text x="${i + .5}" y=".73" text-anchor="middle" font-size=".5" font-weight="900" fill="${GLOW}">?</text>`).join('');
   rows.forEach((g, r) => { o += g.map((k, i) => ballAt(i + .5, r + 1.7, k)).join('') + marks(g, r + 1.7); });
-  if (!won) { const y = rows.length + 1.25; o += `<rect x="-.1" y="${y}" width="${W}" height=".98" rx=".25" fill="#FFF1CC" stroke="#E0702A" stroke-width=".05"/>` + range(n, i => cell(i, ballAt(i + .5, y + .49, st.cur[i]))).join(''); }
+  if (!won) { const y = rows.length + 1.25; o += `<rect x="-.1" y="${y}" width="${W}" height=".98" rx=".25" fill="#FFF1CC" stroke="#E0702A" stroke-width=".05"/>` + range(n, i => cell(i, `<rect x="${i}" y="${y}" width="1" height=".98" fill="transparent"/>`+ballAt(i + .5, y + .49, st.cur[i]))).join(''); }
   return svgV(-.15, 0, W + .1, H, o);
 }
 function setSVG(z, st) {
@@ -3549,7 +3564,7 @@ function gBody() {
     func: () => gWood(roboSVG(z, st.pos, st.got)) + funcCtl(z, st),
     memo: () => gWood(memoSVG(z, st)) + gMsg(`찾은 짝 ${st.done.length} / ${z.cards.length / 2} · 본 카드를 또 틀림 ${st.errs}번 (${z.ok}번까지 괜찮아요)`),
     simon: () => gPaper(gDots() + simonSVG(st.on)) + `<div class="gctl">${st.shown || gRun ? '' : `<button class="btn pri" data-act="g-show">순서 보여 주기</button>`}<div class="gmsg">${gRun ? '잘 보고 외워요…' : st.shown ? `${z.seq.length}개 가운데 ${Math.min(st.pos + 1, z.seq.length)}번째를 눌러요` : `${z.seq.length}번 반짝여요`}</div></div>`,
-    code: () => gPaper(codeSVG(z, st, Q.won) + `<div class="ckey"><span><i style="background:#4CAF50"></i>색도 자리도 맞아요</span><span><i style="background:#F5B700"></i>색만 맞아요</span></div>`) + `<div class="gctl"><div class="gopts num${z.c > 6 ? ' n8' : z.c > 4 ? ' n6' : ''}" style="--n:${z.c}">${range(z.c, i => `<button data-act="g-put" data-i="${i}" aria-label="${BALLS[i][0]}">${ballSVG(i)}</button>`).join('')}</div><button class="btn pri" data-act="g-try" ${st.cur.includes(null) || Q.won ? 'disabled' : ''}>맞혀 보기 · ${st.rows.length + (Q.won ? 0 : 1)}번째 (${z.par}번까지 괜찮아요)</button></div>`,
+    code: () => gPaper(codeSVG(z, st, Q.won) + `<div class="ckey"><span><i style="background:#158357">✓</i>색도 자리도 맞아요</span><span><i style="border:3px solid #d99300"></i>색만 맞아요</span></div>`) + `<div class="gctl"><div class="gopts num${z.c > 6 ? ' n8' : z.c > 4 ? ' n6' : ''}" style="--n:${z.c}">${range(z.c, i => `<button data-act="g-put" data-i="${i}" aria-label="${BALLS[i][0]}">${ballSVG(i)}</button>`).join('')}</div><button class="btn pri" data-act="g-try" ${st.cur.includes(null) || Q.won ? 'disabled' : ''}>맞혀 보기 · ${st.rows.length + (Q.won ? 0 : 1)}번째 (${z.par}번까지 괜찮아요)</button></div>`,
     set3: () => gPaper(gDots() + setSVG(z, st)) + gMsg(st.ok ? '찾았어요!' : ['세 장을 골라 봐요', '두 장 더 골라 봐요', '한 장 더 골라 봐요', '어디가 다른지 볼까요?'][st.sel.length]),
     box: () => gPaper(gDots() + boxHTML(z, st)) + boxCtl(z, st), flow: () => gPaper(gDots() + flowSVG(z, st)) + flowCtl(z, st), teach: () => gPaper(gDots() + teachHTML(z, st)) + teachCtl(z, st),
     snake: () => gWood(snakeSVG(z, st)) + snakeCtl(z, st), tang: () => gWood(tangSVG(z, st), 'data-drag="tang"') + tangCtl(z, st), seat: () => gWood(seatSVG(z, st)) + seatCtl(z, st),
