@@ -770,7 +770,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.27.16.36';
+const VERSION = 'v26.12.27.21.00';
 /* ========== 퍼즐 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
 // 조각 21가지: 1~5칸으로 만들 수 있는 모양 전부 (돌리거나 뒤집어서 같은 모양은 하나로 셈)
@@ -2931,7 +2931,7 @@ function mirSource(z,i){
  return (z.ax==='v'?y:Math.min(y,z.H-1-y))*z.W+(z.ax==='h'?x:Math.min(x,z.W-1-x))
 }
 let mirrorPaintID=0
-function mirSVG(z,a,bad){
+function mirSVG(z,a,bad,interactive=false){
  const {W,H,ax}=z,id='mc'+(++mirrorPaintID)+'_'
  const r=(x,y,w,h,d,f,more='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${d}" fill="${f}" ${more}/>`
  let defs='',o=''
@@ -2957,7 +2957,8 @@ function mirSVG(z,a,bad){
   }
   if(i===bad||i===mate)cell+=r(.063,.061,.874,.877,.14,'none','stroke="#fff" stroke-width=".13"')+r(.063,.061,.874,.877,.14,'none','stroke="#462659" stroke-width=".078"')
   const part=(ax!=='v' && y>=H/2 ? 2 : 0)+(ax!=='h' && x>=W/2 ? 1 : 0)
-  parts[part]+=`<g transform="translate(${x} ${y})" data-act="g-cell" data-i="${i}">${cell}<rect width="1" height="1" fill="#fff" fill-opacity="0" pointer-events="all"/></g>`
+  const hit=interactive ? ` data-act="g-cell" data-i="${i}"` : ""
+  parts[part]+=`<g transform="translate(${x} ${y})"${hit}>${cell}${interactive ? '<rect width="1" height="1" fill="transparent"/>' : ""}</g>`
  })
  const row=i=>parts[i]+(ax==='h'?'':'<g class="mir-right">'+parts[i+1]+'</g>')
  o+='<g class="'+(ax==='q'?'mir-double':'mir-single')+'">'+row(0)+(ax==='v'?'':'<g class="mir-bottom">'+row(2)+'</g>')+'</g>'
@@ -3009,11 +3010,25 @@ function sameBody(z, st) {
 const SHC = ['#E8483F', '#3F8FE0', '#4CAF50'];
 const shapeAt = (s, x, y, c, r) => s === 0 ? `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>` : s === 1 ? `<rect x="${x - r * .9}" y="${y - r * .9}" width="${r * 1.8}" height="${r * 1.8}" rx="${r * .2}" fill="${c}"/>` : `<path d="M${x} ${y - r}l${r * 1.1} ${r * 1.9}h${-r * 2.2}z" fill="${c}" stroke="${c}" stroke-width="${r * .2}" stroke-linejoin="round"/>`;
 const cell = (i, s) => `<g data-act="g-cell" data-i="${i}">${s}</g>`;
-function memoSVG(z, st) {
-  return svgV(0, 0, z.w, z.cards.length / z.w * 1.2, z.cards.map((k, i) => {
-    const x = i % z.w + .05, y = Math.floor(i / z.w) * 1.2 + .05, done = st.done.includes(k), up = done || st.open.includes(i);
-    return cell(i, (up ? `<rect x="${x}" y="${y}" width=".9" height="1.1" rx=".14" fill="${done ? '#E5F6E2' : '#fff'}" stroke="${done ? '#4CAF50' : GLOW}" stroke-width=".06"/>${icoAt(k, x + .09, y + .19, .72)}`
-      : `<rect x="${x}" y="${y}" width=".9" height="1.1" rx=".14" fill="#E0702A"/><rect x="${x + .07}" y="${y + .07}" width=".76" height=".96" rx=".1" fill="none" stroke="#FFD9B8" stroke-width=".04"/><circle cx="${x + .45}" cy="${y + .55}" r=".17" fill="${GLOW}"/>`) + ((st.tip || []).includes(i) && !up ? `<rect class="gglow" x="${x}" y="${y}" width=".9" height="1.1" rx=".14" fill="none" stroke="#FFB300" stroke-width=".1"/>` : ''));
+let memoPaintID = 0;
+function memoSVG(z, st, interactive = true) {
+  const id = 'memoRose' + (++memoPaintID) + '_';
+  const defs = `<defs><linearGradient id="${id}g" x2="0" y2="1"><stop stop-color="#f2afbd"/><stop offset="1" stop-color="#d97e99"/></linearGradient><pattern id="${id}p" patternUnits="userSpaceOnUse" width="28" height="28" x="8" y="3"><path d="M0 14L14 0 28 14 14 28Z" fill="none" stroke="#fff2c5" stroke-width=".85"/><path fill="#fff8d9" d="M14 9Q15 13 19 14Q15 15 14 19Q13 15 9 14Q13 13 14 9"/></pattern><g id="${id}back">
+<rect x="1" y="3" width="98" height="117" rx="14" fill="#ad7246"/>
+<rect x="1" width="98" height="117" rx="14" fill="#fffbe9"/>
+<rect x="4" y="3" width="92" height="111" rx="11" fill="url(#${id}g)"/>
+<rect x="8" y="7" width="84" height="103" rx="8" fill="url(#${id}p)" opacity=".27"/>
+<rect x="8" y="7" width="84" height="103" rx="8" fill="none" stroke="#ffe297" stroke-width="1.6"/>
+<circle cx="50" cy="60" r="28" fill="#ba5877" opacity=".6"/><circle cx="50" cy="58" r="27" fill="#fff8e4" stroke="#ffd576" stroke-width="2.6"/>
+<g fill="#c44376"><ellipse cx="36" cy="55" rx="3.9" ry="5.6" transform="rotate(-28 36 55)"/><ellipse cx="44.8" cy="48" rx="4.2" ry="6" transform="rotate(-10 45 48)"/><ellipse cx="55.2" cy="48" rx="4.2" ry="6" transform="rotate(10 55 48)"/><ellipse cx="64" cy="55" rx="3.9" ry="5.6" transform="rotate(28 64 55)"/><path d="M50 56C44 56 41 62 38 66C35 73 41 76 46 74Q50 72 54 74C59 76 65 73 62 66C59 62 56 56 50 56"/></g></g></defs>`;
+  return svgV(0, 0, z.w, z.cards.length / z.w * 1.2, defs + z.cards.map((k, i) => {
+    const x = i % z.w, y = Math.floor(i / z.w) * 1.2, done = st.done.includes(k), up = done || st.open.includes(i);
+    const face = up
+      ? `<rect x="3" y="3" width="94" height="113" rx="12" fill="#fffdf4" stroke="${done ? '#239b75' : '#ffae0c'}" stroke-width="5"/>${icoAt(k, 12, 21, 76)}`
+        + (done ? '<circle cx="85" cy="15" r="12" fill="#168562" stroke="white" stroke-width="2"/><path d="M79 15l4 4 8-9" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' : '')
+      : `<use href="#${id}back"/>` + ((st.tip || []).includes(i) ? '<rect class="gglow" x="4" y="4" width="92" height="112" rx="14" fill="none" stroke="#ffb300" stroke-width="8"/>' : '');
+    const card = `<g transform="translate(${x+.03} ${y+.036}) scale(.0094)">${face}</g>`;
+    return interactive ? cell(i, card) : card;
   }).join(''));
 }
 const PADC = ['#3F8FE0', '#F5B700', '#4CAF50', '#E8483F'];
@@ -3341,7 +3356,7 @@ function gameIcon(k, selectionCard = false) {
   return { ...NEW_ICON, piece: () => splashArt(9, pieceCArt), blocks: () => isoSVG([[2, 1], [1, 1]], false, false, selectionCard), mirror: () => mirSVG({ W: 4, H: 4, ax: 'v', given: [0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0] }, []), same: () => sameOption(PIECE.F5.cells, 3),
     sudo: () => sudoSVG({ n: 2, bw: 2, bh: 2, b: [1, 2, 0, 3] }, { b: [1, 2, 0, 3] }), scale: () => scaleSVG({ l: ['tiger'], r: ['rabbit'], t: 1 }), nono: () => nonoSVG({ w: 3, h: 3, rows: [[1], [3], [2]], cols: [[2], [2], [2]] }, [-1, 1, -1, 1, 1, 1, 1, 1, -1]),
     cars: () => carsSVG({ s: 3 }, [{ x: 0, y: 1, l: 2, v: 0 }, { x: 2, y: 0, l: 2, v: 1 }]), robo: () => roboSVG({ s: 3, walls: [4], goal: 2, star: null, start: { x: 0, y: 2, d: 1 }, turn: 0 }, { x: 0, y: 2, d: 1 }), path: () => pathSVG({ s: 3, cells: ['0,0', '1,0', '2,0', '0,1', '1,1', '2,1', '0,2', '1,2'] }, ['0,0', '1,0', '2,0', '2,1', '1,1']),
-    memo: () => memoSVG({ w: 2, cards: ['tiger', 'pig', 'cat', 'tiger'] }, { open: [], done: ['tiger'] }), simon: () => simonSVG(1), set3: () => setSVG({ cards: [[0, 0, 0], [1, 1, 1], [2, 2, 2]] }, { sel: [] }),
+    memo: () => memoSVG({ w: 2, cards: ['tiger', 'pig', 'cat', 'tiger'] }, { open: [], done: ['tiger'] }, false), simon: () => simonSVG(1), set3: () => setSVG({ cards: [[0, 0, 0], [1, 1, 1], [2, 2, 2]] }, { sel: [] }),
     code: () => svgV(0, 0, 3, 2, [0, 3, 1].map((k, i) => ballAt(i + .5, .5, k, .42)).join('') + '<circle cx=".9" cy="1.45" r=".2" fill="#4CAF50"/><circle cx="1.5" cy="1.45" r=".2" fill="#F5B700"/><circle cx="2.1" cy="1.45" r=".18" fill="#fff" stroke="#B79F7A" stroke-width=".06"/>'),
     hop: () => hopSVG({ s: 3 }, { pegs: [3, 4], sel: 3 }), slip: () => slipSVG({ s: 3, walls: [2, 7], goal: 5 }, { p: 6, way: [] }),
     gone: () => goneSVG({ w: 2, pics: [1, 1, 1, 1] }, ['bear', 'penguin', null, 'frog'], 1), pipe: () => pipeSVG({ s: 2, src: 0, goal: [3] }, [2, 12, 0, 1].map((m, i) => (i === 2 ? 3 : m))),
@@ -3451,7 +3466,7 @@ function gBody() {
     robo: () => gWood(roboSVG(z, st.pos, st.got)) + (z.lv > 10 ? codeCtl(z, st) : `<div class="gctl"><div class="cmds${st.cmd.length > 18 ? ' many' : ''}" aria-label="놓은 명령">${[...st.cmd].map((c, i) => `<button data-act="g-del" data-i="${i}" class="${st.at === i ? 'at' : ''}${st.bad === i ? ' bad' : ''}" aria-label="${i + 1}번째 명령 빼기">${cmdIcon(c)}</button>`).join('') || '<span class="muted">여기에 차례로 놓여요. 누르면 빠져요</span>'}</div>
       <div class="cmdrow">${(z.turn ? ['L', 'F', 'R'] : ['3', '0', '2', '1']).map(c => `<button data-act="g-cmd" data-c="${c}" aria-label="${CMD_NAME[c]}">${cmdIcon(c)}</button>`).join('')}<button class="btn pri" data-act="g-run">출발!</button></div></div>`),
     path: () => gWood(pathSVG(z, st.done, st.hint), 'data-drag="path"'),
-    mirror: () => `<div class="gmain mir-board${Q.won ? ' won' : ''}">${mirSVG(z, st.a, Q.won ? null : st.bad)}</div>` + (z.c > 1 ? `<div class="gctl gopts num">${range(z.c, i => `<button data-act="g-color" data-i="${i + 1}" class="${st.c === i + 1 ? 'sel' : ''}" aria-label="${['분홍', '파랑', '초록'][i]}" aria-pressed="${st.c === i + 1}" ${Q.won ? 'disabled' : ''}><i class="sw2" style="background:${MC[i + 1]}"></i></button>`).join('')}</div>` : ''),
+    mirror: () => `<div class="gmain mir-board${Q.won ? ' won' : ''}">${mirSVG(z, st.a, Q.won ? null : st.bad, !Q.won)}</div>` + (z.c > 1 ? `<div class="gctl gopts num">${range(z.c, i => `<button data-act="g-color" data-i="${i + 1}" class="${st.c === i + 1 ? 'sel' : ''}" aria-label="${['분홍', '파랑', '초록'][i]}" aria-pressed="${st.c === i + 1}" ${Q.won ? 'disabled' : ''}><i class="sw2" style="background:${MC[i + 1]}"></i></button>`).join('')}</div>` : ''),
     gone: () => {
       const hide = P.goneT && !st.on && !st.hid, clock = `<button class="btn line tgl${P.goneT ? ' on' : ''}" data-act="g-clock" aria-pressed="${!!P.goneT}">${ICON.sand}시간 재기</button>`;
       return gWood(gDots() + goneSVG(z, st.hid ? (Q.won || st.ok != null ? z.pics : z.left) : hide ? [] : z.pics, 1)) + (st.hid ? gOpts(z.opts.map(picSVG), 'pics n' + z.opts.length, i => PIC_NAME[z.opts[i]])
