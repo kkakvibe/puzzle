@@ -770,7 +770,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.27.21.00';
+const VERSION = 'v26.12.27.21.29';
 /* ========== 퍼즐 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
 // 조각 21가지: 1~5칸으로 만들 수 있는 모양 전부 (돌리거나 뒤집어서 같은 모양은 하나로 셈)
@@ -3031,8 +3031,25 @@ function memoSVG(z, st, interactive = true) {
     return interactive ? cell(i, card) : card;
   }).join(''));
 }
-const PADC = ['#3F8FE0', '#F5B700', '#4CAF50', '#E8483F'];
-const simonSVG = on => svgV(0, 0, 2.1, 2.1, PADC.map((c, i) => { const x = i % 2 * 1.05 + .03, y = Math.floor(i / 2) * 1.05 + .03, lit = on === i; return cell(i, `<rect x="${x}" y="${y}" width=".99" height=".99" rx=".2" fill="${c}" ${lit ? 'stroke="#5B3A1E" stroke-width=".05"' : 'opacity=".55"'}/>${lit ? `<rect x="${x + .08}" y="${y + .08}" width=".83" height=".83" rx=".15" fill="#fff" opacity=".35"/>` : ''}<g transform="translate(${x} ${y})">${faceAt(0, 0)}</g>`); }).join(''));
+let simonPaintID=0;
+function simonPad(i,on,id){
+let [p,q,r,h]=[['#acd8ff','#689de2','#3965ab','#258bff'],['#ffdf88','#efb748','#b27428','#ffc019'],['#a6e6c8','#62bb96','#318167','#22cf88'],['#ffb9b0','#e98180','#b4515d','#ff5758']][i]
+const ink='#472f33',a=on?h:q
+const rect=(y,w,c,d=24)=>`<rect x="${(120-w)/2}" y="${y}" width="${w}" height="${w-5}" rx="${d}" fill="${c}"/>`
+let back=`<defs><linearGradient id="${id}" x2="0" y2="1"><stop stop-color="${on?'#fff6d8':p}"/><stop offset=".78" stop-color="${a}"/></linearGradient></defs>`
+let grad='url(#'+id+')'
+back+=(on?rect(3,118,ink,38)+rect(5.5,113,'#fff5be',36):'')+rect(14,102,r,32)+'<g transform="translate(0 '+(on?8:0)+')">'+rect(6,102,grad,32)+'<path d="M21 34Q25 16 45 16H64" stroke="white" stroke-width="6" fill="none" stroke-linecap="round" opacity=".66"/><circle cx="77" cy="16" r="3" fill="white" opacity=".65"/><path d="M29 91Q60 99 91 91" stroke="white" stroke-width="3" fill="none" opacity=".27"/><g fill="#ff9fae" opacity=".85"><ellipse cx="31" cy="64" rx="8" ry="4.6"/><ellipse cx="89" cy="64" rx="8" ry="4.6"/></g>'+(on?'<path d="M60 23v7M44 27l5 6M76 27l-5 6" stroke="#573634" stroke-width="3.4" stroke-linecap="round"/>':'<g fill="white"><circle cx="42" cy="50" r="2"/></g>')
+const happy=on
+let face=happy?'<path d="M31 51q9-16 18 0M71 51q9-16 18 0" fill="none" stroke-width="5" stroke-linecap="round"/><path d="M47 59H73Q72 77 60 77T47 59"/><path d="M52 70Q60 64 68 70Q60 80 52 70" fill="#ff998b" stroke="none"/>':'<ellipse cx="43" cy="52" rx="5" ry="7"/><ellipse cx="77" cy="52" rx="5" ry="7"/><path d="M51 64Q60 74 69 64" fill="none" stroke-width="4" stroke-linecap="round"/>'
+return back+`<g fill="${ink}" stroke="${ink}">${face}</g>`+((!on?'<g fill="white"><circle cx="42" cy="50" r="1.8"/><circle cx="76" cy="50" r="1.8"/></g>':'')+'</g>')
+}
+function simonSVG(on,interactive=true){
+ const id='simonPad'+(++simonPaintID)+'_';
+ return svgV(0,0,240,240,[0,1,2,3].map(i=>{
+ const art=`<g transform="translate(${120*(i%2)} ${i>1?120:0})">${simonPad(i,i===on,id+i)}</g>`;
+ return interactive?cell(i,art):art;
+ }).join(''));
+}
 const BALLS = [['빨강', '#E8483F'], ['파랑', '#3F8FE0'], ['노랑', '#F5B700'], ['초록', '#4CAF50'], ['보라', '#8558C9'], ['갈색', '#7A4A1E'], ['분홍', '#F5A3C7'], ['회색', '#9AA5AE']];
 const ballAt = (x, y, k, r = .36) => k == null ? `<circle cx="${x}" cy="${y}" r="${r - .03}" fill="#FFF7E3" stroke="#B79F7A" stroke-width=".05" stroke-dasharray=".12 .09"/>` : `<circle cx="${x}" cy="${y}" r="${r}" fill="${BALLS[k][1]}"/><ellipse cx="${x - r * .28}" cy="${y - r * .42}" rx="${r * .33}" ry="${r * .2}" fill="#fff" opacity=".55"/>`;
 const ballSVG = k => `<svg width="44" height="44" viewBox="0 0 1 1" aria-hidden="true">${ballAt(.5, .5, k, .44)}</svg>`;
@@ -3356,7 +3373,7 @@ function gameIcon(k, selectionCard = false) {
   return { ...NEW_ICON, piece: () => splashArt(9, pieceCArt), blocks: () => isoSVG([[2, 1], [1, 1]], false, false, selectionCard), mirror: () => mirSVG({ W: 4, H: 4, ax: 'v', given: [0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0] }, []), same: () => sameOption(PIECE.F5.cells, 3),
     sudo: () => sudoSVG({ n: 2, bw: 2, bh: 2, b: [1, 2, 0, 3] }, { b: [1, 2, 0, 3] }), scale: () => scaleSVG({ l: ['tiger'], r: ['rabbit'], t: 1 }), nono: () => nonoSVG({ w: 3, h: 3, rows: [[1], [3], [2]], cols: [[2], [2], [2]] }, [-1, 1, -1, 1, 1, 1, 1, 1, -1]),
     cars: () => carsSVG({ s: 3 }, [{ x: 0, y: 1, l: 2, v: 0 }, { x: 2, y: 0, l: 2, v: 1 }]), robo: () => roboSVG({ s: 3, walls: [4], goal: 2, star: null, start: { x: 0, y: 2, d: 1 }, turn: 0 }, { x: 0, y: 2, d: 1 }), path: () => pathSVG({ s: 3, cells: ['0,0', '1,0', '2,0', '0,1', '1,1', '2,1', '0,2', '1,2'] }, ['0,0', '1,0', '2,0', '2,1', '1,1']),
-    memo: () => memoSVG({ w: 2, cards: ['tiger', 'pig', 'cat', 'tiger'] }, { open: [], done: ['tiger'] }, false), simon: () => simonSVG(1), set3: () => setSVG({ cards: [[0, 0, 0], [1, 1, 1], [2, 2, 2]] }, { sel: [] }),
+    memo: () => memoSVG({ w: 2, cards: ['tiger', 'pig', 'cat', 'tiger'] }, { open: [], done: ['tiger'] }, false), simon: () => simonSVG(1,false), set3: () => setSVG({ cards: [[0, 0, 0], [1, 1, 1], [2, 2, 2]] }, { sel: [] }),
     code: () => svgV(0, 0, 3, 2, [0, 3, 1].map((k, i) => ballAt(i + .5, .5, k, .42)).join('') + '<circle cx=".9" cy="1.45" r=".2" fill="#4CAF50"/><circle cx="1.5" cy="1.45" r=".2" fill="#F5B700"/><circle cx="2.1" cy="1.45" r=".18" fill="#fff" stroke="#B79F7A" stroke-width=".06"/>'),
     hop: () => hopSVG({ s: 3 }, { pegs: [3, 4], sel: 3 }), slip: () => slipSVG({ s: 3, walls: [2, 7], goal: 5 }, { p: 6, way: [] }),
     gone: () => goneSVG({ w: 2, pics: [1, 1, 1, 1] }, ['bear', 'penguin', null, 'frog'], 1), pipe: () => pipeSVG({ s: 2, src: 0, goal: [3] }, [2, 12, 0, 1].map((m, i) => (i === 2 ? 3 : m))),
