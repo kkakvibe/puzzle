@@ -698,6 +698,25 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 /* 부모님 기록 화면 끝 */
 :root{--ra:#B8500F;--rs:#fdeee4;--rb:#f0c3a6}
 .tnote{display:block;font-size:.8em!important;font-weight:600!important;line-height:1.35;opacity:.82;word-break:keep-all}
+/* 조각 채우기 C안. 판과 트레이의 기존 치수, 드래그 좌표는 유지한다. */
+#play > #bw, .piece-c-mini {
+  border-color:transparent;
+  background:
+    repeating-linear-gradient(3deg,#a75d1810 0 1px,transparent 1px 12px) padding-box,
+    repeating-linear-gradient(-2deg,#fffce326 0 1px,transparent 2px 19px) padding-box,
+    linear-gradient(#ffdfa1,#efb874,#dfa05d) padding-box,
+    linear-gradient(#ffebc2,#eab272,#bf8145) border-box;
+  box-shadow:0 3px #b0743d,0 0 0 1px #cf975d,inset 0 0 0 1px #ffeac1,inset 0 0 0 4px #ffcf8733,inset 0 0 0 5px #b7793859;
+}
+#play > #tray {
+  border-style:solid; border-color:transparent;
+  background:linear-gradient(#ead1af,#fff4e3 28%,#fff7eb) padding-box,linear-gradient(#ffedcf,#f4d4a1,#dbad73) border-box;
+  box-shadow:0 3px #cc9659,0 0 0 1px #deb47b,inset 0 0 0 5px #f8d7a5,inset 0 2px 0 5px #c89158,inset 0 5px 12px #ac6b284d;
+}
+.piece-c-mini{border-width:6px;border-style:solid;border-radius:14px;padding:8px;line-height:0}
+@media(prefers-reduced-motion:reduce){
+  #play .pc, #play .pc svg{animation:none!important;transition:none}
+}
 </style>
 </head>
 <body>
@@ -705,7 +724,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.27.10.17';
+const VERSION = 'v26.12.27.16.12';
 /* ========== 퍼즐 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
 // 조각 21가지: 1~5칸으로 만들 수 있는 모양 전부 (돌리거나 뒤집어서 같은 모양은 하나로 셈)
@@ -2047,10 +2066,35 @@ function faceAt(x, y) {
     + `<path d="M${cx - .1} ${cy + .1} q.1 .12 .2 0" stroke="#2A1C12" stroke-width=".05" fill="none" stroke-linecap="round"/>`;
 }
 // t 조각, r 돌림, f 뒤집음, u 한 칸 크기(px). opt.face 얼굴, opt.color 색
+// 조각 채우기 전용. 같은 모양 찾기와 도장은 원래 cellArt를 사용한다.
+let pieceCPaint = 0;
+function pieceCGradient(colors) {
+  const id = 'pzC' + (++pieceCPaint);
+  const stops = colors.map((c,i) => `<stop offset="${i/(colors.length-1)}" stop-color="${c}"/>`).join('');
+  return { fill: `url(#${id})`, def: `<defs><linearGradient id="${id}" x2="0%" y2="100%">${stops}</linearGradient></defs>` };
+}
+function pieceCArt(cs, c) {
+  const top = '#' + [1,3,5].map(i => Math.round(46 + .82*parseInt(c.slice(i,i+2),16)).toString(16).padStart(2,'0')).join('');
+  const g = pieceCGradient([top,c,c,shade(c,.967)]);
+  const form = pieceShapes(cs);
+  return g.def + `<g fill="${shade(c,.60)}" transform="translate(0 .07)">${form}</g><g fill="${shade(c,.74)}">${form}</g>`
+    + cs.map(([x,y]) => `<g transform="translate(${x} ${y})">
+      <rect x=".10" y=".09" width=".80" height=".80" rx=".17" fill="${g.fill}"/>
+      <path d="M.168 .30 Q.171 .165 .308 .166 H.657" stroke="white" opacity=".46" stroke-width=".056" fill="none" stroke-linecap="round"/>
+      <circle cx=".752" cy=".17" r=".03" fill="white" opacity=".53"/>
+      <path d="M.21 .81 Q.51 .869 .79 .81" fill="none" stroke="white" stroke-width=".025" opacity=".16"/></g>`).join('');
+}
+function pieceCSockets(cells) {
+  const g = pieceCGradient(['#ca955c','#f5d7a8','#ffe9c6','#ffedcf']);
+  return g.def + cells.map(([x,y]) => `<g transform="translate(${x} ${y})">
+    <rect x=".025" y=".052" width=".95" height=".95" rx=".17" fill="#ffdfa4"/>
+    <rect x=".025" y=".022" width=".95" height=".95" rx=".17" fill="#b7783a"/>
+    <rect x=".047" y=".065" width=".906" height=".90" rx=".146" fill="${g.fill}"/></g>`).join('');
+}
 function pieceSVG(t, r, f, u, opt = {}) {
   const cs = shapeOf(t, r, f), [w, h] = sizeOf(cs), c = opt.color || PIECE[t].color, fc = cs[PIECE[t].face];
   return `<svg width="${w * u}" height="${h * u}" viewBox="0 0 ${w} ${h}" aria-hidden="true">`
-    + `${cellArt(cs, c)}${opt.face ? faceAt(fc[0], fc[1]) : ''}</svg>`;
+    + `${pieceCArt(cs, c)}${opt.face ? faceAt(fc[0], fc[1]) : ''}</svg>`;
 }
 
 /* ========== 조각 친구 (도장 캐릭터) ==========
@@ -2342,9 +2386,9 @@ function todayDoneHTML() {
 // 다 채운 퍼즐을 작게 그림 (보상 화면, 오늘의 퍼즐)
 function miniBoard(pz, placed, u) {
   const ms = metPieces();
-  const bg = pz.cells.map(([x, y]) => `<rect x="${x + .04}" y="${y + .04}" width=".92" height=".92" rx=".14"/>`).join('');
-  const pcs = placed.map(p => { const cs = shapeOf(p.t, p.r, p.f), c = PIECE[p.t].color, fc = cs[PIECE[p.t].face]; return `<g transform="translate(${p.x} ${p.y})">${cellArt(cs, c)}${ms.has(p.t) ? faceAt(fc[0], fc[1]) : ''}</g>`; }).join('');
-  return `<div style="background:var(--wood);border:6px solid var(--woodd);border-radius:14px;padding:8px;line-height:0"><svg width="${pz.w * u}" height="${pz.h * u}" viewBox="0 0 ${pz.w} ${pz.h + .07}" role="img" aria-label="다 채운 퍼즐"><g fill="#FFF7E3">${bg}</g>${pcs}</svg></div>`;
+  const bg = pieceCSockets(pz.cells);
+  const pcs = placed.map(p => { const cs = shapeOf(p.t, p.r, p.f), c = PIECE[p.t].color, fc = cs[PIECE[p.t].face]; return `<g transform="translate(${p.x} ${p.y})">${pieceCArt(cs, c)}${ms.has(p.t) ? faceAt(fc[0], fc[1]) : ''}</g>`; }).join('');
+  return `<div class="piece-c-mini"><svg width="${pz.w * u}" height="${pz.h * u}" viewBox="0 0 ${pz.w} ${pz.h + .07}" role="img" aria-label="다 채운 퍼즐">${bg}${pcs}</svg></div>`;
 }
 
 /* --- 판 그리기 --- */
@@ -2380,8 +2424,8 @@ function drawPlay() {
   CELL = Math.max(20, Math.min(84, Math.floor(Math.min((bw.clientWidth - 20) / w, (bw.clientHeight - 20) / h))));
   pl.style.setProperty('--cell', CELL + 'px');
   bd.style.width = w * CELL + 'px'; bd.style.height = h * CELL + 'px';
-  const bg = GM.pz.cells.map(([x, y]) => `<rect x="${x + .04}" y="${y + .04}" width=".92" height=".92" rx=".14"/>`).join('');
-  let s = `<svg width="${w * CELL}" height="${h * CELL}" viewBox="0 0 ${w} ${h}"><g fill="#6B4220" opacity=".35" transform="translate(0 .05)">${bg}</g><g fill="#FFF7E3">${bg}</g>${holesOf(new Set(GM.pz.cells.map(c => c.join(','))), w, h).map(([x, y]) => FLOWER(x + .5, y + .5)).join('')}</svg>`;
+  const bg = pieceCSockets(GM.pz.cells);
+  let s = `<svg width="${w * CELL}" height="${h * CELL}" viewBox="0 0 ${w} ${h}">${bg}${holesOf(new Set(GM.pz.cells.map(c => c.join(','))), w, h).map(([x, y]) => FLOWER(x + .5, y + .5)).join('')}</svg>`;
   if (hi && hi.kind !== 'out') {
     const cs = shapeOf(hi.t, hi.r, hi.f), c = PIECE[hi.t].color;
     s += `<svg width="${w * CELL}" height="${h * CELL}" viewBox="0 0 ${w} ${h}" class="hintsvg"><g fill="${c}" fill-opacity=".28" stroke="${shade(c, .7)}" stroke-width=".06" stroke-dasharray=".14 .1">${cs.map(([x, y]) => `<rect x="${x + hi.x + .1}" y="${y + hi.y + .1}" width=".8" height=".8" rx=".12"/>`).join('')}<animate attributeName="fill-opacity" values=".15;.5;.15" dur="1.2s" repeatCount="indefinite"/></g></svg>`;
@@ -3146,7 +3190,7 @@ function todayKind() { return TODAY_ORDER[Math.floor(Date.parse(today() + 'T00:0
 /* --- 놀이 고르기 --- */
 function gameIcon(k) {
   if (k === 'story') return '<svg viewBox="0 0 60 48" aria-hidden="true"><rect x="3" y="5" width="54" height="38" rx="8" fill="#BFE6FA"/><circle cx="47" cy="14" r="4.500" fill="#FFD75E"/><path d="M3 33q14-9 28-2t26-3v7a8 8 0 0 1-8 8H11a8 8 0 0 1-8-8z" fill="#7FC76C"/><circle cx="30" cy="24" r="11" fill="#2F8F4E"/><path d="M27 18.500v11l8.500-5.500z" fill="#fff"/></svg>';
-  return { ...NEW_ICON, piece: () => splashArt(9), blocks: () => isoSVG([[2, 1], [1, 1]]), mirror: () => mirSVG({ W: 4, H: 4, ax: 'v', given: [0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0] }, []), same: () => shpSVG(PIECE.F5.cells, '#3FA7D6'),
+  return { ...NEW_ICON, piece: () => splashArt(9, pieceCArt), blocks: () => isoSVG([[2, 1], [1, 1]]), mirror: () => mirSVG({ W: 4, H: 4, ax: 'v', given: [0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0] }, []), same: () => shpSVG(PIECE.F5.cells, '#3FA7D6'),
     sudo: () => sudoSVG({ n: 2, bw: 2, bh: 2, b: [1, 2, 0, 3] }, { b: [1, 2, 0, 3] }), scale: () => scaleSVG({ l: ['tiger'], r: ['rabbit'], t: 1 }), nono: () => nonoSVG({ w: 3, h: 3, rows: [[1], [3], [2]], cols: [[2], [2], [2]] }, [-1, 1, -1, 1, 1, 1, 1, 1, -1]),
     cars: () => carsSVG({ s: 3 }, [{ x: 0, y: 1, l: 2, v: 0 }, { x: 2, y: 0, l: 2, v: 1 }]), robo: () => roboSVG({ s: 3, walls: [4], goal: 2, star: null, start: { x: 0, y: 2, d: 1 }, turn: 0 }, { x: 0, y: 2, d: 1 }), path: () => pathSVG({ s: 3, cells: ['0,0', '1,0', '2,0', '0,1', '1,1', '2,1', '0,2', '1,2'] }, ['0,0', '1,0', '2,0', '2,1', '1,1']),
     memo: () => memoSVG({ w: 2, cards: ['tiger', 'pig', 'cat', 'tiger'] }, { open: [], done: ['tiger'] }), simon: () => simonSVG(1), set3: () => setSVG({ cards: [[0, 0, 0], [1, 1, 1], [2, 2, 2]] }, { sel: [] }),
@@ -4770,9 +4814,9 @@ function offApp() {
    버전 = GitHub에 올라간 시각. 열 때 index.html의 올라간 시각(Last-Modified)을 읽어 vYY.MM.DD.HH.MM(한국 시각)으로 보여 줌 */
 const credit = () => `${VERSION} · 제작 KKAKVIBE`;
 // 시작 화면 그림: 조각 넷이 맞물린 작은 퍼즐판
-function splashArt(u) {
+function splashArt(u, drawCells = cellArt) {
   const pcs = [['L4', 0, 0, 0, 0], ['O4', 0, 0, 1, 0], ['v3', 2, 0, 3, 0], ['T4', 2, 0, 2, 1]];
-  return `<svg width="${5 * u}" height="${3 * u}" viewBox="0 0 5 3.07" aria-hidden="true">${pcs.map(([t, r, f, x, y]) => { const cs = shapeOf(t, r, f), c = PIECE[t].color, fc = cs[PIECE[t].face]; return `<g transform="translate(${x} ${y})">${cellArt(cs, c)}${faceAt(fc[0], fc[1])}</g>`; }).join('')}</svg>`;
+  return `<svg width="${5 * u}" height="${3 * u}" viewBox="0 0 5 3.07" aria-hidden="true">${pcs.map(([t, r, f, x, y]) => { const cs = shapeOf(t, r, f), c = PIECE[t].color, fc = cs[PIECE[t].face]; return `<g transform="translate(${x} ${y})">${drawCells(cs, c)}${faceAt(fc[0], fc[1])}</g>`; }).join('')}</svg>`;
 }
 /* ---------- 시작 화면 그림: 아홉 앱이 같은 것을 써요 (tools/design). 원본은 nolja-design의 splash-B ---------- */
 // 가로와 세로 그림이 따로 있고, 화면 비율이 다르면 바탕만 넓혀요. 이름, 버전, 오늘의 한자는 여기서 넣어요
