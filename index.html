@@ -724,7 +724,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.27.16.12';
+const VERSION = 'v26.12.27.16.19';
 /* ========== 퍼즐 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
 // 조각 21가지: 1~5칸으로 만들 수 있는 모양 전부 (돌리거나 뒤집어서 같은 모양은 하나로 셈)
@@ -2752,17 +2752,57 @@ function saveEdit() {
 /* ========== 새 놀이 그림들: 크기는 상자에 맞춰 늘어남 (style.css의 .gmain svg) ========== */
 const svgV = (x, y, w, h, s, st = '') => `<svg viewBox="${x} ${y} ${w} ${h}" aria-hidden="true"${st}>${s}</svg>`;
 // 쌓기나무 입체 그림. lab: 앞·옆 글자, nums: 자리마다 몇 층인지(힌트)
-function isoSVG(h, lab, nums) {
-  const s = h.length, m = Math.max(...h.flat()), a = .866, P = (x, y, z) => [(x - y) * a, (x + y) * .5 - z], pts = ps => ps.map(p => P(...p).map(v => v.toFixed(3)).join()).join(' '), pg = (ps, f) => `<polygon points="${pts(ps)}" fill="${f}" stroke="#7A4A1E" stroke-width=".045" stroke-linejoin="round"/>`;
-  let o = '';
-  for (let y = 0; y < s; y++) for (let x = 0; x < s; x++) o += `<polygon points="${pts([[x, y, 0], [x + 1, y, 0], [x + 1, y + 1, 0], [x, y + 1, 0]])}" fill="#F3E3C8" stroke="#DCC39C" stroke-width=".03"/>`;
-  for (let y = 0; y < s; y++) for (let x = 0; x < s; x++) {
-    for (let z = 0; z < h[y][x]; z++) o += pg([[x, y + 1, z], [x + 1, y + 1, z], [x + 1, y + 1, z + 1], [x, y + 1, z + 1]], '#E39A4F') + pg([[x + 1, y, z], [x + 1, y + 1, z], [x + 1, y + 1, z + 1], [x + 1, y, z + 1]], '#C57A35') + pg([[x, y, z + 1], [x + 1, y, z + 1], [x + 1, y + 1, z + 1], [x, y + 1, z + 1]], '#FFD08A');
-    if (nums && h[y][x]) { const [X, Y] = P(x + .5, y + .5, h[y][x]); o += `<text x="${X}" y="${Y + .2}" font-size=".56" font-weight="900" text-anchor="middle" fill="#A84D14">${h[y][x]}</text>`; }
+let blockPaintId = 0;
+// 기본은 원목. 층별 색은 개수 세기 힌트와 선택 카드에만 사용한다.
+function isoSVG(h, lab = false, nums = false, card = false) {
+  const showCounts = !lab && !!nums;
+  const layered = showCounts || card;
+  const n=h.length,a=.8660254,U='wood'+(++blockPaintId)+'_', w=a*n, P=(x,y,z)=>[(x-y)*a,(x+y)*.5-z]
+  const palettes=[
+  ['#fff1b3','#ffd37e','#ffcb74','#ea9846','#d68b3f','#b8652d','#945427'],
+  ['#99e2ea','#58c4d6','#56bed0','#2294b0','#298fa9','#206580','#16596e'],
+  ['#ffbba2','#ff916c','#ff9468','#e25c40','#df6a49','#b84436','#922f24'],
+  ['#cab9fb','#b194f5','#b196eb','#875cc9','#885fc7','#634298','#50307e']]
+  const used=[];let defs='',o='',marks='',top=0
+  function grad(k,c,d){defs+='<linearGradient id="'+U+k+'" x2="25%" y2="100%"><stop stop-color="'+c+'"/><stop offset="1" stop-color="'+d+'"/></linearGradient>';return 'url(#'+U+k+')'}
+  const paints=palettes.map((p,i)=>i && !layered ? null : [0,2,4].map(j=>grad('b'+i+j,p[j],p[j+1])))
+  const floor=grad('floor','#ebc297','#ffebc9'),rim=grad('rim','#ffe4aa','#e3a361')
+  function surface(axis,pos,size,fill,stroke,sw,rx,detail=''){
+    const M=['.8660254 .5 -.8660254 .5','.8660254 .5 0 1','.8660254 -.5 0 1'][axis]
+    return `<g transform="matrix(${M} ${pos.join(' ')})"><rect width="${size}" height="${axis ? .245 : size}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>${detail}</g>`
   }
-  const t = (x, w) => `<text x="${x}" y="${s * .81 + .7}" font-size=".5" font-weight="900" text-anchor="middle" fill="#A84D14">${w}</text>`, vw = 2 * s * a + (lab ? .8 : .2);
-  if (lab) o += t(-s * a * .66, '앞 ↗') + t(s * a * .66, '↖ 옆');
-  return svgV(-vw / 2, -m - .1, vw, s + m + .2, o);
+  const wide=n+.22
+  o+=surface(1,P(-.11,n+.11,0),wide,'#d39657','#ad703a',.025,.05)
+  o+=surface(2,P(n+.11,n+.11,0),wide,'#b7773e','#99572d',.025,.05)
+  o+=surface(0,P(-.11,-.11,0),wide,rim,'#b98043',.025,.095)
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++)o+=surface(0,P(x+.027,y+.027,0),.946,floor,'#c4935a',.024,.07,'<path d="M.05 .86H.84Q.88 .86 .88 .8V.09" stroke="#fff7df" stroke-width=".028" fill="none"/>')
+  function face(kind,x,y,z,i){
+    const p=palettes[i],v=P(x,y,z),M=['.8660254 .5 -.8660254 .5','.8660254 .5 0 1','.8660254 -.5 0 1'][kind]
+    return `<g transform="matrix(${M} ${v.join(' ')})"><rect x=".004" y=".004" width=".992" height=".992" rx=".064" fill="${paints[i][kind]}" stroke="${p[6]}" stroke-width=".026"/><path d="M.048 .87V.13Q.048 .05 .125 .05H.87" fill="none" stroke="white" stroke-opacity="${kind===2 ? .22 : .57}" stroke-width=".039" stroke-linecap="round"/><path d="M.105 .954H.88Q.95 .954 .95 .89V.135" fill="none" stroke="${p[6]}" stroke-opacity=".31" stroke-width=".045"/>${i?'':'<path d="M.13 .32Q.29 .28 .52 .33T.9 .32 M.1 .69Q.37 .64 .6 .68T.91 .66 M.18 .75Q.43 .72 .58 .75" fill="none" stroke="#8e490c" opacity=".125" stroke-width=".016"/>'}</g>`
+  }
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+    const H=h[y][x];top=Math.min(top,(x+y)*.5-H)
+    for(let z=1;z<=H;z++){
+      const i=layered ? [1,0,2,3][z-1] : 0
+      if((h[y+1]?.[x]||0)<z)o+=face(1,x,y+1,z,i)
+      if((h[y][x+1]||0)<z)o+=face(2,x+1,y+1,z,i)
+      if(z===H)o+=face(0,x,y,z,i)
+    }
+    if(H && showCounts){
+      // 앞 기둥에 가린 숫자는 윗면의 보이는 쪽으로 옮긴다.
+      const [cx,Y]=P(x+.5,y+.5,H);
+      let X=cx+(h[y+1]?.[x]>H ? .26 : h[y][x+1]>H ? -.26 : 0);
+      if(used.some(([u,v])=>Math.hypot(u-X,v-Y)<.63))X=cx;
+      used.push([X,Y]);
+      marks+=`<g transform="translate(${X} ${Y})"><circle r=".265" fill="#fffdf5" stroke="#533420" stroke-width=".023"/><text y=".145" font-family="sans-serif" font-size=".415" font-weight="bold" text-anchor="middle" fill="#382314">${H}</text></g>`
+    }
+  }
+  if(lab)for(const j of [-1,1]){
+    let x=j*w*.65,y=n*.675+1.13
+    marks+=`<g transform="translate(${x} ${y})"><text y=".13" x="${.28*j}" text-anchor="middle" font-size=".4" font-weight="bold" fill="#683515">${j<0?'앞':'옆'}</text><path transform="scale(${-j} 1)" d="M.05 .09L.51 -.18 M.24 -.245L.51 -.18L.43 .09" fill="none" stroke="#9e511b" stroke-width=".073" stroke-linecap="round" stroke-linejoin="round"/></g>`
+  }
+  const half=w+.28, bottom=Math.max(n+.48,lab?n*.675+1.45:0)
+  return svgV(-half,top-.14,2*half,bottom-top+.14,'<defs>'+defs+'</defs>'+o+marks)
 }
 const gridSVG = v => svgV(0, 0, v[0].length, v.length, v.map((r, y) => r.map((q, x) => `<rect x="${x + .05}" y="${y + .05}" width=".9" height=".9" rx=".12" fill="${q ? '#E0702A' : '#F1E6D4'}"/>`).join('')).join(''));
 // 과일 그림 (24×24 자리)
@@ -3188,9 +3228,9 @@ const TODAY_ORDER = ['piece', 'sudo', 'cars', 'blocks', 'memo', 'pipe', 'mirror'
 function todayKind() { return TODAY_ORDER[Math.floor(Date.parse(today() + 'T00:00:00Z') / 864e5) % TODAY_ORDER.length]; }
 
 /* --- 놀이 고르기 --- */
-function gameIcon(k) {
+function gameIcon(k, selectionCard = false) {
   if (k === 'story') return '<svg viewBox="0 0 60 48" aria-hidden="true"><rect x="3" y="5" width="54" height="38" rx="8" fill="#BFE6FA"/><circle cx="47" cy="14" r="4.500" fill="#FFD75E"/><path d="M3 33q14-9 28-2t26-3v7a8 8 0 0 1-8 8H11a8 8 0 0 1-8-8z" fill="#7FC76C"/><circle cx="30" cy="24" r="11" fill="#2F8F4E"/><path d="M27 18.500v11l8.500-5.500z" fill="#fff"/></svg>';
-  return { ...NEW_ICON, piece: () => splashArt(9, pieceCArt), blocks: () => isoSVG([[2, 1], [1, 1]]), mirror: () => mirSVG({ W: 4, H: 4, ax: 'v', given: [0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0] }, []), same: () => shpSVG(PIECE.F5.cells, '#3FA7D6'),
+  return { ...NEW_ICON, piece: () => splashArt(9, pieceCArt), blocks: () => isoSVG([[2, 1], [1, 1]], false, false, selectionCard), mirror: () => mirSVG({ W: 4, H: 4, ax: 'v', given: [0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0] }, []), same: () => shpSVG(PIECE.F5.cells, '#3FA7D6'),
     sudo: () => sudoSVG({ n: 2, bw: 2, bh: 2, b: [1, 2, 0, 3] }, { b: [1, 2, 0, 3] }), scale: () => scaleSVG({ l: ['tiger'], r: ['rabbit'], t: 1 }), nono: () => nonoSVG({ w: 3, h: 3, rows: [[1], [3], [2]], cols: [[2], [2], [2]] }, [-1, 1, -1, 1, 1, 1, 1, 1, -1]),
     cars: () => carsSVG({ s: 3 }, [{ x: 0, y: 1, l: 2, v: 0 }, { x: 2, y: 0, l: 2, v: 1 }]), robo: () => roboSVG({ s: 3, walls: [4], goal: 2, star: null, start: { x: 0, y: 2, d: 1 }, turn: 0 }, { x: 0, y: 2, d: 1 }), path: () => pathSVG({ s: 3, cells: ['0,0', '1,0', '2,0', '0,1', '1,1', '2,1', '0,2', '1,2'] }, ['0,0', '1,0', '2,0', '2,1', '1,1']),
     memo: () => memoSVG({ w: 2, cards: ['tiger', 'pig', 'cat', 'tiger'] }, { open: [], done: ['tiger'] }), simon: () => simonSVG(1), set3: () => setSVG({ cards: [[0, 0, 0], [1, 1, 1], [2, 2, 2]] }, { sel: [] }),
@@ -3204,7 +3244,7 @@ let pickG = null; // 고른 묶음. 비어 있으면 마지막에 한 놀이의 
 function vPick() {
   const lvT = k => k === 'story' ? `작품 ${P.story.list.length}개` : k === 'robo' ? `${gTop(k) + codeTop(k) - G_MAX} / ${CODE_MAX}단계` : k === 'quest' ? `${zqDone()} / ${QUEST.length}개` : GAMES[k].duel ? `${duS().w[k] || 0}승 · ${duS().n[k] || 0}판` : k === 'piece' ? `${unlocked()} / ${MAX_LV}단계` : X_MAX[k] ? `${Math.max(gTop(k), codeTop(k))} / ${X_MAX[k]}단계` : `${gTop(k)} / ${G_MAX}단계`;
   const gi = pickG ?? Math.max(0, PICK_GROUPS.findIndex(g => g[2].includes(pickKey()))), ks = PICK_GROUPS[gi][2], rows = PICK_GROUPS[gi][3], nm = k => k === 'story' ? '이야기 만들기' : GAMES[k].name, fresh = k => k === 'quest' ? !zqDone() : GAMES[k]?.duel ? !duS().n[k] : k !== 'piece' && k !== 'story' && !P.gs[k];
-  const card = k => `<button class="pcard${pickKey() === k ? ' on' : ''}" data-act="pick-game" data-k="${k}" aria-label="${nm(k)}, ${lvT(k)}">${fresh(k) ? '<em class="new-tag">NEW</em>' : ''}<span class="pic${['nono', 'cars', 'hop', 'seat'].includes(k) ? ' wood' : ''}">${gameIcon(k)}</span><span class="pnm"><b>${nm(k)}</b><small>${lvT(k)}</small></span></button>`;
+  const card = k => `<button class="pcard${pickKey() === k ? ' on' : ''}" data-act="pick-game" data-k="${k}" aria-label="${nm(k)}, ${lvT(k)}">${fresh(k) ? '<em class="new-tag">NEW</em>' : ''}<span class="pic${['nono', 'cars', 'hop', 'seat'].includes(k) ? ' wood' : ''}">${gameIcon(k, true)}</span><span class="pnm"><b>${nm(k)}</b><small>${lvT(k)}</small></span></button>`;
   return `${header()}<div class="scroll"><div class="pkh"><b>무슨 퍼즐을 할까요?</b></div>
     <div class="ptabs" role="group" aria-label="놀이 묶음">${PICK_GROUPS.map(([t, c, l], i) => `<button data-act="pick-group" data-i="${i}" class="${i === gi ? 'on' : ''}" style="--c:${c}" aria-pressed="${i === gi}">${l.some(fresh) ? '<em class="new-tag">NEW</em>' : ''}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${TAB_IC[t]}"/></svg><span>${t}<small>${l.length}가지</small></span></button>`).join('')}</div>
     ${rows ? `<div class="qgrp">${rows.map(([t, d], i) => `<section><h3>${t}<small>${d}</small></h3><div class="pgrid">${ks.slice(i * 3, i * 3 + 3).map(card).join('')}</div></section>`).join('')}</div>` : `<div class="pgrid">${ks.map(card).join('')}</div>`}
@@ -3295,7 +3335,7 @@ const gDots = () => Q.zs.length > 1 ? `<div class="gdots" aria-label="${Q.zs.len
 function gBody() {
   const z = qz(), st = Q.st;
   return {
-    blocks: () => gPaper(gDots() + isoSVG(z.h, z.q !== 'count', st.nums)) + gOpts(z.opts.map(v => z.q === 'count' ? v : gridSVG(JSON.parse(v))), z.q === 'count' ? 'num' : 'pics', i => z.q === 'count' ? z.opts[i] + '개' : `${i + 1}번 모양`),
+    blocks: () => gPaper(gDots() + isoSVG(z.h, z.q !== 'count', z.q === 'count' && st.nums)) + gOpts(z.opts.map(v => z.q === 'count' ? v : gridSVG(JSON.parse(v))), z.q === 'count' ? 'num' : 'pics', i => z.q === 'count' ? z.opts[i] + '개' : `${i + 1}번 모양`),
     same: () => gPaper(gDots() + shpSVG(z.t, '#E0702A')) + gOpts(z.opts.map(c => shpSVG(c, '#3FA7D6')), 'shp n' + z.opts.length, i => `${i + 1}번 모양`),
     scale: () => gPaper(gDots() + `<div class="scales n${z.sc.length}">${z.sc.map(s => scaleSVG(s)).join('')}</div>${z.q === 'same' ? `<div class="eqq">${z.ql.map(k => fruitSVG(k, 50)).join('')}<b>=</b>${fruitSVG(z.of, 50)}<b>× ?</b></div>` : ''}`) + (z.pad ? padHTML(z, st) : gOpts(z.opts.map(v => z.q === 'same' ? v : fruitSVG(v, 58)), 'num', i => z.q === 'same' ? z.opts[i] + '개' : FNAME[z.opts[i]])),
     sudo: () => gWood(sudoSVG(z, st)) + `<div class="gctl gopts num n${z.n}">${range(z.n, i => `<button data-act="g-put" data-i="${i + 1}" aria-label="${z.n === 9 ? i + 1 : PIC_NAME[SUDO_IC[i]]} 놓기">${z.n === 9 ? i + 1 : icoSVG(SUDO_IC[i], 42)}</button>`).join('')}</div>`,
