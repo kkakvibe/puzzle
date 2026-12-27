@@ -771,7 +771,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.27.21.41';
+const VERSION = 'v26.12.27.21.48';
 /* ========== 퍼즐 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
 // 조각 21가지: 1~5칸으로 만들 수 있는 모양 전부 (돌리거나 뒤집어서 같은 모양은 하나로 셈)
@@ -2881,13 +2881,20 @@ const GLOW = '#FFD54A', glow = (x, y, w = 1, h = 1) => `<rect class="gglow" x="$
 // 같은 줄이나 묶음에 두 번 나온 그림은 분홍 바탕으로
 const sudoClash = (z, b, i) => b[i] && !sudoCan(b.map((v, k) => (k === i ? 0 : v)), i, z).includes(b[i]);
 function sudoSVG(z, st) {
-  const n = z.n, b = st.b; let o = `<rect width="${n}" height="${n}" rx=".16" fill="#8B5A2B"/>`;
-  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
-    const i = y * n + x, k = (Math.floor(x / z.bw) + Math.floor(y / z.bh)) % 2, own = !z.b[i];
-    o += `<g data-act="g-cell" data-i="${i}"><rect x="${x + .03}" y="${y + .03}" width=".94" height=".94" rx=".1" fill="${sudoClash(z, b, i) ? '#FFB9C0' : i === st.sel && own ? GLOW : k ? '#FFE3AE' : '#FFFFFF'}"/>${own && !b[i] ? `<rect x="${x + .16}" y="${y + .16}" width=".68" height=".68" rx=".1" fill="none" stroke="#C9A878" stroke-width=".04" stroke-dasharray=".1 .08"/>` : ''}${!b[i] ? '' : n === 9 ? `<text x="${x + .5}" y="${y + .73}" text-anchor="middle" font-size=".64" font-weight="800" fill="${own ? '#1F5FBF' : '#3A2A1E'}">${b[i]}</text>` : icoAt(SUDO_IC[b[i] - 1], x + .07, y + .07, .86)}</g>`;
-  }
-  for (let i = z.bw; i < n; i += z.bw) o += `<path d="M${i} 0V${n}" stroke="#5B3A1E" stroke-width=".08"/>`; for (let i = z.bh; i < n; i += z.bh) o += `<path d="M0 ${i}H${n}" stroke="#5B3A1E" stroke-width=".08"/>`;
-  return svgV(0, 0, n, n, o);
+  const {n,bw,bh}=z,b=st.b;
+  let o=`<rect x="-.22" y="-.19" width="${n+.44}" height="${n+.44}" rx=".3" fill="#a76932"/><rect x="-.22" y="-.23" width="${n+.44}" height="${n+.44}" rx=".3" fill="#edba7e"/><rect x="-.09" y="-.09" width="${n+.18}" height="${n+.18}" rx=".15" fill="#ffda9e"/><rect width="${n}" height="${n}" fill="#dbccb9"/>`;
+  b.forEach((v,i)=>{
+    const x=i%n,y=Math.floor(i/n),own=!z.b[i],sel=own&&i===st.sel,k=(Math.floor(x/bw)+Math.floor(y/bh))%2;
+    const bg=sudoClash(z,b,i)?'#ffb9c0':sel?'#ffecab':k?'#e0f2ec':'#fffbee';
+    const mark=!v ? `<circle cx=".5" cy=".5" r=".054" fill="${sel?'#a16a09':'#b9ad98'}"/>`
+      : n===9 ? `<text x=".5" y=".71" text-anchor="middle" font-size=".61" font-weight="800" fill="${own?'#2466c7':'#453932'}">${v}</text>`
+      : `<g transform="translate(.06 .04) scale(.88)">${goneFriend(SUDO_IC[v-1])}</g>`+(own?'<rect x=".3" y=".93" width=".4" height=".045" rx=".02" fill="#2466c7"/>':'');
+    const tile=`<g transform="translate(${x} ${y})"><rect width="1" height="1" fill="transparent"/><rect x=".03" y=".03" width=".94" height=".94" rx=".09" fill="${bg}" ${sel?'stroke="#f4ac24" stroke-width=".065"':''}/>${mark}</g>`;
+    o+=n===2?tile:cell(i,tile);
+  });
+  for(let i=bw;i<n;i+=bw)o+=`<path d="M${i} 0V${n}" stroke="#a3734d" stroke-width=".068"/>`;
+  for(let i=bh;i<n;i+=bh)o+=`<path d="M0 ${i}H${n}" stroke="#a3734d" stroke-width=".068"/>`;
+  return svgV(-.23,-.24,n+.46,n+.5,o);
 }
 const CARC = ['#E8483F', '#3FA7D6', '#6BBF59', '#F5B700', '#9A6CD6', '#2FB5A3', '#F08A5D', '#5C7CFA', '#E86FA6', '#8A9A5B', '#C98A4B', '#6B8FA3'];
 function carsSVG(z, cars, hint) {
@@ -3502,7 +3509,7 @@ function gBody() {
     blocks: () => gPaper(gDots() + isoSVG(z.h, z.q !== 'count', z.q === 'count' && st.nums)) + gOpts(z.opts.map(v => z.q === 'count' ? v : gridSVG(JSON.parse(v))), z.q === 'count' ? 'num' : 'pics', i => z.q === 'count' ? z.opts[i] + '개' : `${i + 1}번 모양`),
     same: () => sameBody(z, st),
     scale: () => gPaper(gDots() + `<div class="scales n${z.sc.length}">${z.sc.map(s => scaleSVG(s)).join('')}</div>${z.q === 'same' ? `<div class="eqq">${z.ql.map(k => fruitSVG(k, 50)).join('')}<b>=</b>${fruitSVG(z.of, 50)}<b>× ?</b></div>` : ''}`) + (z.pad ? padHTML(z, st) : gOpts(z.opts.map(v => z.q === 'same' ? v : fruitSVG(v, 58)), 'num', i => z.q === 'same' ? z.opts[i] + '개' : FNAME[z.opts[i]])),
-    sudo: () => gWood(sudoSVG(z, st)) + `<div class="gctl gopts num n${z.n}">${range(z.n, i => `<button data-act="g-put" data-i="${i + 1}" aria-label="${z.n === 9 ? i + 1 : PIC_NAME[SUDO_IC[i]]} 놓기">${z.n === 9 ? i + 1 : icoSVG(SUDO_IC[i], 42)}</button>`).join('')}</div>`,
+    sudo: () => gWood(sudoSVG(z, st)) + `<div class="gctl gopts num n${z.n}">${range(z.n, i => `<button data-act="g-put" data-i="${i + 1}" aria-label="${z.n === 9 ? i + 1 : PIC_NAME[SUDO_IC[i]]} 놓기">${z.n === 9 ? i + 1 : svgV(0,0,1,1,goneFriend(SUDO_IC[i]),' width="42" height="42"')}</button>`).join('')}</div>`,
     cars: () => gWood(carsSVG(z, st.cars, st.hint), 'data-drag="cars"') + `<div class="gctl gmsg">${st.n ? `${st.n}번 움직였어요 · ` : ''}가장 짧은 길은 ${z.min}번이에요</div>`,
     robo: () => gWood(roboSVG(z, st.pos, st.got)) + (z.lv > 10 ? codeCtl(z, st) : `<div class="gctl"><div class="cmds${st.cmd.length > 18 ? ' many' : ''}" aria-label="놓은 명령">${[...st.cmd].map((c, i) => `<button data-act="g-del" data-i="${i}" class="${st.at === i ? 'at' : ''}${st.bad === i ? ' bad' : ''}" aria-label="${i + 1}번째 명령 빼기">${cmdIcon(c)}</button>`).join('') || '<span class="muted">여기에 차례로 놓여요. 누르면 빠져요</span>'}</div>
       <div class="cmdrow">${(z.turn ? ['L', 'F', 'R'] : ['3', '0', '2', '1']).map(c => `<button data-act="g-cmd" data-c="${c}" aria-label="${CMD_NAME[c]}">${cmdIcon(c)}</button>`).join('')}<button class="btn pri" data-act="g-run">출발!</button></div></div>`),
