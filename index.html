@@ -763,6 +763,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
   100%{transform:rotate(var(--angle)) scale(1);opacity:0}
 }
 @keyframes same-color{from{opacity:1}to{opacity:0}}
+.g-gone .gopts.pics button:not(.ok):not(.sel){background:#fffdf4;border-color:#e9c69b;box-shadow:0 3px #cb9866;padding:5px}
 </style>
 </head>
 <body>
@@ -770,7 +771,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.27.21.29';
+const VERSION = 'v26.12.27.21.37';
 /* ========== 퍼즐 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
 // 조각 21가지: 1~5칸으로 만들 수 있는 모양 전부 (돌리거나 뒤집어서 같은 모양은 하나로 셈)
@@ -3091,7 +3092,16 @@ GONE_PIC.forEach(f => { PIC[f] = () => facePic(f); });
 const flowerAt = (x, y, r, on = true) => range(5, i => { const a = i * 1.2566 - 1.57; return `<circle cx="${x + Math.cos(a) * r * .58}" cy="${y + Math.sin(a) * r * .58}" r="${r * .42}" fill="${on ? '#F27AA8' : '#D8CFC2'}"/>`; }).join('') + `<circle cx="${x}" cy="${y}" r="${r * .36}" fill="${on ? '#FFD54A' : '#F3EDE2'}"/>`;
 const picAt = (k, x, y) => PIC[k] ? icoAt(k, x, y, 1) : icoAt(k, x + .1, y + .1, .8);
 const picSVG = k => svgV(0, 0, 1, 1, picAt(k, 0, 0));
-function goneSVG(z, list, hole) { const w = z.w, h = Math.ceil(z.pics.length / w); return svgV(0, 0, w, h, range(z.pics.length, i => { const x = i % w, y = Math.floor(i / w), k = list[i]; return `<rect x="${x + .05}" y="${y + .05}" width=".9" height=".9" rx=".14" fill="${k ? '#FFF7E3' : '#E9CFA6'}"/>${k ? `<g transform="translate(${x + .08} ${y + .08}) scale(.84)">${picAt(k, 0, 0)}</g>` : hole ? `<text x="${x + .5}" y="${y + .68}" text-anchor="middle" font-size=".5" font-weight="900" fill="#A84D14">?</text>` : ''}`; }).join('')); }
+let gonePaintID=0;
+const goneFriend=k=>bodyAt(k,(P?.album?.outfit ?? 0)+1,0,0,1);
+function goneSVG(z,list,hole){
+ const w=z.w,id='gone'+(++gonePaintID)+'_',missing=hole&&list.length<z.pics.length||hole&&list.includes(null);
+ const defs=missing?`<defs><linearGradient id="${id}rose" x2="0" y2="1"><stop stop-color="#f2afbd"/><stop offset="1" stop-color="#d97e99"/></linearGradient><pattern id="${id}pat" patternUnits="userSpaceOnUse" width="30" height="30"><path d="M0 15L15 0 30 15 15 30Z" stroke="#fff9db" fill="none"/></pattern></defs>`:'';
+ return svgV(0,0,w,Math.ceil(z.pics.length/w),defs+range(z.pics.length,i=>{
+   const k=list[i],face=k?`<g transform="translate(5 3) scale(110)">${goneFriend(k)}</g>`:hole?`<rect x="3" y="3" width="114" height="110" rx="19" fill="url(#${id}rose)"/><g opacity=".35"><rect x="7" y="7" width="106" height="102" rx="16" fill="url(#${id}pat)"/></g><rect x="8" y="8" width="104" height="100" rx="15" stroke="#ffe298" stroke-width="2" fill="none"/><g fill="#fff8e5"><ellipse cx="30" cy="45" rx="7" ry="10" transform="rotate(-24 30 45)"/><ellipse cx="49" cy="30" rx="8" ry="11"/><ellipse cx="71" cy="30" rx="8" ry="11"/><ellipse cx="90" cy="45" rx="7" ry="10" transform="rotate(24 90 45)"/><path d="M60 44C45 44 26 69 30 83S52 92 60 92 86 99 90 83 75 44 60 44"/></g><path d="M50 63C50 50 72 51 70 64Q69 69 60 73V75" fill="none" stroke="#ae4268" stroke-width="6" stroke-linecap="round"/><circle cx="60" cy="84" r="3.6" fill="#ae4268"/>`:'';
+   return `<g transform="translate(${i%w+.05} ${Math.floor(i/w)+.03}) scale(.0075)"><rect y="5" width="120" height="120" rx="22" fill="#cb9866"/><rect width="120" height="120" rx="22" fill="#e9c69b"/><rect width="120" height="116" rx="22" fill="#fffdf4"/>${face}</g>`;
+ }).join(''));
+}
 function pipeSVG(z, a, hint) {
   const wet = pipeWet(z, a), s = z.s;
   return svgV(0, 0, s, s, a.map((m, i) => {
@@ -3486,7 +3496,7 @@ function gBody() {
     mirror: () => `<div class="gmain mir-board${Q.won ? ' won' : ''}">${mirSVG(z, st.a, Q.won ? null : st.bad, !Q.won)}</div>` + (z.c > 1 ? `<div class="gctl gopts num">${range(z.c, i => `<button data-act="g-color" data-i="${i + 1}" class="${st.c === i + 1 ? 'sel' : ''}" aria-label="${['분홍', '파랑', '초록'][i]}" aria-pressed="${st.c === i + 1}" ${Q.won ? 'disabled' : ''}><i class="sw2" style="background:${MC[i + 1]}"></i></button>`).join('')}</div>` : ''),
     gone: () => {
       const hide = P.goneT && !st.on && !st.hid, clock = `<button class="btn line tgl${P.goneT ? ' on' : ''}" data-act="g-clock" aria-pressed="${!!P.goneT}">${ICON.sand}시간 재기</button>`;
-      return gWood(gDots() + goneSVG(z, st.hid ? (Q.won || st.ok != null ? z.pics : z.left) : hide ? [] : z.pics, 1)) + (st.hid ? gOpts(z.opts.map(picSVG), 'pics n' + z.opts.length, i => PIC_NAME[z.opts[i]])
+      return gWood(gDots() + goneSVG(z, st.hid ? (Q.won || st.ok != null ? z.pics : z.left) : hide ? [] : z.pics, 1)) + (st.hid ? gOpts(z.opts.map(k=>svgV(0,0,1,1,goneFriend(k))), 'pics n' + z.opts.length, i => PIC_NAME[z.opts[i]])
         : `<div class="gctl">${st.on ? `<div class="gbar" role="img" aria-label="남은 시간"><i style="animation-duration:${goneMs(z)}ms"></i></div>` : ''}<div class="row2" style="display:flex;gap:10px"><button class="btn pri" data-act="${hide ? 'g-look' : 'g-hide'}">${hide ? '그림 보기' : '다 외웠어요!'}</button>${st.on ? '' : clock}</div><div class="gmsg">${hide ? `${Math.round(goneMs(z) / 1000)}초 동안 보여 줘요` : st.on ? '시간이 지나면 저절로 가려져요' : '천천히 외워도 괜찮아요'}</div></div>`);
     },
     pipe: () => gWood(pipeSVG(z, st.a, st.bad)) + gMsg(`꽃 ${z.goal.length}송이 가운데 ${z.goal.filter(g => pipeWet(z, st.a).has(g)).length}송이가 물을 마셨어요`),
