@@ -771,7 +771,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.27.22.01';
+const VERSION = 'v26.12.27.22.05';
 /* ========== 퍼즐 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
 // 조각 21가지: 1~5칸으로 만들 수 있는 모양 전부 (돌리거나 뒤집어서 같은 모양은 하나로 셈)
@@ -2987,12 +2987,21 @@ function mirSVG(z,a,bad,interactive=false){
  if(ax==='q')o+='<circle cx="'+W/2+'" cy="'+H/2+'" r=".103" stroke="white" stroke-width=".035" fill="#e75018" pointer-events="none"/>'
  return svgV(-.29,-.305,W+.58,H+.61,'<defs>'+defs+'</defs>'+o)
 }
-function nonoSVG(z, a, bad) {
+function nonoSVG(z, a, bad, won=false) {
   const rw = .52, L = Math.max(...z.rows.map(r => r.length)) * rw + .12, T = Math.max(...z.cols.map(r => r.length)) * .62 + .1, on = i => +(a[i] === 1);
   const tx = (x, y, v, ok) => `<text x="${x}" y="${y}" font-size=".56" font-weight="900" text-anchor="middle" fill="${ok ? '#FFE08A' : '#fff'}" opacity="${ok ? .6 : 1}">${v}</text>`; let o = '';
   z.rows.forEach((r, y) => { const ok = runs(range(z.w, x => on(y * z.w + x))).join() === r.join(); r.forEach((v, i) => { o += tx(-(r.length - i) * rw + .2, y + .7, v, ok); }); });
   z.cols.forEach((r, x) => { const ok = runs(range(z.h, y => on(y * z.w + x))).join() === r.join(); r.forEach((v, i) => { o += tx(x + .5, -(r.length - i) * .62 + .5, v, ok); }); });
-  for (let y = 0; y < z.h; y++) for (let x = 0; x < z.w; x++) { const i = y * z.w + x, v = a[i]; o += `<g data-act="g-cell" data-i="${i}"><rect x="${x + .04}" y="${y + .04}" width=".92" height=".92" rx=".12" fill="${v === 1 ? '#3E2814' : '#FFF7E3'}"/>${v === 0 ? `<path d="M${x + .34} ${y + .34}l.32 .32m0-.32l-.32 .32" stroke="#B79F7A" stroke-width=".1" stroke-linecap="round"/>` : ''}${bad === i ? glow(x, y) : ''}</g>`; }
+  const palette=['#4866bc','#357dc4','#218e99','#31a47e','#e28a36','#d45b6c'];
+  o+=`<rect width="${z.w}" height="${z.h}" rx=".1" fill="#d8bb91"/>`;
+  for(let y=0;y<z.h;y++)for(let x=0;x<z.w;x++){
+    const i=y*z.w+x,filled=on(i),color=won?palette[Math.round(5*(x+2*y)/(z.w+2*z.h-3))]:'#395087';
+    o+=cell(i,`<g transform="translate(${x} ${y})"><rect width="1" height="1" fill="transparent"/>
+      <rect x=".035" y=".045" width=".93" height=".93" rx=".125" fill="${filled?'#283654':'#b28c60'}"/>
+      <rect x=".035" y=".025" width=".93" height=".87" rx=".125" fill="${filled?color:'#fff9e9'}"/>
+      ${filled?'<path d="M.15 .26Q.15 .14 .26 .14H.71" fill="none" stroke="white" opacity=".4" stroke-width=".06" stroke-linecap="round"/>':a[i]===0&&!won?'<path d="M.33 .29l.34 .34m0-.34l-.34 .34" stroke="#957659" stroke-width=".085" stroke-linecap="round"/>':''}
+      ${bad===i&&!won?glow(0,0):''}</g>`);
+  }
   if (z.w > 9) for (let k = z.w === 12 ? 4 : 5, i = k; i < z.w; i += k) o += `<path d="M${i} 0V${z.h}M0 ${i}H${z.w}" stroke="#FFD54A" stroke-width=".07" pointer-events="none"/>`;
   return svgV(-L, -T, z.w + L, z.h + T, o);
 }
@@ -3085,7 +3094,7 @@ function setSVG(z, st) {
   const w=z.cards.length>9?4:3;
   return svgV(0,0,w*123,Math.ceil(z.cards.length/w)*145,z.cards.map(([c,s,n,f],i)=>{
     const on=st.sel.includes(i), ok=on&&st.ok, tip=!ok&&(st.tip||[]).includes(i);
-    const edge=ok?'#23895c':on?'#c74778':'#fffefa', bg=ok?'#e5f6e2':on?'#fff1f5':'#fffefa';
+    const edge=ok?'#23895c':on?'#c74778':'#ad8054', bg=ok?'#e5f6e2':on?'#fff1f5':'#fff8e8';
     const symbols=range(n+1,k=>{
       const y=66+37*(k-n/2),r=z.lv===1?30:16;
       return shapeAt(s,56,y,['#e45249','#397fd4','#299762'][c],r)+(f?shapeAt(s,56,y,f===1?'#fff':'#392c29',f===1?10:7):'');
@@ -3534,7 +3543,7 @@ function gBody() {
     pipe: () => gWood(pipeSVG(z, st.a, st.bad)) + gMsg(`꽃 ${z.goal.length}송이 가운데 ${z.goal.filter(g => pipeWet(z, st.a).has(g)).length}송이가 물을 마셨어요`),
     pour: () => gPaper(pourSVG(z, st.b, st.sel, st.sel == null ? [] : range(st.b.length, j => j).filter(j => pourOk(z, st.b, st.sel, j)), st.hint || [])) + `<div class="gctl row2"><div class="gmsg">같은 색 위나 빈 병에만 부을 수 있어요</div><button class="btn line" data-act="g-back" ${st.h.length && !Q.won ? '' : 'disabled'}>한 번 뒤로</button></div>`,
     beam: () => `<div class="gmain night${Q.won ? ' won' : ''}">${beamSVG(z, st.m, st.bad)}</div>` + gMsg(`별 ${z.stars.length}개 가운데 ${beamHit(z, st.m).length}개에 불이 켜졌어요`),
-    nono: () => gWood(nonoSVG(z, st.a, st.bad), 'data-drag="nono"'),
+    nono: () => gWood(nonoSVG(z, st.a, st.bad, Q.won), 'data-drag="nono"'),
     sig: () => gPaper(sigSVG(z, st)) + (z.t === 'word' ? `<div class="gctl"><div class="abc" aria-label="글자표">${[...SIG_ABC].map((c, i) => `<span><b>${c}</b>${i + 1}</span>`).join('')}</div></div>` : z.t === 'num' ? gMsg('불을 켠 칸의 수를 모두 더해 봐요') : Q.won && z.name ? gMsg(`${z.name}${josa(z.name, '이')} 나왔어요!`) : z.t === 'err' ? gMsg('칠한 칸이 1개, 3개, 5개인 줄을 찾아봐요') : ''),
     sort: () => gPaper(sortSVG(z, st)) + (z.t === 'gift' ? `<div class="gctl"><div class="gmsg">${st.cmp ? `${st.a[st.cmp[0]] < st.a[st.cmp[1]] ? '왼쪽이' : '오른쪽이'} 더 가벼워요` : z.lim ? `저울 ${st.c} / ${z.lim}번 썼어요` : '선물 두 개를 눌러 저울에 올려요'}</div>${z.lim ? `<div class="wlog" aria-label="재 본 것, 왼쪽이 가벼워요">${(st.log || []).map(([x, y]) => svgV(0, 0, 2.3, 1, giftAt(.45, .95, sortCol[z.col[x - 1]]) + '<path d="M1.32 .4l-.3 .2 .3 .2" fill="none" stroke="#8A5E33" stroke-width=".1" stroke-linecap="round" stroke-linejoin="round"/>' + giftAt(1.85, .95, sortCol[z.col[y - 1]]))).join('') || '<small>재 본 것이 여기에 적혀요. 왼쪽이 가벼운 선물이에요</small>'}</div>` : ''}<button class="btn line" data-act="s-swap" ${st.cmp && !Q.won ? '' : 'disabled'}>두 개 자리 바꾸기</button><button class="btn pri" data-act="s-done" ${Q.won ? 'disabled' : ''}>다 됐어요!</button></div>` : gMsg(`${st.n}번 ${z.t === 'flip' ? '뒤집었어요' : '바꿨어요'} · 가장 적게는 ${z.min}번이에요`)),
     func: () => gWood(roboSVG(z, st.pos, st.got)) + funcCtl(z, st),
