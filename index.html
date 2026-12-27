@@ -771,7 +771,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.27.21.48';
+const VERSION = 'v26.12.27.22.01';
 /* ========== 퍼즐 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
 // 조각 21가지: 1~5칸으로 만들 수 있는 모양 전부 (돌리거나 뒤집어서 같은 모양은 하나로 셈)
@@ -2869,7 +2869,7 @@ const meAt = (x, y, s) => bodyAt(cur().animal, P.album.outfit + 1, x, y, s);
 const WEAR_BG = { 1: '#FFF3D6', 3: '#DDEFFB', 5: '#FBE0EA' };
 const wearPic = (f, o) => `<rect x="-.08" y="-.13" width="1.160" height="1.270" rx=".12" fill="${WEAR_BG[o]}"/>` + bodyAt(f, o, 0, 0, 1.160);
 // 선물 상자: 리본과 뚜껑 아래 창에 얼굴이 다 보이게
-Object.entries({ tiger: '#F5B700', rabbit: '#F27AA8', frog: '#4CAF50', penguin: '#3F8FE0', pig: '#E8483F' }).forEach(([f, c]) => { FRUIT[f] = `<path d="M12 5C9.500-.6 4 1.400 6.200 4.200 7.400 5.400 10 5.200 12 5c2 .2 4.600.4 5.800-.8C20 1.400 14.500-.6 12 5z" fill="#fff" stroke="${c}" stroke-width="1.500" stroke-linejoin="round"/><rect x="1.500" y="7" width="21" height="16.600" rx="1.800" fill="${c}" stroke="#5B3A1E" stroke-width=".7"/><rect x="2.900" y="9" width="18.200" height="13.500" rx="1.400" fill="#FFF9EA"/><image href="friends/head-${f}.webp" x="3.500" y="9.400" width="17" height="12.700"/><rect x=".5" y="4.800" width="23" height="3.500" rx="1.100" fill="${c}" stroke="#5B3A1E" stroke-width=".7"/><rect x="10.200" y="5.150" width="3.600" height="2.800" fill="#fff" opacity=".85"/>`; });
+Object.entries({ tiger: '#F5B700', rabbit: '#F27AA8', frog: '#4CAF50', penguin: '#3F8FE0', pig: '#E8483F' }).forEach(([f, c]) => { FRUIT[f] = `<path d="M12 5C9.500-.6 4 1.400 6.200 4.200 7.400 5.400 10 5.200 12 5c2 .2 4.600.4 5.800-.8C20 1.400 14.500-.6 12 5z" fill="#fff" stroke="${c}" stroke-width="1.500" stroke-linejoin="round"/><rect x="1.500" y="7" width="21" height="16.600" rx="1.800" fill="${c}" stroke="#5B3A1E" stroke-width=".7"/><rect x="2.900" y="9" width="18.200" height="13.500" rx="1.400" fill="#FFF9EA"/><image href="friends/head-${f}.webp" x="3.500" y="9.400" width="17" height="12.700"/><rect x=".5" y="4.800" width="23" height="3.500" rx="1.100" fill="${c}" stroke="#5B3A1E" stroke-width=".7"/><rect x="10.200" y="5.150" width="3.600" height="2.800" fill="#fff" opacity=".85"/><path d="M2 8.7H22" stroke="#67391a" opacity=".25"/><path d="M2 5.7H9 M15 5.7H22" stroke="white" stroke-width=".7" opacity=".55"/>`; });
 // 예전에 하던 저울 문제의 과일도 선물 상자로 보여 줘요
 const OLD_F = { apple: 'tiger', pear: 'frog', grape: 'penguin', melon: 'pig', berry: 'rabbit' }, gf = k => OLD_F[k] || k;
 const fr = (k, x, y, s) => `<g transform="translate(${x} ${y}) scale(${s / 24})">${FRUIT[k]}</g>`;
@@ -2927,9 +2927,20 @@ function pathSVG(z, done, hint) {
   const X = z.cells.map(c => xy(c)[0]), Y = z.cells.map(c => xy(c)[1]), x = Math.min(...X), y = Math.min(...Y);
   return svgV(x, y, Math.max(...X) - x + 1, Math.max(...Y) - y + 1, o);
 }
-function scaleSVG(s) {
-  const pan = (it, x) => { const n = it.length, u = n > 3 ? 17 : n > 2 ? 22 : n > 1 ? 30 : 37; return `<path d="M${x - 30} 0h60c-2 10-12 13-30 13s-28-3-30-13z" fill="#C8935A"/>` + it.map((k, i) => k[0] === '#' ? `<path d="M${x - 13} 1L${x - 17} -22h34L${x + 13} 1z" fill="#4B5B7A"/><path d="M${x - 6} -22v-5h12v5" fill="none" stroke="#4B5B7A" stroke-width="4"/><text x="${x}" y="-4" text-anchor="middle" font-size="17" font-weight="900" fill="#fff">${k.slice(1)}</text>` : fr(gf(k), x - n * u / 2 + i * u, -u + 1.500, u)).join(''); }, d = s.t * 8;
-  return svgV(0, 0, 164, 96, `<path d="M82 46v40" stroke="#8B5A2B" stroke-width="5"/><path d="M58 90h48" stroke="#8B5A2B" stroke-width="7" stroke-linecap="round"/><path d="M36 ${46 + d}L128 ${46 - d}" stroke="#5B3A1E" stroke-width="5" stroke-linecap="round"/><circle cx="82" cy="46" r="5" fill="#FFD54A" stroke="#5B3A1E" stroke-width="2"/><g transform="translate(0 ${42 + d})">${pan(s.l, 34)}</g><g transform="translate(0 ${42 - d})">${pan(s.r, 130)}</g>`);
+let scalePaintID=0;
+function scaleSVG(s){
+const id='balance'+(++scalePaintID)+'_',d=s.t*16,l=s.l,r=s.r;
+let defs='<defs>';
+for(let [key,a,b,c] of [['gold','#ba7525','#ffe090','#b66d24'],['wood','#9a552a','#e29e58','#90502b'],['iron','#35435a','#667991','#36455f']])defs+=`<linearGradient id="${id}${key}"><stop stop-color="${a}"/><stop offset=".42" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`
+defs+='</defs>';
+let o=`<g stroke-linejoin="round"><ellipse cx="167" cy="193" rx="72" ry="6" fill="#f0e2cf"/><path d="M144 180Q157 161 158 105H176Q177 161 190 180Z" fill="url(#${id}wood)" stroke="#874928" stroke-width="2"/><rect x="114" y="175" width="106" height="17" rx="7" fill="url(#${id}wood)" stroke="#874928" stroke-width="2"/><path d="M125 179H209" stroke="#ffce89" stroke-width="3" stroke-linecap="round"/><path d="M62 ${111+d}L272 ${111-d}" stroke="#704021" stroke-width="12" stroke-linecap="round"/><path d="M62 ${109+d}L272 ${109-d}" stroke="#d79248" stroke-width="5" stroke-linecap="round"/><circle cx="167" cy="111" r="16" fill="url(#${id}gold)" stroke="#754622" stroke-width="3"/><circle cx="167" cy="111" r="6" fill="#744121"/>`
+for(let [k,X,Y] of [[l,62,101+d],[r,272,101-d]]){
+o+=`<g transform="translate(${X} ${Y})"><path d="M-50 0Q-44 20 0 20T50 0Z" fill="url(#${id}gold)" stroke="#9d621c" stroke-width="2"/><rect x="-53" y="-3" width="106" height="7" rx="3.5" fill="#ffd677" stroke="#a46620" stroke-width="2"/>`+(k[0][0]==='#'?'<rect x="-14" y="-56" width="28" height="20" rx="6" fill="none" stroke="#43526a" stroke-width="7"/><path d="M-24 -44H24L32 -4H-32Z" fill="url(#${id}iron)" stroke="#36445d" stroke-width="2"/><text y="-14" font-size="28" text-anchor="middle" font-weight="bold" fill="white">'+k[0].slice(1)+'</text>':k.map((v,i)=>{
+ const cols=Math.min(2,k.length),size=k.length===1?71:k.length===2?50:44;
+ const row=Math.floor(i/cols),n=Math.min(cols,k.length-row*cols);
+ return fr(gf(v),(i%cols-n/2)*size,-4-(row+1)*size,size);
+}).join(''))+'</g>'}
+return svgV(0,0,334,203,defs+o+'</g>');
 }
 const MC = ['#FFF7E3', '#f66498', '#5985f9', '#36bb8c'];
 // 처음부터 칠해져 있는 쪽 (아이가 칠하지 않는 쪽)
