@@ -709,7 +709,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v26.12.31.23.22';
+const VERSION = 'v27.01.01.00.51';
 /* ========== 퍼즐 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
 // 조각 21가지: 1~5칸으로 만들 수 있는 모양 전부 (돌리거나 뒤집어서 같은 모양은 하나로 셈)
@@ -3145,7 +3145,7 @@ const sayQ = force => sayHow(Q.k + (Q.st.hid ? '-hid' : ''), qSay() + (GAMES[Q.k
 function nextQ(k) { const s = gsOf(k); s.cur = newQ(k, s.lv, Math.random, 'play'); saveP(); }
 // 오늘의 퍼즐은 날마다 다른 놀이 (조각 채우기는 두 번)
 const TODAY_ORDER = ['piece', 'sudo', 'cars', 'blocks', 'memo', 'pipe', 'mirror', 'path', 'code', 'beam', 'piece', 'scale', 'robo', 'same', 'simon', 'nono', 'slip', 'set3', 'pour', 'hop', 'gone', 'sig', 'sort', 'func', 'snake', 'tang', 'seat', 'burr', 'box', 'flow', 'teach'];
-function todayKind() { return TODAY_ORDER[Math.floor(Date.parse(today() + 'T00:00:00Z') / 864e5) % TODAY_ORDER.length]; }
+function todayKind() { const [y, m, d] = today().split('-'); return TODAY_ORDER[Date.UTC(y, m - 1, d) / 864e5 % TODAY_ORDER.length]; } // today()는 '2027-1-1'처럼 0이 없어서 Date.parse로 읽을 수 없어요
 
 /* --- 놀이 고르기 --- */
 function gameIcon(k) {
@@ -4208,7 +4208,7 @@ function confirmBox({ title, text, yes, no = '취소' }, onYes) {
 function infoBox(html, ok = '알겠어요') { const o = overlay(`${html}<div class="bts"><button class="bd">${ok}</button></div>`), b = o.querySelector('.bd'); b.onclick = () => o.remove(); b.focus(); }
 // 받은 때: 숫자(밀리초)거나, 예전 기록은 'YYYY-MM-DD'
 function whenText(t) {
-  const d = new Date(typeof t === 'number' ? t : t + 'T00:00:00'); if (!t || isNaN(d)) return '';
+  const d = new Date(typeof t === 'number' ? t : String(t).replace(/-/g, '/')); if (!t || isNaN(d)) return '';
   const h = d.getHours();
   return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일(${'일월화수목금토'[d.getDay()]})${typeof t === 'number' ? ` ${h < 12 ? '오전' : '오후'} ${h % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')}` : ''}에 받았어요`;
 }
