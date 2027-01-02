@@ -697,80 +697,11 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 @media(orientation:landscape) and (min-width:760px){.rz .rzg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rz .rzr{grid-template-columns:minmax(0,42%) minmax(0,1fr) 42px}}
 /* 부모님 기록 화면 끝 */
 :root{--ra:#B8500F;--rs:#fdeee4;--rb:#f0c3a6}
-.tnote{display:block;font-size:.8em!important;font-weight:600!important;line-height:1.35;opacity:.82;word-break:keep-all}
+.roadmap li>span:last-child{flex:none;white-space:nowrap}.tnote{display:block;font-size:.8em!important;font-weight:600!important;line-height:1.35;opacity:.82;word-break:keep-all}
 /*fx>*/header .ori:not(#x#y#z){overflow:visible!important}header .ori:not(#x#y#z)::before{content:"";position:absolute;inset:-4px -5px;z-index:0}header .ori:not(#x#y#z){position:relative!important}html body header .avtag.avtag{font-size:max(12px,calc(12*var(--px,1px)))}.how li,.how dt,.how dd{font-size:max(14px,.95em)}/*<fx*/
 /*fy>*/#app{word-break:keep-all;overflow-wrap:break-word}#toast,.toast,.ctoast{word-break:keep-all;overflow-wrap:break-word}@media(orientation:portrait) and (max-width:599px){.lvbar{flex-wrap:wrap}.lvbar .spk{margin-left:auto}.lvbar .ask{order:9;flex:1 0 100%;text-align:center;font-size:15.5px;line-height:1.35}}/*<fy*/
 /*ga>*/@media(orientation:portrait) and (max-width:599px){#app>.gplay:is(.g-nono,.g-snake,.g-seat,.g-pipe,.g-slip,.g-sudo){padding-left:4px;padding-right:4px}.gplay:is(.g-nono,.g-snake,.g-seat,.g-pipe,.g-slip,.g-sudo) .gmain{padding:3px;border-width:4px;border-radius:14px}.gplay:is(.g-snake,.g-seat) .gctl{padding:0 10px}}@media(orientation:portrait) and (max-width:599px) and (min-height:760px){.g-snake .gmain{flex-basis:200px}.g-flow .gmain{flex-basis:320px}}@media(orientation:landscape) and (min-height:600px){.gctl.gmsg,.gctl .gmsg{font-size:21px;line-height:1.5}.gctl.gmsg{background:#fff;border:2.5px solid var(--line);border-radius:20px;padding:18px}.lvbar .ask{font-size:20px}}@media(orientation:portrait) and (min-width:600px){.gctl.gmsg,.gctl .gmsg{font-size:19px}.lvbar .ask{font-size:19px}}/*<ga*/
 /*gb>*/@media(orientation:landscape) and (max-height:500px){ body.res-on #app .resultPlus:has(>:is(.award-strip,.nzgf)):has(>.nzwl){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:start}body.res-on #app .resultPlus:has(>:is(.award-strip,.nzgf))>*{grid-column:1/-1}body.res-on #app .resultPlus:has(>:is(.award-strip,.nzgf))>:is(.nzwl,.award-strip,.nzgf:not([open])){grid-column:auto!important;min-width:0;align-self:stretch;overflow:hidden}body.res-on #app:not(.resbk) .resultPlus{width:min(780px,95vw)!important}body.res-on #app .rpW{gap:6px}body.res-on #app .rpW button{min-height:40px;padding:3px 9px;font-size:15px}body.res-on #app .rpW button .th{width:28px;height:28px}body.res-on #app .rpCoach{padding:7px 10px;gap:5px}body.res-on #app .rpCoach small{display:none}body.res-on #app:not(.resbk) .rpActions button,body.res-on #app:not(.resbk) .rpActions .rpBack{min-height:46px}#app:has(>:is(.gplay,.play)):has(>.tools){display:grid;grid-template-columns:minmax(0,1fr) 104px;grid-template-rows:auto auto minmax(0,1fr) auto}#app:has(>:is(.gplay,.play)):has(>.tools)>header{display:none}#app:has(>:is(.gplay,.play)):has(>.tools)>*{grid-column:1/-1}#app:has(>:is(.gplay,.play)):has(>.tools)>.lvbar{grid-row:1}#app:has(>:is(.gplay,.play)):has(>.tools)>.sandbar{grid-row:2}#app:has(>:is(.gplay,.play)):has(>.tools)>:is(.gplay,.play){grid-column:1;grid-row:3;padding-right:4px;min-height:0;height:auto}#app:has(>:is(.gplay,.play)):has(>.tools)>.tools{grid-column:2;grid-row:3;flex-direction:column;padding:0 12px 6px 0;gap:6px;min-height:0}#app:has(>:is(.gplay,.play)):has(>.tools)>.tools .btn{flex:1 1 0!important;width:100%;height:auto;min-height:44px;font-size:14px!important;flex-direction:column;gap:0!important}#app:has(>:is(.gplay,.play)):has(>.tools)>.stab{grid-row:4}}/*<gb*/
-/* 조각 채우기 C안. 판과 트레이의 기존 치수, 드래그 좌표는 유지한다. */
-#gplay.g-code .gmain.paper{border:8px solid transparent}
-.g-code .ckey{background:#fff8e6;color:#52321c;border-radius:12px;padding:4px 9px}
-.g-code .ckey i{box-sizing:border-box;text-align:center;font:900 11px/13px sans-serif;color:white}
-#play > #bw, .piece-c-mini, #gplay.g-code .gmain.paper {
-  border-color:transparent;
-  background:
-    repeating-linear-gradient(3deg,#a75d1810 0 1px,transparent 1px 12px) padding-box,
-    repeating-linear-gradient(-2deg,#fffce326 0 1px,transparent 2px 19px) padding-box,
-    linear-gradient(#ffdfa1,#efb874,#dfa05d) padding-box,
-    linear-gradient(#ffebc2,#eab272,#bf8145) border-box;
-  box-shadow:0 3px #b0743d,0 0 0 1px #cf975d,inset 0 0 0 1px #ffeac1,inset 0 0 0 4px #ffcf8733,inset 0 0 0 5px #b7793859;
-}
-#play > #tray {
-  border-style:solid; border-color:transparent;
-  background:linear-gradient(#ead1af,#fff4e3 28%,#fff7eb) padding-box,linear-gradient(#ffedcf,#f4d4a1,#dbad73) border-box;
-  box-shadow:0 3px #cc9659,0 0 0 1px #deb47b,inset 0 0 0 5px #f8d7a5,inset 0 2px 0 5px #c89158,inset 0 5px 12px #ac6b284d;
-}
-.piece-c-mini{border-width:6px;border-style:solid;border-radius:14px;padding:8px;line-height:0}
-@media(prefers-reduced-motion:reduce){
-  #play .pc, #play .pc svg{animation:none!important;transition:none}
-}
-/* 거울 그림의 원목 틀은 SVG 안에서 칸과 함께 확대한다. */
-.g-mirror .gmain.mir-board{padding:3px;background:none;border:0}
-.g-mirror .mir-board.won{box-shadow:none;pointer-events:none}
-.g-mirror .sw2{box-shadow:inset 0 3px 0 #ffffff5c,inset 0 -4px 0 #4d193442}
-.g-mirror .sel .sw2{outline:2px solid #62371d;outline-offset:2px}
-/* 가운데 주황 선을 경첩으로 사용. 기존 1.5초 정답 처리 시간 안에 복귀한다. */
-@media (prefers-reduced-motion:no-preference){
-  #gplay.g-mirror .won :is(.mir-right,.mir-bottom){transform-box:fill-box;transform-origin:0 0;animation:mir-x 1.20s ease-in-out .08s both}
-  #gplay.g-mirror .won .mir-bottom{animation-name:mir-y}
-  #gplay.g-mirror .won .mir-double .mir-right{animation-name:mir-first}
-  #gplay.g-mirror .won .mir-double .mir-bottom{animation-name:mir-second}
-}
-@keyframes mir-x{0%,100%{transform:rotateY(0deg)}40%,60%{transform:rotateY(-180deg)}}
-@keyframes mir-y{0%,100%{transform:rotateX(0deg)}40%,60%{transform:rotateX(180deg)}}
-@keyframes mir-first{0%,100%{transform:rotateY(0deg)}23%,77%{transform:rotateY(-180deg)}}
-@keyframes mir-second{0%,23%,77%,100%{transform:rotateX(0deg)}45%,55%{transform:rotateX(180deg)}}
-/* 같은 모양 찾기 A안. 진행 점과 문제 영역에는 같은 여백을 유지한다. */
-.g-same .gmain.paper{
-  border:clamp(7px,1.2vmin,12px) solid transparent;
-  background:linear-gradient(#fff2d8,#fff2d8) padding-box,
-    repeating-linear-gradient(3deg,#af702819 0 1px,transparent 2px 13px) border-box,
-    linear-gradient(#ffe2ac,#dfa261) border-box;
-  box-shadow:0 3px #ba7941,0 0 0 1px #d79d59,inset 0 3px #cf9252;
-}
-.g-same .gmain.paper.won{box-shadow:0 0 0 4px #ffd54a,inset 0 3px #cf9252}
-.g-same .shp button:not(.ok){border-color:#e9be8f;background:#fffdfa;box-shadow:0 3px #d6aa76}
-.g-same .shp button{grid-template:100% / 100%}
-.g-same .shp button.ok{box-shadow:0 3px #34995b}
-.same-start{opacity:0}
-/* 채점 뒤 900ms 안에 회전을 마친다. 정지 화면과 동작 줄이기에서는 정답만 보인다. */
-@media (prefers-reduced-motion:no-preference){
-  #gplay.g-same .same-start,#gplay.g-same .same-end{
-    transform-box:view-box;transform-origin:50% 50%;
-    animation:same-turn 660ms linear both;
-  }
-  #gplay.g-same .same-end{animation-direction:reverse}
-  #gplay.g-same .same-still .same-start{animation:same-color 410ms linear both}
-  #gplay.g-same .same-still .same-end{animation:same-color 410ms linear reverse both}
-}
-@keyframes same-turn{
-  0%{transform:rotate(0deg) scale(1);opacity:1}
-  16%{transform:rotate(0deg) scale(.70);opacity:1}
-  84%{transform:rotate(var(--angle)) scale(.70);opacity:0}
-  100%{transform:rotate(var(--angle)) scale(1);opacity:0}
-}
-@keyframes same-color{from{opacity:1}to{opacity:0}}
-.g-gone .gopts.pics button:not(.ok):not(.sel){background:#fffdf4;border-color:#e9c69b;box-shadow:0 3px #cb9866;padding:5px}
 </style>
 </head>
 <body>
@@ -778,7 +709,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v27.01.02.09.30';
+const VERSION = 'v27.01.02.09.35';
 /* ========== 퍼즐 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
 // 조각 21가지: 1~5칸으로 만들 수 있는 모양 전부 (돌리거나 뒤집어서 같은 모양은 하나로 셈)
@@ -1880,8 +1811,8 @@ const range = (n, f) => Array.from({ length: n }, (_, i) => f(i));
 const MAX_PROFILES = 8, GOLD_RATE = 0.1, TODAY_BONUS = 2;
 const PACES = { fast: [0, 3, 5, 10, 15, 25, 40, 60, 90, 125], normal: [0, 5, 10, 20, 30, 50, 80, 120, 180, 250], slow: [0, 10, 20, 40, 60, 100, 160, 240, 360, 500] };
 const PACE_NAMES = [['fast', '빨리'], ['normal', '보통'], ['slow', '천천히']];
-const TNOTE = {"공방 견습생": "견습생은 일을 배우고 있는 사람이에요", "퍼즐 조립공": "조각을 맞추어 물건을 만드는 사람이에요", "발명 명장": "명장은 솜씨가 아주 뛰어난 사람이에요"}, tnote = x => TNOTE[x] ? `<small class="tnote">${TNOTE[x]}</small>` : '';
-const TITLES = ['조각 친구', '퍼즐 새싹', '공방 새내기', '공방 견습생', '퍼즐 조립공', '퍼즐 기술자', '꼬마 발명가', '퍼즐 발명가', '발명 명장', '위대한 발명가'];
+const TNOTE = {"공방 견습생": "견습생은 일을 배우고 있는 사람이에요", "퍼즐 기술자": "기술자는 물건을 솜씨 좋게 만들고 고치는 사람이에요", "발명 명장": "명장은 솜씨가 아주 뛰어난 사람이에요"}, tnote = x => TNOTE[x] ? `<small class="tnote">${TNOTE[x]}</small>` : '';
+const TITLES = ['조각 친구', '퍼즐 새싹', '공방 새내기', '공방 견습생', '퍼즐 기술자', '으뜸 기술자', '꼬마 발명가', '퍼즐 발명가', '발명 명장', '위대한 발명가'];
 // 놀자 친구들: 그림은 friends/<id>-<옷 1~5>.webp (320×320 투명). 같은 이름의 파일만 바꾸면 그림이 바뀜. at은 소품 자리 [눈 가운데 x, 두 눈 사이의 반, 눈 y, 모자를 내릴 만큼]
 const FRIENDS = [
   ['tiger', '호리', [60, 13, 44, 0]], ['rabbit', '토리', [60, 12, 55, 8]], ['bear', '고미', [60, 14, 44, 0], 10], ['cat', '나비', [60, 12, 47, 0], 20], ['dog', '뭉치', [60, 13, 40, 0], 30],
@@ -1913,7 +1844,10 @@ const TALK = {
 const OLD_FRIENDS = { caterpillar: 'snake', croc: 'dragon', chameleon: 'monkey', parrot: 'bear', cactus: 'cat' };
 const toFriend = id => FRIENDS.some(f => f.id === id) ? id : OLD_FRIENDS[id] || 'tiger';
 // 옷: 도장을 모으면 차례로 열림. 어떤 그림으로 바꿔도 맞게 옷 모양을 이름에 넣지 않음
-const OUTFITS = [['조각 티셔츠', 0], ['공방 앞치마', 10], ['기술자 조끼', 30], ['발명가 재킷', 80], ['발명 명장 코트', 180]];
+// 옷은 칭호 1·3·5·7·9단계와 함께 열려요. 둘째 값은 필요한 도장 수, 이미 받은 옷은 0
+const OUTFITS = ['조각 티셔츠', '공방 앞치마', '기술자 조끼', '발명가 재킷', '발명 명장 코트'].map((name, i) => Object.defineProperty([name, 0], 1, { get: () => { const v = (PACES[P && P.pace] || PACES.normal)[i * 2]; return P && v > P.stamps.length && (P.titleMax || 0) >= i * 2 ? 0 : v; } }));
+// 옷이 칭호와 따로 열리던 때(도장 0·10·30·80·180개)의 기록: 받은 옷에 맞는 칭호까지 올려 줘요
+const fitOld = p => { if (!p.fit10) { p.fit10 = 1; p.titleMax = Math.max(p.titleMax || 0, ([0, 10, 30, 80, 180].filter(n => p.stamps.length >= n).length - 1) * 2); } return p; };
 const BGS = [['#FFE7A3', '노랑'], ['#FFE0C7', '살구'], ['#FAD4DA', '분홍'], ['#E5DAF7', '보라'], ['#CFE3FA', '하늘'], ['#D4EFD9', '연두'], ['sunrise', '해돋이'], ['night', '별밤'], ['blossom', '벚꽃길'], ['stage', '공연장'], ['sea', '바다'], ['forest', '숲속']];
 const LV_SAY = [null,
   '조각 2개로 밝은 칸을 꽉 채워 봐요!',
@@ -1961,7 +1895,7 @@ const loadP = id => {
     A.met = [n >= 3 && 'parrot', n >= 8 && 'cactus'].filter(Boolean); A.t10 = 1;
   }
   A.met = A.met.map(toFriend); A.outfit = A.outfit || 0; p.story = zLoad(d.story);
-  return p;
+  return fitOld(p);
 };
 R.profiles.forEach(p => { p.animal = toFriend(p.animal); });
 let P = null; // 아래 준비가 다 끝나면(start) 읽음
@@ -2120,35 +2054,10 @@ function faceAt(x, y) {
     + `<path d="M${cx - .1} ${cy + .1} q.1 .12 .2 0" stroke="#2A1C12" stroke-width=".05" fill="none" stroke-linecap="round"/>`;
 }
 // t 조각, r 돌림, f 뒤집음, u 한 칸 크기(px). opt.face 얼굴, opt.color 색
-// 조각 채우기와 같은 모양 찾기의 입체 블록. 도장은 원래 cellArt를 사용한다.
-let pieceCPaint = 0;
-function pieceCGradient(colors) {
-  const id = 'pzC' + (++pieceCPaint);
-  const stops = colors.map((c,i) => `<stop offset="${i/(colors.length-1)}" stop-color="${c}"/>`).join('');
-  return { fill: `url(#${id})`, def: `<defs><linearGradient id="${id}" x2="0%" y2="100%">${stops}</linearGradient></defs>` };
-}
-function pieceCArt(cs, c) {
-  const top = '#' + [1,3,5].map(i => Math.round(46 + .82*parseInt(c.slice(i,i+2),16)).toString(16).padStart(2,'0')).join('');
-  const g = pieceCGradient([top,c,c,shade(c,.967)]);
-  const form = pieceShapes(cs);
-  return g.def + `<g fill="${shade(c,.60)}" transform="translate(0 .07)">${form}</g><g fill="${shade(c,.74)}">${form}</g>`
-    + cs.map(([x,y]) => `<g transform="translate(${x} ${y})">
-      <rect x=".10" y=".09" width=".80" height=".80" rx=".17" fill="${g.fill}"/>
-      <path d="M.168 .30 Q.171 .165 .308 .166 H.657" stroke="white" opacity=".46" stroke-width=".056" fill="none" stroke-linecap="round"/>
-      <circle cx=".752" cy=".17" r=".03" fill="white" opacity=".53"/>
-      <path d="M.21 .81 Q.51 .869 .79 .81" fill="none" stroke="white" stroke-width=".025" opacity=".16"/></g>`).join('');
-}
-function pieceCSockets(cells) {
-  const g = pieceCGradient(['#ca955c','#f5d7a8','#ffe9c6','#ffedcf']);
-  return g.def + cells.map(([x,y]) => `<g transform="translate(${x} ${y})">
-    <rect x=".025" y=".052" width=".95" height=".95" rx=".17" fill="#ffdfa4"/>
-    <rect x=".025" y=".022" width=".95" height=".95" rx=".17" fill="#b7783a"/>
-    <rect x=".047" y=".065" width=".906" height=".90" rx=".146" fill="${g.fill}"/></g>`).join('');
-}
 function pieceSVG(t, r, f, u, opt = {}) {
   const cs = shapeOf(t, r, f), [w, h] = sizeOf(cs), c = opt.color || PIECE[t].color, fc = cs[PIECE[t].face];
   return `<svg width="${w * u}" height="${h * u}" viewBox="0 0 ${w} ${h}" aria-hidden="true">`
-    + `${pieceCArt(cs, c)}${opt.face ? faceAt(fc[0], fc[1]) : ''}</svg>`;
+    + `${cellArt(cs, c)}${opt.face ? faceAt(fc[0], fc[1]) : ''}</svg>`;
 }
 
 /* ========== 조각 친구 (도장 캐릭터) ==========
@@ -2440,9 +2349,9 @@ function todayDoneHTML() {
 // 다 채운 퍼즐을 작게 그림 (보상 화면, 오늘의 퍼즐)
 function miniBoard(pz, placed, u) {
   const ms = metPieces();
-  const bg = pieceCSockets(pz.cells);
-  const pcs = placed.map(p => { const cs = shapeOf(p.t, p.r, p.f), c = PIECE[p.t].color, fc = cs[PIECE[p.t].face]; return `<g transform="translate(${p.x} ${p.y})">${pieceCArt(cs, c)}${ms.has(p.t) ? faceAt(fc[0], fc[1]) : ''}</g>`; }).join('');
-  return `<div class="piece-c-mini"><svg width="${pz.w * u}" height="${pz.h * u}" viewBox="0 0 ${pz.w} ${pz.h + .07}" role="img" aria-label="다 채운 퍼즐">${bg}${pcs}</svg></div>`;
+  const bg = pz.cells.map(([x, y]) => `<rect x="${x + .04}" y="${y + .04}" width=".92" height=".92" rx=".14"/>`).join('');
+  const pcs = placed.map(p => { const cs = shapeOf(p.t, p.r, p.f), c = PIECE[p.t].color, fc = cs[PIECE[p.t].face]; return `<g transform="translate(${p.x} ${p.y})">${cellArt(cs, c)}${ms.has(p.t) ? faceAt(fc[0], fc[1]) : ''}</g>`; }).join('');
+  return `<div style="background:var(--wood);border:6px solid var(--woodd);border-radius:14px;padding:8px;line-height:0"><svg width="${pz.w * u}" height="${pz.h * u}" viewBox="0 0 ${pz.w} ${pz.h + .07}" role="img" aria-label="다 채운 퍼즐"><g fill="#FFF7E3">${bg}</g>${pcs}</svg></div>`;
 }
 
 /* --- 판 그리기 --- */
@@ -2478,8 +2387,8 @@ function drawPlay() {
   CELL = Math.max(20, Math.min(84, Math.floor(Math.min((bw.clientWidth - 20) / w, (bw.clientHeight - 20) / h))));
   pl.style.setProperty('--cell', CELL + 'px');
   bd.style.width = w * CELL + 'px'; bd.style.height = h * CELL + 'px';
-  const bg = pieceCSockets(GM.pz.cells);
-  let s = `<svg width="${w * CELL}" height="${h * CELL}" viewBox="0 0 ${w} ${h}">${bg}${holesOf(new Set(GM.pz.cells.map(c => c.join(','))), w, h).map(([x, y]) => FLOWER(x + .5, y + .5)).join('')}</svg>`;
+  const bg = GM.pz.cells.map(([x, y]) => `<rect x="${x + .04}" y="${y + .04}" width=".92" height=".92" rx=".14"/>`).join('');
+  let s = `<svg width="${w * CELL}" height="${h * CELL}" viewBox="0 0 ${w} ${h}"><g fill="#6B4220" opacity=".35" transform="translate(0 .05)">${bg}</g><g fill="#FFF7E3">${bg}</g>${holesOf(new Set(GM.pz.cells.map(c => c.join(','))), w, h).map(([x, y]) => FLOWER(x + .5, y + .5)).join('')}</svg>`;
   if (hi && hi.kind !== 'out') {
     const cs = shapeOf(hi.t, hi.r, hi.f), c = PIECE[hi.t].color;
     s += `<svg width="${w * CELL}" height="${h * CELL}" viewBox="0 0 ${w} ${h}" class="hintsvg"><g fill="${c}" fill-opacity=".28" stroke="${shade(c, .7)}" stroke-width=".06" stroke-dasharray=".14 .1">${cs.map(([x, y]) => `<rect x="${x + hi.x + .1}" y="${y + hi.y + .1}" width=".8" height=".8" rx=".12"/>`).join('')}<animate attributeName="fill-opacity" values=".15;.5;.15" dur="1.2s" repeatCount="indefinite"/></g></svg>`;
@@ -2806,57 +2715,17 @@ function saveEdit() {
 /* ========== 새 놀이 그림들: 크기는 상자에 맞춰 늘어남 (style.css의 .gmain svg) ========== */
 const svgV = (x, y, w, h, s, st = '') => `<svg viewBox="${x} ${y} ${w} ${h}" aria-hidden="true"${st}>${s}</svg>`;
 // 쌓기나무 입체 그림. lab: 앞·옆 글자, nums: 자리마다 몇 층인지(힌트)
-let blockPaintId = 0;
-// 기본은 원목. 층별 색은 개수 세기 힌트와 선택 카드에만 사용한다.
-function isoSVG(h, lab = false, nums = false, card = false) {
-  const showCounts = !lab && !!nums;
-  const layered = showCounts || card;
-  const n=h.length,a=.8660254,U='wood'+(++blockPaintId)+'_', w=a*n, P=(x,y,z)=>[(x-y)*a,(x+y)*.5-z]
-  const palettes=[
-  ['#fff1b3','#ffd37e','#ffcb74','#ea9846','#d68b3f','#b8652d','#945427'],
-  ['#99e2ea','#58c4d6','#56bed0','#2294b0','#298fa9','#206580','#16596e'],
-  ['#ffbba2','#ff916c','#ff9468','#e25c40','#df6a49','#b84436','#922f24'],
-  ['#cab9fb','#b194f5','#b196eb','#875cc9','#885fc7','#634298','#50307e']]
-  const used=[];let defs='',o='',marks='',top=0
-  function grad(k,c,d){defs+='<linearGradient id="'+U+k+'" x2="25%" y2="100%"><stop stop-color="'+c+'"/><stop offset="1" stop-color="'+d+'"/></linearGradient>';return 'url(#'+U+k+')'}
-  const paints=palettes.map((p,i)=>i && !layered ? null : [0,2,4].map(j=>grad('b'+i+j,p[j],p[j+1])))
-  const floor=grad('floor','#ebc297','#ffebc9'),rim=grad('rim','#ffe4aa','#e3a361')
-  function surface(axis,pos,size,fill,stroke,sw,rx,detail=''){
-    const M=['.8660254 .5 -.8660254 .5','.8660254 .5 0 1','.8660254 -.5 0 1'][axis]
-    return `<g transform="matrix(${M} ${pos.join(' ')})"><rect width="${size}" height="${axis ? .245 : size}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>${detail}</g>`
+function isoSVG(h, lab, nums) {
+  const s = h.length, m = Math.max(...h.flat()), a = .866, P = (x, y, z) => [(x - y) * a, (x + y) * .5 - z], pts = ps => ps.map(p => P(...p).map(v => v.toFixed(3)).join()).join(' '), pg = (ps, f) => `<polygon points="${pts(ps)}" fill="${f}" stroke="#7A4A1E" stroke-width=".045" stroke-linejoin="round"/>`;
+  let o = '';
+  for (let y = 0; y < s; y++) for (let x = 0; x < s; x++) o += `<polygon points="${pts([[x, y, 0], [x + 1, y, 0], [x + 1, y + 1, 0], [x, y + 1, 0]])}" fill="#F3E3C8" stroke="#DCC39C" stroke-width=".03"/>`;
+  for (let y = 0; y < s; y++) for (let x = 0; x < s; x++) {
+    for (let z = 0; z < h[y][x]; z++) o += pg([[x, y + 1, z], [x + 1, y + 1, z], [x + 1, y + 1, z + 1], [x, y + 1, z + 1]], '#E39A4F') + pg([[x + 1, y, z], [x + 1, y + 1, z], [x + 1, y + 1, z + 1], [x + 1, y, z + 1]], '#C57A35') + pg([[x, y, z + 1], [x + 1, y, z + 1], [x + 1, y + 1, z + 1], [x, y + 1, z + 1]], '#FFD08A');
+    if (nums && h[y][x]) { const [X, Y] = P(x + .5, y + .5, h[y][x]); o += `<text x="${X}" y="${Y + .2}" font-size=".56" font-weight="900" text-anchor="middle" fill="#A84D14">${h[y][x]}</text>`; }
   }
-  const wide=n+.22
-  o+=surface(1,P(-.11,n+.11,0),wide,'#d39657','#ad703a',.025,.05)
-  o+=surface(2,P(n+.11,n+.11,0),wide,'#b7773e','#99572d',.025,.05)
-  o+=surface(0,P(-.11,-.11,0),wide,rim,'#b98043',.025,.095)
-  for(let y=0;y<n;y++)for(let x=0;x<n;x++)o+=surface(0,P(x+.027,y+.027,0),.946,floor,'#c4935a',.024,.07,'<path d="M.05 .86H.84Q.88 .86 .88 .8V.09" stroke="#fff7df" stroke-width=".028" fill="none"/>')
-  function face(kind,x,y,z,i){
-    const p=palettes[i],v=P(x,y,z),M=['.8660254 .5 -.8660254 .5','.8660254 .5 0 1','.8660254 -.5 0 1'][kind]
-    return `<g transform="matrix(${M} ${v.join(' ')})"><rect x=".004" y=".004" width=".992" height=".992" rx=".064" fill="${paints[i][kind]}" stroke="${p[6]}" stroke-width=".026"/><path d="M.048 .87V.13Q.048 .05 .125 .05H.87" fill="none" stroke="white" stroke-opacity="${kind===2 ? .22 : .57}" stroke-width=".039" stroke-linecap="round"/><path d="M.105 .954H.88Q.95 .954 .95 .89V.135" fill="none" stroke="${p[6]}" stroke-opacity=".31" stroke-width=".045"/>${i?'':'<path d="M.13 .32Q.29 .28 .52 .33T.9 .32 M.1 .69Q.37 .64 .6 .68T.91 .66 M.18 .75Q.43 .72 .58 .75" fill="none" stroke="#8e490c" opacity=".125" stroke-width=".016"/>'}</g>`
-  }
-  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
-    const H=h[y][x];top=Math.min(top,(x+y)*.5-H)
-    for(let z=1;z<=H;z++){
-      const i=layered ? [1,0,2,3][z-1] : 0
-      if((h[y+1]?.[x]||0)<z)o+=face(1,x,y+1,z,i)
-      if((h[y][x+1]||0)<z)o+=face(2,x+1,y+1,z,i)
-      if(z===H)o+=face(0,x,y,z,i)
-    }
-    if(H && showCounts){
-      // 앞 기둥에 가린 숫자는 윗면의 보이는 쪽으로 옮긴다.
-      const [cx,Y]=P(x+.5,y+.5,H);
-      let X=cx+(h[y+1]?.[x]>H ? .26 : h[y][x+1]>H ? -.26 : 0);
-      if(used.some(([u,v])=>Math.hypot(u-X,v-Y)<.63))X=cx;
-      used.push([X,Y]);
-      marks+=`<g transform="translate(${X} ${Y})"><circle r=".265" fill="#fffdf5" stroke="#533420" stroke-width=".023"/><text y=".145" font-family="sans-serif" font-size=".415" font-weight="bold" text-anchor="middle" fill="#382314">${H}</text></g>`
-    }
-  }
-  if(lab)for(const j of [-1,1]){
-    let x=j*w*.65,y=n*.675+1.13
-    marks+=`<g transform="translate(${x} ${y})"><text y=".13" x="${.28*j}" text-anchor="middle" font-size=".4" font-weight="bold" fill="#683515">${j<0?'앞':'옆'}</text><path transform="scale(${-j} 1)" d="M.05 .09L.51 -.18 M.24 -.245L.51 -.18L.43 .09" fill="none" stroke="#9e511b" stroke-width=".073" stroke-linecap="round" stroke-linejoin="round"/></g>`
-  }
-  const half=w+.28, bottom=Math.max(n+.48,lab?n*.675+1.45:0)
-  return svgV(-half,top-.14,2*half,bottom-top+.14,'<defs>'+defs+'</defs>'+o+marks)
+  const t = (x, w) => `<text x="${x}" y="${s * .81 + .7}" font-size=".5" font-weight="900" text-anchor="middle" fill="#A84D14">${w}</text>`, vw = 2 * s * a + (lab ? .8 : .2);
+  if (lab) o += t(-s * a * .66, '앞 ↗') + t(s * a * .66, '↖ 옆');
+  return svgV(-vw / 2, -m - .1, vw, s + m + .2, o);
 }
 const gridSVG = v => svgV(0, 0, v[0].length, v.length, v.map((r, y) => r.map((q, x) => `<rect x="${x + .05}" y="${y + .05}" width=".9" height=".9" rx=".12" fill="${q ? '#E0702A' : '#F1E6D4'}"/>`).join('')).join(''));
 // 과일 그림 (24×24 자리)
@@ -2876,7 +2745,7 @@ const meAt = (x, y, s) => bodyAt(cur().animal, P.album.outfit + 1, x, y, s);
 const WEAR_BG = { 1: '#FFF3D6', 3: '#DDEFFB', 5: '#FBE0EA' };
 const wearPic = (f, o) => `<rect x="-.08" y="-.13" width="1.160" height="1.270" rx=".12" fill="${WEAR_BG[o]}"/>` + bodyAt(f, o, 0, 0, 1.160);
 // 선물 상자: 리본과 뚜껑 아래 창에 얼굴이 다 보이게
-Object.entries({ tiger: '#F5B700', rabbit: '#F27AA8', frog: '#4CAF50', penguin: '#3F8FE0', pig: '#E8483F' }).forEach(([f, c]) => { FRUIT[f] = `<path d="M12 5C9.500-.6 4 1.400 6.200 4.200 7.400 5.400 10 5.200 12 5c2 .2 4.600.4 5.800-.8C20 1.400 14.500-.6 12 5z" fill="#fff" stroke="${c}" stroke-width="1.500" stroke-linejoin="round"/><rect x="1.500" y="7" width="21" height="16.600" rx="1.800" fill="${c}" stroke="#5B3A1E" stroke-width=".7"/><rect x="2.900" y="9" width="18.200" height="13.500" rx="1.400" fill="#FFF9EA"/><image href="friends/head-${f}.webp" x="3.500" y="9.400" width="17" height="12.700"/><rect x=".5" y="4.800" width="23" height="3.500" rx="1.100" fill="${c}" stroke="#5B3A1E" stroke-width=".7"/><rect x="10.200" y="5.150" width="3.600" height="2.800" fill="#fff" opacity=".85"/><path d="M2 8.7H22" stroke="#67391a" opacity=".25"/><path d="M2 5.7H9 M15 5.7H22" stroke="white" stroke-width=".7" opacity=".55"/>`; });
+Object.entries({ tiger: '#F5B700', rabbit: '#F27AA8', frog: '#4CAF50', penguin: '#3F8FE0', pig: '#E8483F' }).forEach(([f, c]) => { FRUIT[f] = `<path d="M12 5C9.500-.6 4 1.400 6.200 4.200 7.400 5.400 10 5.200 12 5c2 .2 4.600.4 5.800-.8C20 1.400 14.500-.6 12 5z" fill="#fff" stroke="${c}" stroke-width="1.500" stroke-linejoin="round"/><rect x="1.500" y="7" width="21" height="16.600" rx="1.800" fill="${c}" stroke="#5B3A1E" stroke-width=".7"/><rect x="2.900" y="9" width="18.200" height="13.500" rx="1.400" fill="#FFF9EA"/><image href="friends/head-${f}.webp" x="3.500" y="9.400" width="17" height="12.700"/><rect x=".5" y="4.800" width="23" height="3.500" rx="1.100" fill="${c}" stroke="#5B3A1E" stroke-width=".7"/><rect x="10.200" y="5.150" width="3.600" height="2.800" fill="#fff" opacity=".85"/>`; });
 // 예전에 하던 저울 문제의 과일도 선물 상자로 보여 줘요
 const OLD_F = { apple: 'tiger', pear: 'frog', grape: 'penguin', melon: 'pig', berry: 'rabbit' }, gf = k => OLD_F[k] || k;
 const fr = (k, x, y, s) => `<g transform="translate(${x} ${y}) scale(${s / 24})">${FRUIT[k]}</g>`;
@@ -2888,20 +2757,13 @@ const GLOW = '#FFD54A', glow = (x, y, w = 1, h = 1) => `<rect class="gglow" x="$
 // 같은 줄이나 묶음에 두 번 나온 그림은 분홍 바탕으로
 const sudoClash = (z, b, i) => b[i] && !sudoCan(b.map((v, k) => (k === i ? 0 : v)), i, z).includes(b[i]);
 function sudoSVG(z, st) {
-  const {n,bw,bh}=z,b=st.b;
-  let o=`<rect x="-.22" y="-.19" width="${n+.44}" height="${n+.44}" rx=".3" fill="#a76932"/><rect x="-.22" y="-.23" width="${n+.44}" height="${n+.44}" rx=".3" fill="#edba7e"/><rect x="-.09" y="-.09" width="${n+.18}" height="${n+.18}" rx=".15" fill="#ffda9e"/><rect width="${n}" height="${n}" fill="#dbccb9"/>`;
-  b.forEach((v,i)=>{
-    const x=i%n,y=Math.floor(i/n),own=!z.b[i],sel=own&&i===st.sel,k=(Math.floor(x/bw)+Math.floor(y/bh))%2;
-    const bg=sudoClash(z,b,i)?'#ffb9c0':sel?'#ffecab':k?'#e0f2ec':'#fffbee';
-    const mark=!v ? `<circle cx=".5" cy=".5" r=".054" fill="${sel?'#a16a09':'#b9ad98'}"/>`
-      : n===9 ? `<text x=".5" y=".71" text-anchor="middle" font-size=".61" font-weight="800" fill="${own?'#2466c7':'#453932'}">${v}</text>`
-      : `<g transform="translate(.06 .04) scale(.88)">${goneFriend(SUDO_IC[v-1])}</g>`+(own?'<rect x=".3" y=".93" width=".4" height=".045" rx=".02" fill="#2466c7"/>':'');
-    const tile=`<g transform="translate(${x} ${y})"><rect width="1" height="1" fill="transparent"/><rect x=".03" y=".03" width=".94" height=".94" rx=".09" fill="${bg}" ${sel?'stroke="#f4ac24" stroke-width=".065"':''}/>${mark}</g>`;
-    o+=n===2?tile:cell(i,tile);
-  });
-  for(let i=bw;i<n;i+=bw)o+=`<path d="M${i} 0V${n}" stroke="#a3734d" stroke-width=".068"/>`;
-  for(let i=bh;i<n;i+=bh)o+=`<path d="M0 ${i}H${n}" stroke="#a3734d" stroke-width=".068"/>`;
-  return svgV(-.23,-.24,n+.46,n+.5,o);
+  const n = z.n, b = st.b; let o = `<rect width="${n}" height="${n}" rx=".16" fill="#8B5A2B"/>`;
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const i = y * n + x, k = (Math.floor(x / z.bw) + Math.floor(y / z.bh)) % 2, own = !z.b[i];
+    o += `<g data-act="g-cell" data-i="${i}"><rect x="${x + .03}" y="${y + .03}" width=".94" height=".94" rx=".1" fill="${sudoClash(z, b, i) ? '#FFB9C0' : i === st.sel && own ? GLOW : k ? '#FFE3AE' : '#FFFFFF'}"/>${own && !b[i] ? `<rect x="${x + .16}" y="${y + .16}" width=".68" height=".68" rx=".1" fill="none" stroke="#C9A878" stroke-width=".04" stroke-dasharray=".1 .08"/>` : ''}${!b[i] ? '' : n === 9 ? `<text x="${x + .5}" y="${y + .73}" text-anchor="middle" font-size=".64" font-weight="800" fill="${own ? '#1F5FBF' : '#3A2A1E'}">${b[i]}</text>` : icoAt(SUDO_IC[b[i] - 1], x + .07, y + .07, .86)}</g>`;
+  }
+  for (let i = z.bw; i < n; i += z.bw) o += `<path d="M${i} 0V${n}" stroke="#5B3A1E" stroke-width=".08"/>`; for (let i = z.bh; i < n; i += z.bh) o += `<path d="M0 ${i}H${n}" stroke="#5B3A1E" stroke-width=".08"/>`;
+  return svgV(0, 0, n, n, o);
 }
 const CARC = ['#E8483F', '#3FA7D6', '#6BBF59', '#F5B700', '#9A6CD6', '#2FB5A3', '#F08A5D', '#5C7CFA', '#E86FA6', '#8A9A5B', '#C98A4B', '#6B8FA3'];
 function carsSVG(z, cars, hint) {
@@ -2934,198 +2796,58 @@ function pathSVG(z, done, hint) {
   const X = z.cells.map(c => xy(c)[0]), Y = z.cells.map(c => xy(c)[1]), x = Math.min(...X), y = Math.min(...Y);
   return svgV(x, y, Math.max(...X) - x + 1, Math.max(...Y) - y + 1, o);
 }
-let scalePaintID=0;
-function scaleSVG(s){
-const id='balance'+(++scalePaintID)+'_',d=s.t*16,l=s.l,r=s.r;
-let defs='<defs>';
-for(let [key,a,b,c] of [['gold','#ba7525','#ffe090','#b66d24'],['wood','#9a552a','#e29e58','#90502b'],['iron','#35435a','#667991','#36455f']])defs+=`<linearGradient id="${id}${key}"><stop stop-color="${a}"/><stop offset=".42" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`
-defs+='</defs>';
-let o=`<g stroke-linejoin="round"><ellipse cx="167" cy="193" rx="72" ry="6" fill="#f0e2cf"/><path d="M144 180Q157 161 158 105H176Q177 161 190 180Z" fill="url(#${id}wood)" stroke="#874928" stroke-width="2"/><rect x="114" y="175" width="106" height="17" rx="7" fill="url(#${id}wood)" stroke="#874928" stroke-width="2"/><path d="M125 179H209" stroke="#ffce89" stroke-width="3" stroke-linecap="round"/><path d="M62 ${111+d}L272 ${111-d}" stroke="#704021" stroke-width="12" stroke-linecap="round"/><path d="M62 ${109+d}L272 ${109-d}" stroke="#d79248" stroke-width="5" stroke-linecap="round"/><circle cx="167" cy="111" r="16" fill="url(#${id}gold)" stroke="#754622" stroke-width="3"/><circle cx="167" cy="111" r="6" fill="#744121"/>`
-for(let [k,X,Y] of [[l,62,101+d],[r,272,101-d]]){
-o+=`<g transform="translate(${X} ${Y})"><path d="M-50 0Q-44 20 0 20T50 0Z" fill="url(#${id}gold)" stroke="#9d621c" stroke-width="2"/><rect x="-53" y="-3" width="106" height="7" rx="3.5" fill="#ffd677" stroke="#a46620" stroke-width="2"/>`+(k[0][0]==='#'?'<rect x="-14" y="-56" width="28" height="20" rx="6" fill="none" stroke="#43526a" stroke-width="7"/><path d="M-24 -44H24L32 -4H-32Z" fill="url(#${id}iron)" stroke="#36445d" stroke-width="2"/><text y="-14" font-size="28" text-anchor="middle" font-weight="bold" fill="white">'+k[0].slice(1)+'</text>':k.map((v,i)=>{
- const cols=Math.min(2,k.length),size=k.length===1?71:k.length===2?50:44;
- const row=Math.floor(i/cols),n=Math.min(cols,k.length-row*cols);
- return fr(gf(v),(i%cols-n/2)*size,-4-(row+1)*size,size);
-}).join(''))+'</g>'}
-return svgV(0,0,334,203,defs+o+'</g>');
+function scaleSVG(s) {
+  const pan = (it, x) => { const n = it.length, u = n > 3 ? 17 : n > 2 ? 22 : n > 1 ? 30 : 37; return `<path d="M${x - 30} 0h60c-2 10-12 13-30 13s-28-3-30-13z" fill="#C8935A"/>` + it.map((k, i) => k[0] === '#' ? `<path d="M${x - 13} 1L${x - 17} -22h34L${x + 13} 1z" fill="#4B5B7A"/><path d="M${x - 6} -22v-5h12v5" fill="none" stroke="#4B5B7A" stroke-width="4"/><text x="${x}" y="-4" text-anchor="middle" font-size="17" font-weight="900" fill="#fff">${k.slice(1)}</text>` : fr(gf(k), x - n * u / 2 + i * u, -u + 1.500, u)).join(''); }, d = s.t * 8;
+  return svgV(0, 0, 164, 96, `<path d="M82 46v40" stroke="#8B5A2B" stroke-width="5"/><path d="M58 90h48" stroke="#8B5A2B" stroke-width="7" stroke-linecap="round"/><path d="M36 ${46 + d}L128 ${46 - d}" stroke="#5B3A1E" stroke-width="5" stroke-linecap="round"/><circle cx="82" cy="46" r="5" fill="#FFD54A" stroke="#5B3A1E" stroke-width="2"/><g transform="translate(0 ${42 + d})">${pan(s.l, 34)}</g><g transform="translate(0 ${42 - d})">${pan(s.r, 130)}</g>`);
 }
-const MC = ['#FFF7E3', '#f66498', '#5985f9', '#36bb8c'];
+const MC = ['#FFF7E3', '#E86FA6', '#5C7CFA', '#4CAF50'];
 // 처음부터 칠해져 있는 쪽 (아이가 칠하지 않는 쪽)
 const mirGiven = (z, i) => (z.ax === 'h' || i % z.W < z.W / 2) && (z.ax === 'v' || Math.floor(i / z.W) < z.H / 2);
-function mirSource(z,i){
- const x=i%z.W,y=Math.floor(i/z.W)
- return (z.ax==='v'?y:Math.min(y,z.H-1-y))*z.W+(z.ax==='h'?x:Math.min(x,z.W-1-x))
+function mirSVG(z, a, bad) {
+  let o = z.given.map((v, i) => { const x = i % z.W, y = Math.floor(i / z.W), c = a[i] || v; return `<rect data-act="g-cell" data-i="${i}" x="${x + .04}" y="${y + .04}" width=".92" height=".92" rx=".12" fill="${c ? MC[c] : mirGiven(z, i) ? '#EADFC8' : MC[0]}"/>${bad === i ? glow(x, y) : ''}`; }).join('');
+  const ln = d => `<path d="${d}" stroke="#fff" stroke-width=".16" stroke-linecap="round"/><path d="${d}" stroke="#E0502A" stroke-width=".1" stroke-dasharray=".28 .18" stroke-linecap="round"/>`;
+  if (z.ax !== 'h') o += ln(`M${z.W / 2} -.1V${z.H + .1}`); if (z.ax !== 'v') o += ln(`M-.1 ${z.H / 2}H${z.W + .1}`);
+  return svgV(-.2, -.2, z.W + .4, z.H + .4, o);
 }
-let mirrorPaintID=0
-function mirSVG(z,a,bad,interactive=false){
- const {W,H,ax}=z,id='mc'+(++mirrorPaintID)+'_'
- const r=(x,y,w,h,d,f,more='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${d}" fill="${f}" ${more}/>`
- let defs='',o=''
- const grad=(k,...c)=>{defs+='<linearGradient id="'+id+k+'" x2="0%" y2="100%">'+c.map((color,i)=>'<stop offset="'+i/(c.length-1)+'" stop-color="'+color+'"/>').join('')+'</linearGradient>';return 'url(#'+id+k+')'}
- const frame=grad('frame','#ffe2a7','#efb86e','#d8954c')
- const dull=grad('dull','#d6a976','#f4d7aa'),empty=grad('empty','#ffe9c3','#fffbec','#fff6e1')
- const tiles=[null,grad('pink','#ff9aba',MC[1],'#e84b7f'),grad('blue','#92b6ff',MC[2],'#4166e1'),grad('jade','#76dab0',MC[3],'#20a278')]
- const side=['','#b42e60','#2c48aa','#127656']
- o+=r(-.22,-.18,W+.44,H+.44,.32,'#ad6933')+r(-.22,-.24,W+.44,H+.44,.32,frame,'stroke="#d19a56" stroke-width=".027"')
- o+=r(-.15,-.17,W+.3,H+.29,.26,'none','stroke="white" stroke-opacity=".42" stroke-width=".03"')
- // 좌우는 각 행 묶음 안에서 접고, 두 번 접을 때에는 아래 묶음을 다시 위로 접는다.
- const parts=['','','','']
- const mate=bad==null ? null : mirSource(z,bad)
- z.given.forEach((v,i)=>{
-  const x=i%W,y=Math.floor(i/W),c=a[i]||v,fixed=mirGiven(z,i)
-  let cell=''
-  if(c){
-    cell+=r(.046,.077,.908,.9,.17,side[c])+r(.046,.024,.908,.886,.17,tiles[c])
-    cell+='<path d="M.123 .315 V.233 Q.123 .103 .275 .103 H.61" fill="none" stroke="white" stroke-opacity=".65" stroke-width=".048" stroke-linecap="round"/><circle cx=".718" cy=".104" r=".028" fill="#fff" opacity=".73"/><path d="M.2 .838 Q.5 .888 .8 .838" fill="none" stroke="#fff" stroke-width=".025" opacity=".25"/>'
-  }else{
-    cell+=r(.044,.05,.912,.92,.14,'#b77b3c')+r(.044,.087,.912,.885,.14,fixed?dull:empty)
-    if(!fixed)cell+='<circle cx=".5" cy=".52" r=".045" fill="#e3bd83"/>'
-  }
-  if(i===bad||i===mate)cell+=r(.063,.061,.874,.877,.14,'none','stroke="#fff" stroke-width=".13"')+r(.063,.061,.874,.877,.14,'none','stroke="#462659" stroke-width=".078"')
-  const part=(ax!=='v' && y>=H/2 ? 2 : 0)+(ax!=='h' && x>=W/2 ? 1 : 0)
-  const hit=interactive ? ` data-act="g-cell" data-i="${i}"` : ""
-  parts[part]+=`<g transform="translate(${x} ${y})"${hit}>${cell}${interactive ? '<rect width="1" height="1" fill="transparent"/>' : ""}</g>`
- })
- const row=i=>parts[i]+(ax==='h'?'':'<g class="mir-right">'+parts[i+1]+'</g>')
- o+='<g class="'+(ax==='q'?'mir-double':'mir-single')+'">'+row(0)+(ax==='v'?'':'<g class="mir-bottom">'+row(2)+'</g>')+'</g>'
- const line=(len,X,Y,angle)=>`<g transform="translate(${X} ${Y}) rotate(${angle})" pointer-events="none"><path d="M0 -.13 V${len+.13}" stroke="#fffaf1" stroke-width=".158"/><path d="M0 0V${len}" stroke="#ed541d" stroke-width=".084" stroke-linecap="round" stroke-dasharray=".21 .12333"/>${[-.125,len+.125].map(y=>'<circle cy="'+y+'" r=".118" fill="#ed541d" stroke="#fffaf1" stroke-width=".05"/>').join('')}</g>`
- if(ax!=='h')o+=line(H,W/2,0,0)
- if(ax!=='v')o+=line(W,0,H/2,-90)
- if(ax==='q')o+='<circle cx="'+W/2+'" cy="'+H/2+'" r=".103" stroke="white" stroke-width=".035" fill="#e75018" pointer-events="none"/>'
- return svgV(-.29,-.305,W+.58,H+.61,'<defs>'+defs+'</defs>'+o)
-}
-function nonoSVG(z, a, bad, won=false) {
+function nonoSVG(z, a, bad) {
   const rw = .52, L = Math.max(...z.rows.map(r => r.length)) * rw + .12, T = Math.max(...z.cols.map(r => r.length)) * .62 + .1, on = i => +(a[i] === 1);
   const tx = (x, y, v, ok) => `<text x="${x}" y="${y}" font-size=".56" font-weight="900" text-anchor="middle" fill="${ok ? '#FFE08A' : '#fff'}" opacity="${ok ? .6 : 1}">${v}</text>`; let o = '';
   z.rows.forEach((r, y) => { const ok = runs(range(z.w, x => on(y * z.w + x))).join() === r.join(); r.forEach((v, i) => { o += tx(-(r.length - i) * rw + .2, y + .7, v, ok); }); });
   z.cols.forEach((r, x) => { const ok = runs(range(z.h, y => on(y * z.w + x))).join() === r.join(); r.forEach((v, i) => { o += tx(x + .5, -(r.length - i) * .62 + .5, v, ok); }); });
-  const palette=['#4866bc','#357dc4','#218e99','#31a47e','#e28a36','#d45b6c'];
-  o+=`<rect width="${z.w}" height="${z.h}" rx=".1" fill="#d8bb91"/>`;
-  for(let y=0;y<z.h;y++)for(let x=0;x<z.w;x++){
-    const i=y*z.w+x,filled=on(i),color=won?palette[Math.round(5*(x+2*y)/(z.w+2*z.h-3))]:'#395087';
-    o+=cell(i,`<g transform="translate(${x} ${y})"><rect width="1" height="1" fill="transparent"/>
-      <rect x=".035" y=".045" width=".93" height=".93" rx=".125" fill="${filled?'#283654':'#b28c60'}"/>
-      <rect x=".035" y=".025" width=".93" height=".87" rx=".125" fill="${filled?color:'#fff9e9'}"/>
-      ${filled?'<path d="M.15 .26Q.15 .14 .26 .14H.71" fill="none" stroke="white" opacity=".4" stroke-width=".06" stroke-linecap="round"/>':a[i]===0&&!won?'<path d="M.33 .29l.34 .34m0-.34l-.34 .34" stroke="#957659" stroke-width=".085" stroke-linecap="round"/>':''}
-      ${bad===i&&!won?glow(0,0):''}</g>`);
-  }
+  for (let y = 0; y < z.h; y++) for (let x = 0; x < z.w; x++) { const i = y * z.w + x, v = a[i]; o += `<g data-act="g-cell" data-i="${i}"><rect x="${x + .04}" y="${y + .04}" width=".92" height=".92" rx=".12" fill="${v === 1 ? '#3E2814' : '#FFF7E3'}"/>${v === 0 ? `<path d="M${x + .34} ${y + .34}l.32 .32m0-.32l-.32 .32" stroke="#B79F7A" stroke-width=".1" stroke-linecap="round"/>` : ''}${bad === i ? glow(x, y) : ''}</g>`; }
   if (z.w > 9) for (let k = z.w === 12 ? 4 : 5, i = k; i < z.w; i += k) o += `<path d="M${i} 0V${z.h}M0 ${i}H${z.w}" stroke="#FFD54A" stroke-width=".07" pointer-events="none"/>`;
   return svgV(-L, -T, z.w + L, z.h + T, o);
 }
-// 보기 전체가 한 칸의 크기를 공유하도록 같은 정사각형 좌표계를 사용한다.
-function sameLayer(cs, color, d) {
-  const [w, h] = sizeOf(cs);
-  return `<g transform="translate(${(d-w)/2} ${(d-h-.07)/2})">${pieceCArt(cs, color)}</g>`;
-}
-function sameOption(cs, span) {
-  const d = span + .25;
-  return svgV(0, 0, d, d, sameLayer(cs, '#459FE7', d));
-}
-function sameTarget(z, solved) {
-  const d = Math.max(...sizeOf(z.t)) + .25;
-  const orange = sameLayer(z.t, '#F68A39', d);
-  if (!solved) return svgV(0, 0, d, d, orange);
-  // 뒤집기 없이 최단 방향으로 돌린다. 대칭인 조각은 불필요한 회전을 생략한다.
-  const answer = z.opts[z.ans], target = sigOf(answer);
-  const turns = [0, 1, 3, 2].find(r => sigOf(turnCells(z.t, r, 0)) === target);
-  const angle = turns === 3 ? -90 : (turns || 0) * 90;
-  const blue = sameLayer(answer, '#459FE7', d);
-  return svgV(0, 0, d, d,
-    `<g class="same-start" style="--angle:${angle}deg">${orange}</g>` +
-    `<g class="same-end" style="--angle:${-angle}deg">${blue}</g>`,
-    angle ? '' : ' class="same-still"');
-}
-function sameBody(z, st) {
-  const span = Math.max(...z.opts.flatMap(sizeOf));
-  return gPaper(gDots() + sameTarget(z, st.ok === z.ans)) +
-    gOpts(z.opts.map(cs => sameOption(cs, span)), 'shp n' + z.opts.length, i => `${i + 1}번 모양`);
-}
+const shpSVG = (cs, c) => { const [w, h] = sizeOf(cs); return svgV(-.05, -.05, w + .1, h + .17, cellArt(cs, c)); };
 
 /* --- 기억 놀이, 비밀 색, 세 장 찾기, 폴짝, 미끄럼 길 --- */
 const SHC = ['#E8483F', '#3F8FE0', '#4CAF50'];
 const shapeAt = (s, x, y, c, r) => s === 0 ? `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>` : s === 1 ? `<rect x="${x - r * .9}" y="${y - r * .9}" width="${r * 1.8}" height="${r * 1.8}" rx="${r * .2}" fill="${c}"/>` : `<path d="M${x} ${y - r}l${r * 1.1} ${r * 1.9}h${-r * 2.2}z" fill="${c}" stroke="${c}" stroke-width="${r * .2}" stroke-linejoin="round"/>`;
 const cell = (i, s) => `<g data-act="g-cell" data-i="${i}">${s}</g>`;
-let memoPaintID = 0;
-function memoSVG(z, st, interactive = true) {
-  const id = 'memoRose' + (++memoPaintID) + '_';
-  const defs = `<defs><linearGradient id="${id}g" x2="0" y2="1"><stop stop-color="#f2afbd"/><stop offset="1" stop-color="#d97e99"/></linearGradient><pattern id="${id}p" patternUnits="userSpaceOnUse" width="28" height="28" x="8" y="3"><path d="M0 14L14 0 28 14 14 28Z" fill="none" stroke="#fff2c5" stroke-width=".85"/><path fill="#fff8d9" d="M14 9Q15 13 19 14Q15 15 14 19Q13 15 9 14Q13 13 14 9"/></pattern><g id="${id}back">
-<rect x="1" y="3" width="98" height="117" rx="14" fill="#ad7246"/>
-<rect x="1" width="98" height="117" rx="14" fill="#fffbe9"/>
-<rect x="4" y="3" width="92" height="111" rx="11" fill="url(#${id}g)"/>
-<rect x="8" y="7" width="84" height="103" rx="8" fill="url(#${id}p)" opacity=".27"/>
-<rect x="8" y="7" width="84" height="103" rx="8" fill="none" stroke="#ffe297" stroke-width="1.6"/>
-<circle cx="50" cy="60" r="28" fill="#ba5877" opacity=".6"/><circle cx="50" cy="58" r="27" fill="#fff8e4" stroke="#ffd576" stroke-width="2.6"/>
-<g fill="#c44376"><ellipse cx="36" cy="55" rx="3.9" ry="5.6" transform="rotate(-28 36 55)"/><ellipse cx="44.8" cy="48" rx="4.2" ry="6" transform="rotate(-10 45 48)"/><ellipse cx="55.2" cy="48" rx="4.2" ry="6" transform="rotate(10 55 48)"/><ellipse cx="64" cy="55" rx="3.9" ry="5.6" transform="rotate(28 64 55)"/><path d="M50 56C44 56 41 62 38 66C35 73 41 76 46 74Q50 72 54 74C59 76 65 73 62 66C59 62 56 56 50 56"/></g></g></defs>`;
-  return svgV(0, 0, z.w, z.cards.length / z.w * 1.2, defs + z.cards.map((k, i) => {
-    const x = i % z.w, y = Math.floor(i / z.w) * 1.2, done = st.done.includes(k), up = done || st.open.includes(i);
-    const face = up
-      ? `<rect x="3" y="3" width="94" height="113" rx="12" fill="#fffdf4" stroke="${done ? '#239b75' : '#ffae0c'}" stroke-width="5"/>${icoAt(k, 12, 21, 76)}`
-        + (done ? '<circle cx="85" cy="15" r="12" fill="#168562" stroke="white" stroke-width="2"/><path d="M79 15l4 4 8-9" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' : '')
-      : `<use href="#${id}back"/>` + ((st.tip || []).includes(i) ? '<rect class="gglow" x="4" y="4" width="92" height="112" rx="14" fill="none" stroke="#ffb300" stroke-width="8"/>' : '');
-    const card = `<g transform="translate(${x+.03} ${y+.036}) scale(.0094)">${face}</g>`;
-    return interactive ? cell(i, card) : card;
+function memoSVG(z, st) {
+  return svgV(0, 0, z.w, z.cards.length / z.w * 1.2, z.cards.map((k, i) => {
+    const x = i % z.w + .05, y = Math.floor(i / z.w) * 1.2 + .05, done = st.done.includes(k), up = done || st.open.includes(i);
+    return cell(i, (up ? `<rect x="${x}" y="${y}" width=".9" height="1.1" rx=".14" fill="${done ? '#E5F6E2' : '#fff'}" stroke="${done ? '#4CAF50' : GLOW}" stroke-width=".06"/>${icoAt(k, x + .09, y + .19, .72)}`
+      : `<rect x="${x}" y="${y}" width=".9" height="1.1" rx=".14" fill="#E0702A"/><rect x="${x + .07}" y="${y + .07}" width=".76" height=".96" rx=".1" fill="none" stroke="#FFD9B8" stroke-width=".04"/><circle cx="${x + .45}" cy="${y + .55}" r=".17" fill="${GLOW}"/>`) + ((st.tip || []).includes(i) && !up ? `<rect class="gglow" x="${x}" y="${y}" width=".9" height="1.1" rx=".14" fill="none" stroke="#FFB300" stroke-width=".1"/>` : ''));
   }).join(''));
 }
-let simonPaintID=0;
-function simonPad(i,on,id){
-let [p,q,r,h]=[['#acd8ff','#689de2','#3965ab','#258bff'],['#ffdf88','#efb748','#b27428','#ffc019'],['#a6e6c8','#62bb96','#318167','#22cf88'],['#ffb9b0','#e98180','#b4515d','#ff5758']][i]
-const ink='#472f33',a=on?h:q
-const rect=(y,w,c,d=24)=>`<rect x="${(120-w)/2}" y="${y}" width="${w}" height="${w-5}" rx="${d}" fill="${c}"/>`
-let back=`<defs><linearGradient id="${id}" x2="0" y2="1"><stop stop-color="${on?'#fff6d8':p}"/><stop offset=".78" stop-color="${a}"/></linearGradient></defs>`
-let grad='url(#'+id+')'
-back+=(on?rect(3,118,ink,38)+rect(5.5,113,'#fff5be',36):'')+rect(14,102,r,32)+'<g transform="translate(0 '+(on?8:0)+')">'+rect(6,102,grad,32)+'<path d="M21 34Q25 16 45 16H64" stroke="white" stroke-width="6" fill="none" stroke-linecap="round" opacity=".66"/><circle cx="77" cy="16" r="3" fill="white" opacity=".65"/><path d="M29 91Q60 99 91 91" stroke="white" stroke-width="3" fill="none" opacity=".27"/><g fill="#ff9fae" opacity=".85"><ellipse cx="31" cy="64" rx="8" ry="4.6"/><ellipse cx="89" cy="64" rx="8" ry="4.6"/></g>'+(on?'<path d="M60 23v7M44 27l5 6M76 27l-5 6" stroke="#573634" stroke-width="3.4" stroke-linecap="round"/>':'<g fill="white"><circle cx="42" cy="50" r="2"/></g>')
-const happy=on
-let face=happy?'<path d="M31 51q9-16 18 0M71 51q9-16 18 0" fill="none" stroke-width="5" stroke-linecap="round"/><path d="M47 59H73Q72 77 60 77T47 59"/><path d="M52 70Q60 64 68 70Q60 80 52 70" fill="#ff998b" stroke="none"/>':'<ellipse cx="43" cy="52" rx="5" ry="7"/><ellipse cx="77" cy="52" rx="5" ry="7"/><path d="M51 64Q60 74 69 64" fill="none" stroke-width="4" stroke-linecap="round"/>'
-return back+`<g fill="${ink}" stroke="${ink}">${face}</g>`+((!on?'<g fill="white"><circle cx="42" cy="50" r="1.8"/><circle cx="76" cy="50" r="1.8"/></g>':'')+'</g>')
-}
-function simonSVG(on,interactive=true){
- const id='simonPad'+(++simonPaintID)+'_';
- return svgV(0,0,240,240,[0,1,2,3].map(i=>{
- const art=`<g transform="translate(${120*(i%2)} ${i>1?120:0})">${simonPad(i,i===on,id+i)}</g>`;
- return interactive?cell(i,art):art;
- }).join(''));
-}
+const PADC = ['#3F8FE0', '#F5B700', '#4CAF50', '#E8483F'];
+const simonSVG = on => svgV(0, 0, 2.1, 2.1, PADC.map((c, i) => { const x = i % 2 * 1.05 + .03, y = Math.floor(i / 2) * 1.05 + .03, lit = on === i; return cell(i, `<rect x="${x}" y="${y}" width=".99" height=".99" rx=".2" fill="${c}" ${lit ? 'stroke="#5B3A1E" stroke-width=".05"' : 'opacity=".55"'}/>${lit ? `<rect x="${x + .08}" y="${y + .08}" width=".83" height=".83" rx=".15" fill="#fff" opacity=".35"/>` : ''}<g transform="translate(${x} ${y})">${faceAt(0, 0)}</g>`); }).join(''));
 const BALLS = [['빨강', '#E8483F'], ['파랑', '#3F8FE0'], ['노랑', '#F5B700'], ['초록', '#4CAF50'], ['보라', '#8558C9'], ['갈색', '#7A4A1E'], ['분홍', '#F5A3C7'], ['회색', '#9AA5AE']];
-let codePaintID=0;
-const ballAt=(x,y,k,r=.36)=>{
- const id='marble'+(++codePaintID),c=k==null?'#90572d':BALLS[k][1];
- return `<g transform="translate(${x} ${y}) scale(${r})"><defs><radialGradient id="${id}" cx=".36" cy=".25" r=".78"><stop stop-color="white" stop-opacity=".53"/><stop offset=".48" stop-color="${c}"/><stop offset="1" stop-color="#241124" stop-opacity=".42"/></radialGradient></defs>
- <circle cy=".06" r="1.09" fill="#ffe8b5"/><circle cy="-.025" r="1.075" fill="#865026"/>
- ${k==null?'<circle cy=".12" r=".93" fill="#b67c44"/><circle cy=".24" r=".79" fill="#ce9254"/>':`<circle r="1" fill="${c}"/><circle r="1" fill="url(#${id})"/><ellipse cx="-.36" cy="-.49" rx=".29" ry=".145" fill="white" opacity=".8" transform="rotate(-35 -.36 -.49)"/>`}</g>`;
-};
+const ballAt = (x, y, k, r = .36) => k == null ? `<circle cx="${x}" cy="${y}" r="${r - .03}" fill="#FFF7E3" stroke="#B79F7A" stroke-width=".05" stroke-dasharray=".12 .09"/>` : `<circle cx="${x}" cy="${y}" r="${r}" fill="${BALLS[k][1]}"/><ellipse cx="${x - r * .28}" cy="${y - r * .42}" rx="${r * .33}" ry="${r * .2}" fill="#fff" opacity=".55"/>`;
 const ballSVG = k => `<svg width="44" height="44" viewBox="0 0 1 1" aria-hidden="true">${ballAt(.5, .5, k, .44)}</svg>`;
 // 맨 위는 숨은 색, 그 아래 지금까지 맞혀 본 줄(가장 가까운 5줄), 맨 아래는 지금 고르는 줄
 function codeSVG(z, st, won) {
   const n = z.n, W = n + .35 + n * .42, rows = st.rows.slice(won ? -6 : -5), H = Math.max(4.4, 2.5 + rows.length);
-  const marks=(g,y)=>{
-    const [a,b]=codeMark(z.ans,g);
-    return `<rect x="${n+.22}" y="${y-.28}" width="${n*.42+.04}" height=".56" rx=".25" fill="#fff4d8" stroke="#a26634" stroke-width=".035"/>`+range(n,i=>{
-      const x=n+.45+i*.42;
-      return `<circle cx="${x}" cy="${y}" r=".145" fill="${i<a?'#158357':'#fffdf4'}" stroke="${i<a?'#158357':i<a+b?'#d99300':'#bd9c79'}" stroke-width="${i>=a&&i<a+b ? .065:.026}"/>`+(i<a?`<path d="M${x-.08} ${y}l.06 .06 .11-.13" fill="none" stroke="white" stroke-width=".043" stroke-linecap="round"/>`:'');
-    }).join('');
-  };
+  const marks = (g, y) => { const [a, b] = codeMark(z.ans, g); return range(n, i => `<circle cx="${n + .45 + i * .42}" cy="${y}" r=".15" fill="${i < a ? '#4CAF50' : i < a + b ? '#F5B700' : '#fff'}" stroke="${i < a + b ? 'none' : '#B79F7A'}" stroke-width=".04"/>`).join(''); };
   let o = `<rect x="-.1" y=".03" width="${W}" height="1.04" rx=".25" fill="#5B3A1E"/>` + z.ans.map((k, i) => won || st.know.includes(i) ? ballAt(i + .5, .55, k) : `<circle cx="${i + .5}" cy=".55" r=".36" fill="#8B5A2B"/><text x="${i + .5}" y=".73" text-anchor="middle" font-size=".5" font-weight="900" fill="${GLOW}">?</text>`).join('');
   rows.forEach((g, r) => { o += g.map((k, i) => ballAt(i + .5, r + 1.7, k)).join('') + marks(g, r + 1.7); });
-  if (!won) { const y = rows.length + 1.25; o += `<rect x="-.1" y="${y}" width="${W}" height=".98" rx=".25" fill="#FFF1CC" stroke="#E0702A" stroke-width=".05"/>` + range(n, i => cell(i, `<rect x="${i}" y="${y}" width="1" height=".98" fill="transparent"/>`+ballAt(i + .5, y + .49, st.cur[i]))).join(''); }
+  if (!won) { const y = rows.length + 1.25; o += `<rect x="-.1" y="${y}" width="${W}" height=".98" rx=".25" fill="#FFF1CC" stroke="#E0702A" stroke-width=".05"/>` + range(n, i => cell(i, ballAt(i + .5, y + .49, st.cur[i]))).join(''); }
   return svgV(-.15, 0, W + .1, H, o);
 }
 function setSVG(z, st) {
-  const w=z.cards.length>9?4:3;
-  return svgV(0,0,w*123,Math.ceil(z.cards.length/w)*145,z.cards.map(([c,s,n,f],i)=>{
-    const on=st.sel.includes(i), ok=on&&st.ok, tip=!ok&&(st.tip||[]).includes(i);
-    const edge=ok?'#23895c':on?'#c74778':'#ad8054', bg=ok?'#e5f6e2':on?'#fff1f5':'#fff8e8';
-    const symbols=range(n+1,k=>{
-      const y=66+37*(k-n/2),r=z.lv===1?30:16;
-      return shapeAt(s,56,y,['#e45249','#397fd4','#299762'][c],r)+(f?shapeAt(s,56,y,f===1?'#fff':'#392c29',f===1?10:7):'');
-    }).join('');
-    return cell(i,`<g transform="translate(${i%w*123+5.5} ${Math.floor(i/w)*145+4})">
-      <rect y="5" width="112" height="131" rx="17" fill="${ok?'#176344':on?'#ae476b':'#ceaa7c'}"/>
-      <rect x="2" y="2" width="108" height="127" rx="15" fill="${bg}" stroke="${edge}" stroke-width="4"/>
-      ${symbols}
-      ${tip?'<rect class="gglow" x="4" y="4" width="104" height="123" rx="14" fill="none" stroke="#ffb300" stroke-width="6"/>':''}
-      ${on?`<circle cx="94" cy="18" r="12" fill="${edge}"/><path d="M88 18l4 4 8-9" stroke="white" fill="none" stroke-width="3" stroke-linecap="round"/>`:''}
-    </g>`);
-  }).join(''));
+  const w = z.cards.length > 9 ? 4 : 3;
+  return svgV(0, 0, w, Math.ceil(z.cards.length / w) * 1.2, z.cards.map(([c, s, n, f], i) => { const x = i % w, y = Math.floor(i / w) * 1.2, on = st.sel.includes(i), tip = (st.tip || []).includes(i); return cell(i, `<rect x="${x + .05}" y="${y + .05}" width=".9" height="1.1" rx=".13" fill="${st.ok && on ? '#E5F6E2' : on ? '#FFF1CC' : '#fff'}" stroke="${st.ok && on ? '#4CAF50' : on ? '#E0702A' : '#E3D2BA'}" stroke-width="${on ? .06 : .03}"/>${tip ? `<rect class="gglow" x="${x + .05}" y="${y + .05}" width=".9" height="1.1" rx=".13" fill="none" stroke="#FFB300" stroke-width=".08"/>` : ''}` + range(n + 1, k => shapeAt(s, x + .5, y + .6 + (k - n / 2) * .34, SHC[c], z.lv === 1 ? .24 : .13) + (f ? shapeAt(s, x + .5, y + .6 + (k - n / 2) * .34, f === 1 ? '#fff' : '#3A2A1E', f === 1 ? .08 : .06) : '')).join('')); }).join(''));
 }
 const toriAt = (x, y, on, o = 1) => (on ? `<circle cx="${x + .5}" cy="${y + .5}" r=".48" fill="#FFD54A"/>` : '') + bodyAt('rabbit', o, x, y, 1.080);
 function hopSVG(z, st) {
@@ -3152,16 +2874,7 @@ GONE_PIC.forEach(f => { PIC[f] = () => facePic(f); });
 const flowerAt = (x, y, r, on = true) => range(5, i => { const a = i * 1.2566 - 1.57; return `<circle cx="${x + Math.cos(a) * r * .58}" cy="${y + Math.sin(a) * r * .58}" r="${r * .42}" fill="${on ? '#F27AA8' : '#D8CFC2'}"/>`; }).join('') + `<circle cx="${x}" cy="${y}" r="${r * .36}" fill="${on ? '#FFD54A' : '#F3EDE2'}"/>`;
 const picAt = (k, x, y) => PIC[k] ? icoAt(k, x, y, 1) : icoAt(k, x + .1, y + .1, .8);
 const picSVG = k => svgV(0, 0, 1, 1, picAt(k, 0, 0));
-let gonePaintID=0;
-const goneFriend=k=>bodyAt(k,(P?.album?.outfit ?? 0)+1,0,0,1);
-function goneSVG(z,list,hole){
- const w=z.w,id='gone'+(++gonePaintID)+'_',missing=hole&&list.length<z.pics.length||hole&&list.includes(null);
- const defs=missing?`<defs><linearGradient id="${id}rose" x2="0" y2="1"><stop stop-color="#f2afbd"/><stop offset="1" stop-color="#d97e99"/></linearGradient><pattern id="${id}pat" patternUnits="userSpaceOnUse" width="30" height="30"><path d="M0 15L15 0 30 15 15 30Z" stroke="#fff9db" fill="none"/></pattern></defs>`:'';
- return svgV(0,0,w,Math.ceil(z.pics.length/w),defs+range(z.pics.length,i=>{
-   const k=list[i],face=k?`<g transform="translate(5 3) scale(110)">${goneFriend(k)}</g>`:hole?`<rect x="3" y="3" width="114" height="110" rx="19" fill="url(#${id}rose)"/><g opacity=".35"><rect x="7" y="7" width="106" height="102" rx="16" fill="url(#${id}pat)"/></g><rect x="8" y="8" width="104" height="100" rx="15" stroke="#ffe298" stroke-width="2" fill="none"/><g fill="#fff8e5"><ellipse cx="30" cy="45" rx="7" ry="10" transform="rotate(-24 30 45)"/><ellipse cx="49" cy="30" rx="8" ry="11"/><ellipse cx="71" cy="30" rx="8" ry="11"/><ellipse cx="90" cy="45" rx="7" ry="10" transform="rotate(24 90 45)"/><path d="M60 44C45 44 26 69 30 83S52 92 60 92 86 99 90 83 75 44 60 44"/></g><path d="M50 63C50 50 72 51 70 64Q69 69 60 73V75" fill="none" stroke="#ae4268" stroke-width="6" stroke-linecap="round"/><circle cx="60" cy="84" r="3.6" fill="#ae4268"/>`:'';
-   return `<g transform="translate(${i%w+.05} ${Math.floor(i/w)+.03}) scale(.0075)"><rect y="5" width="120" height="120" rx="22" fill="#cb9866"/><rect width="120" height="120" rx="22" fill="#e9c69b"/><rect width="120" height="116" rx="22" fill="#fffdf4"/>${face}</g>`;
- }).join(''));
-}
+function goneSVG(z, list, hole) { const w = z.w, h = Math.ceil(z.pics.length / w); return svgV(0, 0, w, h, range(z.pics.length, i => { const x = i % w, y = Math.floor(i / w), k = list[i]; return `<rect x="${x + .05}" y="${y + .05}" width=".9" height=".9" rx=".14" fill="${k ? '#FFF7E3' : '#E9CFA6'}"/>${k ? `<g transform="translate(${x + .08} ${y + .08}) scale(.84)">${picAt(k, 0, 0)}</g>` : hole ? `<text x="${x + .5}" y="${y + .68}" text-anchor="middle" font-size=".5" font-weight="900" fill="#A84D14">?</text>` : ''}`; }).join('')); }
 function pipeSVG(z, a, hint) {
   const wet = pipeWet(z, a), s = z.s;
   return svgV(0, 0, s, s, a.map((m, i) => {
@@ -3438,12 +3151,12 @@ const TODAY_ORDER = ['piece', 'sudo', 'cars', 'blocks', 'memo', 'pipe', 'mirror'
 function todayKind() { const [y, m, d] = today().split('-'); return TODAY_ORDER[Date.UTC(y, m - 1, d) / 864e5 % TODAY_ORDER.length]; } // today()는 '2027-1-1'처럼 0이 없어서 Date.parse로 읽을 수 없어요
 
 /* --- 놀이 고르기 --- */
-function gameIcon(k, selectionCard = false) {
+function gameIcon(k) {
   if (k === 'story') return '<svg viewBox="0 0 60 48" aria-hidden="true"><rect x="3" y="5" width="54" height="38" rx="8" fill="#BFE6FA"/><circle cx="47" cy="14" r="4.500" fill="#FFD75E"/><path d="M3 33q14-9 28-2t26-3v7a8 8 0 0 1-8 8H11a8 8 0 0 1-8-8z" fill="#7FC76C"/><circle cx="30" cy="24" r="11" fill="#2F8F4E"/><path d="M27 18.500v11l8.500-5.500z" fill="#fff"/></svg>';
-  return { ...NEW_ICON, piece: () => splashArt(9, pieceCArt), blocks: () => isoSVG([[2, 1], [1, 1]], false, false, selectionCard), mirror: () => mirSVG({ W: 4, H: 4, ax: 'v', given: [0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0] }, []), same: () => sameOption(PIECE.F5.cells, 3),
+  return { ...NEW_ICON, piece: () => splashArt(9), blocks: () => isoSVG([[2, 1], [1, 1]]), mirror: () => mirSVG({ W: 4, H: 4, ax: 'v', given: [0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0] }, []), same: () => shpSVG(PIECE.F5.cells, '#3FA7D6'),
     sudo: () => sudoSVG({ n: 2, bw: 2, bh: 2, b: [1, 2, 0, 3] }, { b: [1, 2, 0, 3] }), scale: () => scaleSVG({ l: ['tiger'], r: ['rabbit'], t: 1 }), nono: () => nonoSVG({ w: 3, h: 3, rows: [[1], [3], [2]], cols: [[2], [2], [2]] }, [-1, 1, -1, 1, 1, 1, 1, 1, -1]),
     cars: () => carsSVG({ s: 3 }, [{ x: 0, y: 1, l: 2, v: 0 }, { x: 2, y: 0, l: 2, v: 1 }]), robo: () => roboSVG({ s: 3, walls: [4], goal: 2, star: null, start: { x: 0, y: 2, d: 1 }, turn: 0 }, { x: 0, y: 2, d: 1 }), path: () => pathSVG({ s: 3, cells: ['0,0', '1,0', '2,0', '0,1', '1,1', '2,1', '0,2', '1,2'] }, ['0,0', '1,0', '2,0', '2,1', '1,1']),
-    memo: () => memoSVG({ w: 2, cards: ['tiger', 'pig', 'cat', 'tiger'] }, { open: [], done: ['tiger'] }, false), simon: () => simonSVG(1,false), set3: () => setSVG({ cards: [[0, 0, 0], [1, 1, 1], [2, 2, 2]] }, { sel: [] }),
+    memo: () => memoSVG({ w: 2, cards: ['tiger', 'pig', 'cat', 'tiger'] }, { open: [], done: ['tiger'] }), simon: () => simonSVG(1), set3: () => setSVG({ cards: [[0, 0, 0], [1, 1, 1], [2, 2, 2]] }, { sel: [] }),
     code: () => svgV(0, 0, 3, 2, [0, 3, 1].map((k, i) => ballAt(i + .5, .5, k, .42)).join('') + '<circle cx=".9" cy="1.45" r=".2" fill="#4CAF50"/><circle cx="1.5" cy="1.45" r=".2" fill="#F5B700"/><circle cx="2.1" cy="1.45" r=".18" fill="#fff" stroke="#B79F7A" stroke-width=".06"/>'),
     hop: () => hopSVG({ s: 3 }, { pegs: [3, 4], sel: 3 }), slip: () => slipSVG({ s: 3, walls: [2, 7], goal: 5 }, { p: 6, way: [] }),
     gone: () => goneSVG({ w: 2, pics: [1, 1, 1, 1] }, ['bear', 'penguin', null, 'frog'], 1), pipe: () => pipeSVG({ s: 2, src: 0, goal: [3] }, [2, 12, 0, 1].map((m, i) => (i === 2 ? 3 : m))),
@@ -3454,7 +3167,7 @@ let pickG = null; // 고른 묶음. 비어 있으면 마지막에 한 놀이의 
 function vPick() {
   const lvT = k => k === 'story' ? `작품 ${P.story.list.length}개` : k === 'robo' ? `${gTop(k) + codeTop(k) - G_MAX} / ${CODE_MAX}단계` : k === 'quest' ? `${zqDone()} / ${QUEST.length}개` : GAMES[k].duel ? `${duS().w[k] || 0}승 · ${duS().n[k] || 0}판` : k === 'piece' ? `${unlocked()} / ${MAX_LV}단계` : X_MAX[k] ? `${Math.max(gTop(k), codeTop(k))} / ${X_MAX[k]}단계` : `${gTop(k)} / ${G_MAX}단계`;
   const gi = pickG ?? Math.max(0, PICK_GROUPS.findIndex(g => g[2].includes(pickKey()))), ks = PICK_GROUPS[gi][2], rows = PICK_GROUPS[gi][3], nm = k => k === 'story' ? '이야기 만들기' : GAMES[k].name, isNew = k => k === 'quest' ? !zqDone() : GAMES[k]?.duel ? !duS().n[k] : k !== 'piece' && k !== 'story' && !P.gs[k], left = PICK_GROUPS.flatMap(g => g[2]).filter(isNew).length, fresh = k => left <= 6 && isNew(k); // 처음에는 모두 새것이라, 거의 다 해 보고 몇 개 남았을 때만 NEW를 붙여요
-  const card = k => `<button class="pcard${pickKey() === k ? ' on' : ''}" data-act="pick-game" data-k="${k}" aria-label="${nm(k)}, ${lvT(k)}">${fresh(k) ? '<em class="new-tag">NEW</em>' : ''}<span class="pic${['nono', 'cars', 'hop', 'seat'].includes(k) ? ' wood' : ''}">${gameIcon(k, true)}</span><span class="pnm"><b>${nm(k)}</b><small>${lvT(k)}</small></span></button>`;
+  const card = k => `<button class="pcard${pickKey() === k ? ' on' : ''}" data-act="pick-game" data-k="${k}" aria-label="${nm(k)}, ${lvT(k)}">${fresh(k) ? '<em class="new-tag">NEW</em>' : ''}<span class="pic${['nono', 'cars', 'hop', 'seat'].includes(k) ? ' wood' : ''}">${gameIcon(k)}</span><span class="pnm"><b>${nm(k)}</b><small>${lvT(k)}</small></span></button>`;
   return `${header()}<div class="scroll"><div class="pkh"><b>무슨 퍼즐을 할까요?</b></div>
     <div class="ptabs" role="group" aria-label="놀이 묶음">${PICK_GROUPS.map(([t, c, l], i) => `<button data-act="pick-group" data-i="${i}" class="${i === gi ? 'on' : ''}" style="--c:${c}" aria-pressed="${i === gi}">${l.some(fresh) ? '<em class="new-tag">NEW</em>' : ''}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${TAB_IC[t]}"/></svg><span>${t}<small>${l.length}가지</small></span></button>`).join('')}</div>
     ${rows ? `<div class="qgrp">${rows.map(([t, d], i) => `<section><h3>${t}<small>${d}</small></h3><div class="pgrid">${ks.slice(i * 3, i * 3 + 3).map(card).join('')}</div></section>`).join('')}</div>` : `<div class="pgrid">${ks.map(card).join('')}</div>`}
@@ -3545,30 +3258,30 @@ const gDots = () => Q.zs.length > 1 ? `<div class="gdots" aria-label="${Q.zs.len
 function gBody() {
   const z = qz(), st = Q.st;
   return {
-    blocks: () => gPaper(gDots() + isoSVG(z.h, z.q !== 'count', z.q === 'count' && st.nums)) + gOpts(z.opts.map(v => z.q === 'count' ? v : gridSVG(JSON.parse(v))), z.q === 'count' ? 'num' : 'pics', i => z.q === 'count' ? z.opts[i] + '개' : `${i + 1}번 모양`),
-    same: () => sameBody(z, st),
+    blocks: () => gPaper(gDots() + isoSVG(z.h, z.q !== 'count', st.nums)) + gOpts(z.opts.map(v => z.q === 'count' ? v : gridSVG(JSON.parse(v))), z.q === 'count' ? 'num' : 'pics', i => z.q === 'count' ? z.opts[i] + '개' : `${i + 1}번 모양`),
+    same: () => gPaper(gDots() + shpSVG(z.t, '#E0702A')) + gOpts(z.opts.map(c => shpSVG(c, '#3FA7D6')), 'shp n' + z.opts.length, i => `${i + 1}번 모양`),
     scale: () => gPaper(gDots() + `<div class="scales n${z.sc.length}">${z.sc.map(s => scaleSVG(s)).join('')}</div>${z.q === 'same' ? `<div class="eqq">${z.ql.map(k => fruitSVG(k, 50)).join('')}<b>=</b>${fruitSVG(z.of, 50)}<b>× ?</b></div>` : ''}`) + (z.pad ? padHTML(z, st) : gOpts(z.opts.map(v => z.q === 'same' ? v : fruitSVG(v, 58)), 'num', i => z.q === 'same' ? z.opts[i] + '개' : FNAME[z.opts[i]])),
-    sudo: () => gWood(sudoSVG(z, st)) + `<div class="gctl gopts num n${z.n}">${range(z.n, i => `<button data-act="g-put" data-i="${i + 1}" aria-label="${z.n === 9 ? i + 1 : PIC_NAME[SUDO_IC[i]]} 놓기">${z.n === 9 ? i + 1 : svgV(0,0,1,1,goneFriend(SUDO_IC[i]),' width="42" height="42"')}</button>`).join('')}</div>`,
+    sudo: () => gWood(sudoSVG(z, st)) + `<div class="gctl gopts num n${z.n}">${range(z.n, i => `<button data-act="g-put" data-i="${i + 1}" aria-label="${z.n === 9 ? i + 1 : PIC_NAME[SUDO_IC[i]]} 놓기">${z.n === 9 ? i + 1 : icoSVG(SUDO_IC[i], 42)}</button>`).join('')}</div>`,
     cars: () => gWood(carsSVG(z, st.cars, st.hint), 'data-drag="cars"') + `<div class="gctl gmsg">${st.n ? `${st.n}번 움직였어요 · ` : ''}가장 짧은 길은 ${z.min}번이에요</div>`,
     robo: () => gWood(roboSVG(z, st.pos, st.got)) + (z.lv > 10 ? codeCtl(z, st) : `<div class="gctl"><div class="cmds${st.cmd.length > 18 ? ' many' : ''}" aria-label="놓은 명령">${[...st.cmd].map((c, i) => `<button data-act="g-del" data-i="${i}" class="${st.at === i ? 'at' : ''}${st.bad === i ? ' bad' : ''}" aria-label="${i + 1}번째 명령 빼기">${cmdIcon(c)}</button>`).join('') || '<span class="muted">여기에 차례로 놓여요. 누르면 빠져요</span>'}</div>
       <div class="cmdrow">${(z.turn ? ['L', 'F', 'R'] : ['3', '0', '2', '1']).map(c => `<button data-act="g-cmd" data-c="${c}" aria-label="${CMD_NAME[c]}">${cmdIcon(c)}</button>`).join('')}<button class="btn pri" data-act="g-run">출발!</button></div></div>`),
     path: () => gWood(pathSVG(z, st.done, st.hint), 'data-drag="path"'),
-    mirror: () => `<div class="gmain mir-board${Q.won ? ' won' : ''}">${mirSVG(z, st.a, Q.won ? null : st.bad, !Q.won)}</div>` + (z.c > 1 ? `<div class="gctl gopts num">${range(z.c, i => `<button data-act="g-color" data-i="${i + 1}" class="${st.c === i + 1 ? 'sel' : ''}" aria-label="${['분홍', '파랑', '초록'][i]}" aria-pressed="${st.c === i + 1}" ${Q.won ? 'disabled' : ''}><i class="sw2" style="background:${MC[i + 1]}"></i></button>`).join('')}</div>` : ''),
+    mirror: () => gWood(mirSVG(z, st.a, st.bad)) + (z.c > 1 ? `<div class="gctl gopts num">${range(z.c, i => `<button data-act="g-color" data-i="${i + 1}" class="${st.c === i + 1 ? 'sel' : ''}" aria-label="${['분홍', '파랑', '초록'][i]}" aria-pressed="${st.c === i + 1}"><i class="sw2" style="background:${MC[i + 1]}"></i></button>`).join('')}</div>` : ''),
     gone: () => {
       const hide = P.goneT && !st.on && !st.hid, clock = `<button class="btn line tgl${P.goneT ? ' on' : ''}" data-act="g-clock" aria-pressed="${!!P.goneT}">${ICON.sand}시간 재기</button>`;
-      return gWood(gDots() + goneSVG(z, st.hid ? (Q.won || st.ok != null ? z.pics : z.left) : hide ? [] : z.pics, 1)) + (st.hid ? gOpts(z.opts.map(k=>svgV(0,0,1,1,goneFriend(k))), 'pics n' + z.opts.length, i => PIC_NAME[z.opts[i]])
+      return gWood(gDots() + goneSVG(z, st.hid ? (Q.won || st.ok != null ? z.pics : z.left) : hide ? [] : z.pics, 1)) + (st.hid ? gOpts(z.opts.map(picSVG), 'pics n' + z.opts.length, i => PIC_NAME[z.opts[i]])
         : `<div class="gctl">${st.on ? `<div class="gbar" role="img" aria-label="남은 시간"><i style="animation-duration:${goneMs(z)}ms"></i></div>` : ''}<div class="row2" style="display:flex;gap:10px"><button class="btn pri" data-act="${hide ? 'g-look' : 'g-hide'}">${hide ? '그림 보기' : '다 외웠어요!'}</button>${st.on ? '' : clock}</div><div class="gmsg">${hide ? `${Math.round(goneMs(z) / 1000)}초 동안 보여 줘요` : st.on ? '시간이 지나면 저절로 가려져요' : '천천히 외워도 괜찮아요'}</div></div>`);
     },
     pipe: () => gWood(pipeSVG(z, st.a, st.bad)) + gMsg(`꽃 ${z.goal.length}송이 가운데 ${z.goal.filter(g => pipeWet(z, st.a).has(g)).length}송이가 물을 마셨어요`),
     pour: () => gPaper(pourSVG(z, st.b, st.sel, st.sel == null ? [] : range(st.b.length, j => j).filter(j => pourOk(z, st.b, st.sel, j)), st.hint || [])) + `<div class="gctl row2"><div class="gmsg">같은 색 위나 빈 병에만 부을 수 있어요</div><button class="btn line" data-act="g-back" ${st.h.length && !Q.won ? '' : 'disabled'}>한 번 뒤로</button></div>`,
     beam: () => `<div class="gmain night${Q.won ? ' won' : ''}">${beamSVG(z, st.m, st.bad)}</div>` + gMsg(`별 ${z.stars.length}개 가운데 ${beamHit(z, st.m).length}개에 불이 켜졌어요`),
-    nono: () => gWood(nonoSVG(z, st.a, st.bad, Q.won), 'data-drag="nono"'),
+    nono: () => gWood(nonoSVG(z, st.a, st.bad), 'data-drag="nono"'),
     sig: () => gPaper(sigSVG(z, st)) + (z.t === 'word' ? `<div class="gctl"><div class="abc" aria-label="글자표">${[...SIG_ABC].map((c, i) => `<span><b>${c}</b>${i + 1}</span>`).join('')}</div></div>` : z.t === 'num' ? gMsg('불을 켠 칸의 수를 모두 더해 봐요') : Q.won && z.name ? gMsg(`${z.name}${josa(z.name, '이')} 나왔어요!`) : z.t === 'err' ? gMsg('칠한 칸이 1개, 3개, 5개인 줄을 찾아봐요') : ''),
     sort: () => gPaper(sortSVG(z, st)) + (z.t === 'gift' ? `<div class="gctl"><div class="gmsg">${st.cmp ? `${st.a[st.cmp[0]] < st.a[st.cmp[1]] ? '왼쪽이' : '오른쪽이'} 더 가벼워요` : z.lim ? `저울 ${st.c} / ${z.lim}번 썼어요` : '선물 두 개를 눌러 저울에 올려요'}</div>${z.lim ? `<div class="wlog" aria-label="재 본 것, 왼쪽이 가벼워요">${(st.log || []).map(([x, y]) => svgV(0, 0, 2.3, 1, giftAt(.45, .95, sortCol[z.col[x - 1]]) + '<path d="M1.32 .4l-.3 .2 .3 .2" fill="none" stroke="#8A5E33" stroke-width=".1" stroke-linecap="round" stroke-linejoin="round"/>' + giftAt(1.85, .95, sortCol[z.col[y - 1]]))).join('') || '<small>재 본 것이 여기에 적혀요. 왼쪽이 가벼운 선물이에요</small>'}</div>` : ''}<button class="btn line" data-act="s-swap" ${st.cmp && !Q.won ? '' : 'disabled'}>두 개 자리 바꾸기</button><button class="btn pri" data-act="s-done" ${Q.won ? 'disabled' : ''}>다 됐어요!</button></div>` : gMsg(`${st.n}번 ${z.t === 'flip' ? '뒤집었어요' : '바꿨어요'} · 가장 적게는 ${z.min}번이에요`)),
     func: () => gWood(roboSVG(z, st.pos, st.got)) + funcCtl(z, st),
     memo: () => gWood(memoSVG(z, st)) + gMsg(`찾은 짝 ${st.done.length} / ${z.cards.length / 2} · 본 카드를 또 틀림 ${st.errs}번 (${z.ok}번까지 괜찮아요)`),
     simon: () => gPaper(gDots() + simonSVG(st.on)) + `<div class="gctl">${st.shown || gRun ? '' : `<button class="btn pri" data-act="g-show">순서 보여 주기</button>`}<div class="gmsg">${gRun ? '잘 보고 외워요…' : st.shown ? `${z.seq.length}개 가운데 ${Math.min(st.pos + 1, z.seq.length)}번째를 눌러요` : `${z.seq.length}번 반짝여요`}</div></div>`,
-    code: () => gPaper(codeSVG(z, st, Q.won) + `<div class="ckey"><span><i style="background:#158357">✓</i>색도 자리도 맞아요</span><span><i style="border:3px solid #d99300"></i>색만 맞아요</span></div>`) + `<div class="gctl"><div class="gopts num${z.c > 6 ? ' n8' : z.c > 4 ? ' n6' : ''}" style="--n:${z.c}">${range(z.c, i => `<button data-act="g-put" data-i="${i}" aria-label="${BALLS[i][0]}">${ballSVG(i)}</button>`).join('')}</div><button class="btn pri" data-act="g-try" ${st.cur.includes(null) || Q.won ? 'disabled' : ''}>맞혀 보기 · ${st.rows.length + (Q.won ? 0 : 1)}번째 (${z.par}번까지 괜찮아요)</button></div>`,
+    code: () => gPaper(codeSVG(z, st, Q.won) + `<div class="ckey"><span><i style="background:#4CAF50"></i>색도 자리도 맞아요</span><span><i style="background:#F5B700"></i>색만 맞아요</span></div>`) + `<div class="gctl"><div class="gopts num${z.c > 6 ? ' n8' : z.c > 4 ? ' n6' : ''}" style="--n:${z.c}">${range(z.c, i => `<button data-act="g-put" data-i="${i}" aria-label="${BALLS[i][0]}">${ballSVG(i)}</button>`).join('')}</div><button class="btn pri" data-act="g-try" ${st.cur.includes(null) || Q.won ? 'disabled' : ''}>맞혀 보기 · ${st.rows.length + (Q.won ? 0 : 1)}번째 (${z.par}번까지 괜찮아요)</button></div>`,
     set3: () => gPaper(gDots() + setSVG(z, st)) + gMsg(st.ok ? '찾았어요!' : ['세 장을 골라 봐요', '두 장 더 골라 봐요', '한 장 더 골라 봐요', '어디가 다른지 볼까요?'][st.sel.length]),
     box: () => gPaper(gDots() + boxHTML(z, st)) + boxCtl(z, st), flow: () => gPaper(gDots() + flowSVG(z, st)) + flowCtl(z, st), teach: () => gPaper(gDots() + teachHTML(z, st)) + teachCtl(z, st),
     snake: () => gWood(snakeSVG(z, st)) + snakeCtl(z, st), tang: () => gWood(tangSVG(z, st), 'data-drag="tang"') + tangCtl(z, st), seat: () => gWood(seatSVG(z, st)) + seatCtl(z, st),
@@ -5065,9 +4778,9 @@ function offApp() {
    버전 = GitHub에 올라간 시각. 열 때 index.html의 올라간 시각(Last-Modified)을 읽어 vYY.MM.DD.HH.MM(한국 시각)으로 보여 줌 */
 const credit = () => `${VERSION} · 제작 KKAKVIBE`;
 // 시작 화면 그림: 조각 넷이 맞물린 작은 퍼즐판
-function splashArt(u, drawCells = cellArt) {
+function splashArt(u) {
   const pcs = [['L4', 0, 0, 0, 0], ['O4', 0, 0, 1, 0], ['v3', 2, 0, 3, 0], ['T4', 2, 0, 2, 1]];
-  return `<svg width="${5 * u}" height="${3 * u}" viewBox="0 0 5 3.07" aria-hidden="true">${pcs.map(([t, r, f, x, y]) => { const cs = shapeOf(t, r, f), c = PIECE[t].color, fc = cs[PIECE[t].face]; return `<g transform="translate(${x} ${y})">${drawCells(cs, c)}${faceAt(fc[0], fc[1])}</g>`; }).join('')}</svg>`;
+  return `<svg width="${5 * u}" height="${3 * u}" viewBox="0 0 5 3.07" aria-hidden="true">${pcs.map(([t, r, f, x, y]) => { const cs = shapeOf(t, r, f), c = PIECE[t].color, fc = cs[PIECE[t].face]; return `<g transform="translate(${x} ${y})">${cellArt(cs, c)}${faceAt(fc[0], fc[1])}</g>`; }).join('')}</svg>`;
 }
 /* ---------- 시작 화면 그림: 아홉 앱이 같은 것을 써요 (tools/design). 원본은 nolja-design의 splash-B ---------- */
 // 가로와 세로 그림이 따로 있고, 화면 비율이 다르면 바탕만 넓혀요. 이름, 버전, 오늘의 한자는 여기서 넣어요
