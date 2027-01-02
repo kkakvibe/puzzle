@@ -110,6 +110,22 @@ function checkScreens() {
     console.log('겨루기 검사 통과',checked,'개 판·모드 조합');
   }
   checkDuels();
+  assert.equal(Object.keys(ZBG).length,6);
+  for(const key of Object.keys(ZBG))assert(zbgSVG(key).includes('linearGradient'));
+  const sample=ZDEMO[0]();
+  assert(zStage(sample,true).includes('zs-wide'));
+  assert(zStage(sample,true).includes('zs-book'));
+  const before=[zw,zrun];
+  zw=sample;
+  zrun={pages:[],els:sample.actors.map(()=>({querySelector:()=>null})),st:sample.actors.map(a=>({x:a.x,y:a.y}))};
+  for(let i=0;i<106;i++){zrun.st[0].x=i;zSnapshot(zrun);zSnapshot(zrun);}
+  assert(zrun.pages.length<=24);
+  const strip=zStoryCuts(zrun.pages);
+  assert.equal(strip.length,3);
+  assert.equal(strip[0].actors[0].x,0);
+  assert.equal(strip[2].actors[0].x,105);
+  [zw,zrun]=before;
+  console.log('이야기 무대 6종 및 그림책 장면 검사 통과');
   let count = 0;
   for (const key of games) {
     for (let level = 1; level <= (X_MAX[key] || 10); level++) {
