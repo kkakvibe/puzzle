@@ -1,0 +1,83 @@
+// Run with Node.js from the repository root. No dependencies.
+const fs = require('node:fs');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+
+const html = fs.readFileSync('index.html', 'utf8');
+const worker = fs.readFileSync('sw.js', 'utf8');
+const version = html.match(/const VERSION = '([^']+)'/)[1];
+assert(worker.includes('puzzle-' + version), 'Check sw.js cache version');
+
+const required = {
+  '조각 채우기': ['#play > #bw', '#play > #tray', 'pieceCSockets', 'pieceCArt'],
+  '쌓기나무': ['blockPaintId', 'showCounts || card', 'gameIcon(k, true)'],
+  '거울 그림': ['mirSource', 'mir-board', 'mir-double'],
+  '같은 모양 찾기': ['sameTarget', 'sameOption', 'same-color'],
+  '카드 뒤집기': ['memoRose', '#f2afbd'],
+  '순서 따라 하기': ['simonPad', 'simonPaintID'],
+  '사라진 친구 찾기': ['goneFriend', 'P?.album?.outfit', '.g-gone'],
+  '세 장 찾기': ['#ad8054', '#c74778', '#23895c'],
+  '그림 스도쿠': ['goneFriend(SUDO_IC', 'sudoClash'],
+  '저울 추리': ['fr(gf(v)', 'scalePaintID', '#ba7525'],
+  '네모 그림': ['#d8bb91', 'won?palette'],
+  '비밀 색 맞히기': ['#gplay.g-code .gmain.paper', 'ballAt', 'marble'],
+};
+const missing = Object.entries(required).filter(([, parts]) =>
+  parts.some(part => !html.includes(part)));
+assert.equal(missing.length, 0, '디자인 확인 필요 — ' + missing.map(([name]) => name).join(', '));
+
+// Exercise the app's actual renderers without starting the splash, audio or service worker.
+function noop() {}
+const element = {
+  style: { setProperty: noop }, classList: { add: noop },
+  addEventListener: noop, appendChild: noop, append: noop
+};
+const context = {
+  MutationObserver: class { observe() {} },
+  document: {
+    ...element, body: element, documentElement: element,
+    createElement: () => element, getElementById: () => element,
+    querySelector: () => null, querySelectorAll: () => []
+  },
+  window: element, location: { protocol: 'file:' }, navigator: { userAgent: '' },
+  addEventListener: noop, setInterval: noop, setTimeout: noop, clearTimeout: noop,
+  matchMedia: () => ({ matches: false, addEventListener: noop }),
+  innerHeight: 800, innerWidth: 400, performance, console, assert,
+  games: 'piece blocks mirror same memo simon gone set3 sudo scale nono code'.split(' ')
+};
+const source = html.split('<script>')[1].split('</script>')[0];
+new vm.Script(source);
+const startup = source.lastIndexOf('if (R.current) P = loadP(R.current);');
+assert(startup > 0, 'Update test entry point');
+function checkScreens() {
+  R.current = 'test';
+  R.profiles = [{id: 'test', animal: 'tiger', name: 'Test'}];
+  P = loadP('test');
+  P.album.outfit = 2;
+  let seed = 42;
+  Math.random = () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  for (let i = 0; i < PICK_GROUPS.length; i++) {
+    pickG = i;
+    vPick();
+  }
+  assert(!gameIcon('mirror', true).includes('data-act'), '거울 그림 메뉴 터치 충돌');
+  let count = 0;
+  for (const key of games) {
+    for (let level = 1; level <= (X_MAX[key] || 10); level++) {
+      let screen;
+      if (key === 'piece') {
+        screen = miniBoard(newGame(level, Math.random, 'play').pz, [], 12);
+      } else {
+        Q = newQ(key, level, Math.random, 'play');
+        screen = vGame();
+      }
+      assert(screen.includes('<svg') && !screen.includes('NaN'), key + level);
+      count++;
+    }
+  }
+  console.log('디자인 검사 통과', games.length, '종', count, '단계');
+}
+vm.runInNewContext(source.slice(0, startup) + '\n(' + checkScreens + ')()', context, { timeout: 30000 });
