@@ -9,6 +9,10 @@ const version = html.match(/const VERSION = '([^']+)'/)[1];
 assert(worker.includes('puzzle-' + version), 'Check sw.js cache version');
 
 const required = {
+  '한 번에 지나가기': ["routePaint('trail'", 'meAt(ex, ey', 'data-drag="path"'],
+  '미끄럼 길': ["routePaint('ice'", "bodyAt('penguin'", 'data-drag="slip"'],
+  '물길 잇기': ["routePaint('garden'", 'pipe-flow', 'water-glint'],
+  '빛 보내기': ["routePaint('starlight'", 'beamHit(z, m)', 'paint(\'brass\')'],
   '조각 채우기': ['#play > #bw', '#play > #tray', 'pieceCSockets', 'pieceCArt'],
   '쌓기나무': ['blockPaintId', 'showCounts || card', 'gameIcon(k, true)'],
   '거울 그림': ['mirSource', 'mir-board', 'mir-double'],
@@ -43,7 +47,7 @@ const context = {
   addEventListener: noop, setInterval: noop, setTimeout: noop, clearTimeout: noop,
   matchMedia: () => ({ matches: false, addEventListener: noop }),
   innerHeight: 800, innerWidth: 400, performance, console, assert,
-  games: 'piece blocks mirror same memo simon gone set3 sudo scale nono code'.split(' ')
+  games: 'piece blocks mirror same memo simon gone set3 sudo scale nono code path slip pipe beam'.split(' ')
 };
 const source = html.split('<script>')[1].split('</script>')[0];
 new vm.Script(source);
@@ -73,6 +77,21 @@ function checkScreens() {
       } else {
         Q = newQ(key, level, Math.random, 'play');
         screen = vGame();
+        const z = qz();
+        const cells = (screen.match(/data-act="g-cell"/g) || []).length;
+        if (key === 'path') {
+          assert.equal((screen.match(/data-c="/g) || []).length, z.cells.length);
+          assert(screen.includes('friends/tiger-3.webp'));
+        }
+        if (key === 'slip') assert(screen.includes('friends/penguin-1.webp'));
+        if (key === 'pipe') {
+          assert.equal(cells, z.s * z.s);
+          assert(pipeSVG(z, z.sol, 0).includes('gglow'));
+        }
+        if (key === 'beam') {
+          assert.equal(cells, Object.keys(Q.st.m).length);
+          assert(beamSVG(z, z.sol, z.used[0]).includes('gglow'));
+        }
       }
       assert(screen.includes('<svg') && !screen.includes('NaN'), key + level);
       count++;
