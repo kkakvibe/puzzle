@@ -9,6 +9,9 @@ const version = html.match(/const VERSION = '([^']+)'/)[1];
 assert(worker.includes('puzzle-' + version), 'Check sw.js cache version');
 
 const required = {
+  '뱀 잇기': ['snakeBand', 'snCard(', 'snSide('],
+  '칠교': ['tangPiece(o.p, D.i)', 'tangPiece(tgPoly(i, p), i)', 'pieceCGradient'],
+  '누가 어디 앉았지?': ["routePaint('seating'", 'seatOutfit()', 'SEAT_ART[prop]'],
   '자동차 빼기': ["routePaint('garage'", 'data-drag="cars"', 'data-cell=""'],
   '폴짝 뛰어 없애기': ["routePaint('pegboard'", 'toriAt(x,y,'],
   '토리 집 찾아 주기': ["routePaint('meadow'", 'BUR_HOLE.map', '[1,3,5][i]'],
@@ -51,7 +54,7 @@ const context = {
   addEventListener: noop, setInterval: noop, setTimeout: noop, clearTimeout: noop,
   matchMedia: () => ({ matches: false, addEventListener: noop }),
   innerHeight: 800, innerWidth: 400, performance, console, assert,
-  games: 'piece blocks mirror same memo simon gone set3 sudo scale nono code path slip pipe beam cars hop burr pour'.split(' ')
+  games: 'piece blocks mirror same memo simon gone set3 sudo scale nono code path slip pipe beam cars hop burr pour snake tang seat'.split(' ')
 };
 const source = html.split('<script>')[1].split('</script>')[0];
 new vm.Script(source);
@@ -83,6 +86,20 @@ function checkScreens() {
         screen = vGame();
         const z = qz();
         const cells = (screen.match(/data-act="g-cell"/g) || []).length;
+        if (key === 'snake') {
+          assert.equal(cells, snSlots(z).length + z.cards.length);
+          assert(screen.includes('snakeBand'));
+        }
+        if (key === 'tang') {
+          assert.equal((screen.match(/data-tg="/g) || []).length, 7 - z.give.length);
+          assert(tangSVG(z, {p:z.sol}).includes('pzC'));
+        }
+        if (key === 'seat') {
+          assert.equal(cells, z.n);
+          const occupied = seatSVG(z, {a:[0], hint:1});
+          assert(occupied.includes('friends/' + z.who[0] + '-3.webp'));
+          assert(occupied.includes('gglow'));
+        }
         if (key === 'cars') {
           assert.equal((screen.match(/data-car="/g) || []).length, Q.st.cars.length);
           assert(/data-cell[^>]*width="\.92"/.test(screen));

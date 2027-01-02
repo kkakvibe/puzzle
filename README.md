@@ -4,7 +4,7 @@
 
 ## 수정 전 확인
 
-[디자인 유지 지침](CLAUDE.md)을 읽고 배포 전에 `node check-design.cjs`로 놀이 20종을 검사해 주세요.
+[디자인 유지 지침](CLAUDE.md)을 읽고 배포 전에 `node check-design.cjs`로 놀이 23종을 검사해 주세요.
 
 ## 할 수 있는 것
 

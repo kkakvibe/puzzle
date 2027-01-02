@@ -706,7 +706,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 #gplay.g-code .gmain.paper{border:8px solid transparent}
 .g-code .ckey{background:#fff8e6;color:#52321c;border-radius:12px;padding:4px 9px}
 .g-code .ckey i{box-sizing:border-box;text-align:center;font:900 11px/13px sans-serif;color:white}
-#play > #bw, .piece-c-mini, #gplay.g-code .gmain.paper, #gplay:is(.g-path,.g-pipe,.g-slip,.g-cars,.g-hop,.g-burr) .gmain.wood {
+#play > #bw, .piece-c-mini, #gplay.g-code .gmain.paper, #gplay:is(.g-path,.g-pipe,.g-slip,.g-cars,.g-hop,.g-burr,.g-snake,.g-tang,.g-seat) .gmain.wood {
   border-color:transparent;
   background:
     repeating-linear-gradient(3deg,#a75d1810 0 1px,transparent 1px 12px) padding-box,
@@ -779,12 +779,19 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
   background:linear-gradient(#233358,#151f3f) padding-box,linear-gradient(#536790,#304163) border-box;
   box-shadow:0 3px #172346,inset 0 0 0 2px #122046;
 }
+#gplay:is(.g-snake,.g-tang) .gtray {
+  background:linear-gradient(#f8e3c7,#fff8ec 28%);
+  box-shadow:inset 0 0 0 2px #e7bd89,0 3px #cc9659;
+}
+.g-seat .who button:not(.sel):not(.us) {background:#fffbef;border-color:#dbb680}
+.g-seat .who button.sel {background:#ffe69b;border-color:#ba6018}
+.g-snake .snt button[aria-pressed=true] {outline:3px solid #ad5116;border-radius:15%}
 #gplay.g-pour .gmain.paper {
   background:linear-gradient(#fffdf6,#fff2de);
   border-color:#e7c797;
   box-shadow:0 3px #cd995e,inset 0 0 0 3px #fffaf0;
 }
-#gplay:is(.g-path,.g-slip,.g-pipe,.g-beam,.g-cars,.g-hop,.g-burr,.g-pour) .gmain.won {outline:4px solid #ffd54a}
+#gplay:is(.g-path,.g-slip,.g-pipe,.g-beam,.g-cars,.g-hop,.g-burr,.g-pour,.g-snake,.g-tang,.g-seat) .gmain.won {outline:4px solid #ffd54a}
 @media (prefers-reduced-motion:no-preference) {
   .g-pipe .pipe-flow {animation:water-glint 1.8s ease-in-out infinite alternate}
 }
@@ -796,7 +803,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v27.01.02.09.52';
+const VERSION = 'v27.01.02.09.56';
 /* ========== 퍼즐 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
 // 조각 21가지: 1~5칸으로 만들 수 있는 모양 전부 (돌리거나 뒤집어서 같은 모양은 하나로 셈)
@@ -3356,11 +3363,29 @@ const SNC = ['#E8483F', '#F5B700', '#3F8FE0', '#4CAF50', '#8558C9', '#F08030'], 
 let snId = 0;
 // 뱀 카드 한 장. t: h 머리, t 꼬리, m 몸통 / a 왼쪽 색, b 오른쪽 색
 function snCard(x, y, t, a, b, on) {
-  const box = `<rect x="${x + .03}" y="${y + .03}" width=".94" height=".94" rx=".13" fill="#FFFBF0" stroke="${on ? '#E0702A' : '#D9C2A0'}" stroke-width="${on ? .07 : .03}"/>`, dot = c => `<g fill="#fff" opacity=".45"><circle cx="${x + c}" cy="${y + .44}" r=".045"/><circle cx="${x + c + .13}" cy="${y + .56}" r=".045"/></g>`;
-  if (t === 'h') return box + `<path d="M${x + 1} ${y + .5}H${x + .5}" stroke="${SNC[b]}" stroke-width=".36"/><ellipse cx="${x + .42}" cy="${y + .5}" rx=".29" ry=".25" fill="${SNC[b]}"/><path d="M${x + .13} ${y + .52}h-.08l-.04-.05m.04 .05l-.04 .05" stroke="#C3272B" stroke-width=".028" fill="none"/><circle cx="${x + .34}" cy="${y + .39}" r=".075" fill="#fff"/><circle cx="${x + .32}" cy="${y + .39}" r=".04" fill="#22303A"/><path d="M${x + .2} ${y + .6}q.1 .08 .22 .02" stroke="#22303A" stroke-width=".03" fill="none" stroke-linecap="round"/>`;
-  if (t === 't') return box + `<path d="M${x} ${y + .32}H${x + .3}Q${x + .62} ${y + .36} ${x + .88} ${y + .62}Q${x + .6} ${y + .72} ${x + .3} ${y + .68}H${x}z" fill="${SNC[a]}"/>` + dot(.18);
-  const id = 'snk' + (snId = (snId + 1) % 9999);
-  return box + `<defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x}" x2="${x + 1}" y1="0" y2="0"><stop offset=".5" stop-color="${SNC[a]}"/><stop offset=".5" stop-color="${SNC[b]}"/></linearGradient></defs><clipPath id="c${id}"><rect x="${x}" y="${y + .05}" width="1" height=".9"/></clipPath><g clip-path="url(#c${id})"><path d="M${x - .1} ${y + .5}H${x}Q${x + .25} ${y + .28} ${x + .5} ${y + .5}T${x + 1} ${y + .5}H${x + 1.1}" stroke="url(#${id})" stroke-width=".36" fill="none"/></g>` + dot(.14) + dot(.68);
+  const tile = routeTile(on ? '#ffedb7' : '#fffaf0', on ? '#c26824' : '#c19260');
+  const dots = (cx,cy) => `<g fill="white" opacity=".56"><circle cx="${cx}" cy="${cy}" r=".044"/><circle cx="${cx+.105}" cy="${cy+.075}" r=".029"/></g>`;
+  let body;
+  if (t === 'h') {
+    body = `<path d="M.45 .5H1" stroke="${SNC[b]}" stroke-width=".39"/>
+      <path d="M.16 .52H.07L.025 .46M.07 .52L.025 .575" fill="none" stroke="#b33438" stroke-width=".03"/>
+      <ellipse cx=".435" cy=".49" rx=".3" ry=".273" fill="${SNC[b]}"/>
+      <path d="M.245 .31Q.38 .19 .55 .28" stroke="white" opacity=".44" stroke-width=".035" fill="none" stroke-linecap="round"/>
+      <circle cx=".332" cy=".421" r=".098" fill="white"/><circle cx=".31" cy=".427" r=".066" fill="#432c25"/>
+      <circle cx=".293" cy=".4" r=".021" fill="white"/><ellipse cx=".485" cy=".565" rx=".073" ry=".04" fill="#ffc3b1"/>
+      <path d="M.205 .565Q.29 .69 .39 .592" fill="none" stroke="#432c25" stroke-width=".033" stroke-linecap="round"/>${dots(.76,.43)}`;
+  } else if (t === 't') {
+    body = `<path d="M0 .305Q.47 .305 .63 .465Q.745 .566 .875 .526Q.735 .775 .4 .71L0 .695Z" fill="${SNC[a]}"/>
+      <path d="M.07 .372Q.41 .37 .55 .48" fill="none" stroke="white" opacity=".4" stroke-width=".037" stroke-linecap="round"/>${dots(.17,.53)}`;
+  } else {
+    const path = 'M0 .5C.23 .5 .27 .273 .5 .5S.77 .5 1 .5';
+    const id = 'snakeBand' + (++snId);
+    body = `<defs><linearGradient id="${id}"><stop offset=".5" stop-color="${SNC[a]}"/><stop offset=".5" stop-color="${SNC[b]}"/></linearGradient></defs>
+      <path d="${path}" fill="none" stroke="url(#${id})" stroke-width=".39"/>
+      <path d="${path}" transform="translate(0 -.116)" fill="none" stroke="white" opacity=".31" stroke-width=".035"/>
+      ${dots(.14,.462)}${dots(.665,.585)}`;
+  }
+  return `<g transform="translate(${x} ${y})">${tile}${body}${on?'<rect x=".037" y=".041" width=".926" height=".902" rx=".14" fill="none" stroke="#d16516" stroke-width=".055"/>':''}</g>`;
 }
 function snakeSVG(z, st) {
   const b = snBoard(z, st), W = Math.max(...z.r); let o = '';
@@ -3384,10 +3409,19 @@ const snakeOk = (z, st) => { const b = snBoard(z, st); return !st.at.includes(nu
 /* 칠교 */
 const TGC = ['#8558C9', '#F08030', '#3F8FE0', '#E8483F', '#F08AB8', '#4CAF50', '#F5B700'], TGN = ['큰 세모', '큰 세모', '가운데 세모', '네모', '나란히꼴', '작은 세모', '작은 세모'];
 const tgP = (p, c, x = '') => `<polygon points="${p.map(q => q.join()).join(' ')}" fill="${c}" stroke-linejoin="round" ${x}/>`;
-const tangSVG = (z, st) => { const S = z.sol.map((s, i) => tgPoly(i, s)), on = st.p.map((p, i) => p.x == null ? '' : `<g ${z.give.includes(i) ? '' : `data-tg="${i}" style="cursor:grab"`}>${tgP(tgPoly(i, p), TGC[i], 'stroke="#fff" stroke-width=".07"')}${z.give.includes(i) ? '' : ''}</g>${st.hint === i ? tgP(tgPoly(i, p), 'none', 'class="gglow" stroke="#FFB300" stroke-width=".14"') : ''}`).join('');
+function tangPiece(points, i, selected = false) {
+  const color = TGC[i];
+  const gloss = pieceCGradient([shade(color,1.18),color,shade(color,.93)]);
+  const edge = selected ? '#52331c' : shade(color,.66);
+  const center = [0,1].map(axis => points.reduce((n,p) => n + p[axis],0)/points.length);
+  const inset = points.map(p => p.map((v,j) => .92*v + .08*center[j]));
+  return gloss.def + tgP(points, gloss.fill, `stroke="${edge}" stroke-width="${selected ? .11 : .063}"`)
+    + tgP(inset,'none','stroke="#fff" stroke-opacity=".46" stroke-width=".043" pointer-events="none"');
+}
+const tangSVG = (z, st) => { const S = z.sol.map((s, i) => tgPoly(i, s)), on = st.p.map((p, i) => p.x == null ? '' : `<g ${z.give.includes(i) ? '' : `data-tg="${i}" style="cursor:grab"`}>${tangPiece(tgPoly(i, p), i)}${z.give.includes(i) ? '' : ''}</g>${st.hint === i ? tgP(tgPoly(i, p), 'none', 'class="gglow" stroke="#FFB300" stroke-width=".14"') : ''}`).join('');
   return svgV(-.3, -.3, z.w + .6, z.h + .6, S.map(p => tgP(p, '#8B5A2B', 'stroke="#8B5A2B" stroke-width=".26"')).join('') + S.map(p => tgP(p, '#FFF7E3', 'stroke="#FFF7E3" stroke-width=".04"')).join('') + (z.line ? S.map(p => tgP(p, 'none', 'stroke="#B9823F" stroke-width=".07" stroke-dasharray=".22 .14"')).join('') : '') + on); };
 const TG_AT = [[2, 2], [6.3, 2], [6.1, 5.9], [8.6, 5.9], [2, 5.9], [9.5, 1], [9.5, 3.1]]; // 쟁반에서 조각마다 늘 같은 자리
-const tangCtl = (z, st) => { const left = range(7, i => i).filter(i => st.p[i].x == null); return `<div class="gctl"><div class="gtray" data-drag="tang"><p>남은 조각 ${left.length}개</p>${svgV(-.1, -.1, 10.7, 7.6, left.map(i => { const o = tgO(i, st.p[i]), [X, Y] = TG_AT[i], r = i < 2 ? 2.05 : i === 4 ? 1.6 : 1.05; return `<g data-tg="${i}" role="button" aria-label="${TGN[i]}" style="cursor:grab"><rect x="${X - r}" y="${Y - r}" width="${r * 2}" height="${r * 2}" fill="transparent"/>${tgP(o.p.map(([x, y]) => [x + X - o.w / 2, y + Y - o.h / 2]), TGC[i], `stroke="${st.last === i ? '#5A3A22' : '#fff'}" stroke-width=".07"`)}</g>`; }).join(''))}</div>${z.turn && !Q.won && st.p[4].x == null ? '<button class="btn line" data-act="tg-flip">나란히꼴 뒤집기</button>' : ''}<div class="gmsg">${Q.won ? (z.name ? `${z.name}${josa(z.name, '이')} 나왔어요!` : '모양이 꼭 맞았어요!') : z.turn ? '누르면 돌아가고, 끌면 옮겨요' : '조각을 끌어서 옮겨요'}</div></div>`; };
+const tangCtl = (z, st) => { const left = range(7, i => i).filter(i => st.p[i].x == null); return `<div class="gctl"><div class="gtray" data-drag="tang"><p>남은 조각 ${left.length}개</p>${svgV(-.1, -.1, 10.7, 7.6, left.map(i => { const o = tgO(i, st.p[i]), [X, Y] = TG_AT[i], r = i < 2 ? 2.05 : i === 4 ? 1.6 : 1.05; return `<g data-tg="${i}" role="button" aria-label="${TGN[i]}" style="cursor:grab"><rect x="${X - r}" y="${Y - r}" width="${r * 2}" height="${r * 2}" fill="transparent"/>${tangPiece(o.p.map(([x, y]) => [x + X - o.w / 2, y + Y - o.h / 2]), i, st.last === i)}</g>`; }).join(''))}</div>${z.turn && !Q.won && st.p[4].x == null ? '<button class="btn line" data-act="tg-flip">나란히꼴 뒤집기</button>' : ''}<div class="gmsg">${Q.won ? (z.name ? `${z.name}${josa(z.name, '이')} 나왔어요!` : '모양이 꼭 맞았어요!') : z.turn ? '누르면 돌아가고, 끌면 옮겨요' : '조각을 끌어서 옮겨요'}</div></div>`; };
 function tangTap(i) {
   const z = qz(), st = Q.st, p = st.p[i]; st.hint = null; st.last = i;
   if (p.x != null) { st.p[i] = { o: p.o }; Q.slip = 1; SFX.tap(); gCheck(); return; }
@@ -3401,18 +3435,38 @@ function tangDrop(i, cx, cy) { // 손가락 자리에서 가장 가까운 빈자
 }
 function tangGhost(e) {
   const D = gDrag, s = document.querySelector('#gplay .gmain>svg'), z = qz(), r = s.getBoundingClientRect(), u = Math.min(r.width / (z.w + .6), r.height / (z.h + .6)), o = tgO(D.i, Q.st.p[D.i]); let g = document.getElementById('tgGhost');
-  if (!g) { g = document.createElement('div'); g.id = 'tgGhost'; g.innerHTML = svgV(-.05, -.05, o.w + .1, o.h + .1, tgP(o.p, TGC[D.i], 'stroke="#fff" stroke-width=".07"')); g.style.cssText = `position:fixed;left:0;top:0;z-index:99;pointer-events:none;opacity:.92;width:${(o.w + .1) * u}px;height:${(o.h + .1) * u}px`; document.body.append(g); document.querySelectorAll(`[data-tg="${D.i}"]`).forEach(x => { x.style.opacity = .25; }); }
+  if (!g) { g = document.createElement('div'); g.id = 'tgGhost'; g.innerHTML = svgV(-.05, -.05, o.w + .1, o.h + .1, tangPiece(o.p, D.i)); g.style.cssText = `position:fixed;left:0;top:0;z-index:99;pointer-events:none;opacity:.92;width:${(o.w + .1) * u}px;height:${(o.h + .1) * u}px`; document.body.append(g); document.querySelectorAll(`[data-tg="${D.i}"]`).forEach(x => { x.style.opacity = .25; }); }
   g.style.transform = `translate(${e.clientX - (o.w + .1) * u / 2}px,${e.clientY - D.up - (o.h + .1) * u / 2}px)`;
 }
 /* 누가 어디 앉았지? */
 const SEAT_ART = { cake: '<path d="M-.3 .2v-.26q.3-.16 .6 0v.26z" fill="#F7C6D9"/><path d="M-.3-.04q.3-.16 .6 0v.08q-.1 .1-.2 0q-.1 .1-.2 0q-.1 .1-.2 0z" fill="#fff"/><circle cy="-.16" r=".07" fill="#E8483F"/>', vase: '<path d="M-.12 0h.24l.06 .28q-.18 .08-.36 0z" fill="#3F8FE0"/><circle cx="-.12" cy="-.12" r=".1" fill="#F08AB8"/><circle cx=".1" cy="-.15" r=".1" fill="#F5B700"/><circle cy="-.27" r=".1" fill="#E8483F"/>', cup: '<rect x="-.18" y="-.16" width=".32" height=".36" rx=".06" fill="#fff" stroke="#8A7A6A" stroke-width=".04"/><path d="M.14-.07q.18 .07 0 .2" stroke="#8A7A6A" stroke-width=".04" fill="none"/>' };
-const frImg = (id, x, y, s) => `<image href="friends/${id}-1.webp" x="${x}" y="${y}" width="${s}" height="${s}"/>`;
+const seatOutfit = () => (P?.album?.outfit ?? 0) + 1;
+const frImg = (id, x, y, s) => `<image href="friends/${id}-${seatOutfit()}.webp" x="${x}" y="${y}" width="${s}" height="${s}"/>`;
 function seatSVG(z, st) {
-  const m = seatM(z), W = m * 1.7 + .5; let o = `<rect x=".12" y="1.72" width="${W - .24}" height="${z.T ? 1.7 : .95}" rx=".3" fill="#FFF7E3" stroke="#B9823F" stroke-width=".09"/>`;
-  range(z.n, i => { const x = (i % m) * 1.7 + 1.1, low = i >= m, y = low ? 4.35 : .82, p = st.a[i], t = Object.keys(z.th).find(k => z.th[k] === i); o += cell(i, `<circle cx="${x}" cy="${y}" r=".74" fill="${p != null ? '#fff' : st.sel != null ? '#ffffff99' : '#ffffff66'}" stroke="${p != null ? '#E0702A' : '#8B5A2B'}" stroke-width=".05" ${p != null ? '' : 'stroke-dasharray=".12 .1"'}/>${p != null ? frImg(z.who[p], x - .63, y - .63, 1.26) : ''}${st.hint === i ? `<circle class="gglow" cx="${x}" cy="${y}" r=".76" fill="none" stroke="#FFB300" stroke-width=".09"/>` : ''}`).replace('<g ', `<g role="button" aria-label="${z.T ? (low ? '아랫줄 ' : '윗줄 ') : ''}${i % m + 1}번째 자리${p != null ? ', ' + seatN(z, p) : ''}" `); if (t) o += `<g transform="translate(${x} ${z.T ? (low ? 3 : 2.2) : 2.2}) scale(1.15)">${SEAT_ART[t]}</g>`; });
-  return svgV(0, 0, W, z.T ? 5.15 : 2.75, o);
+  const m = seatM(z), W = m*1.7+.5;
+  const {defs,paint} = routePaint('seating',{maple:['#ffedbf','#edbb78'], cushion:['#fffcf1','#ffe8c5']});
+  const H = z.T ? 1.62 : .86;
+  let o = defs + `<rect x=".12" y="1.82" width="${W-.24}" height="${H}" rx=".25" fill="#965929"/>
+    <rect x=".12" y="1.735" width="${W-.24}" height="${H}" rx=".25" fill="${paint('maple')}" stroke="#ad6b36" stroke-width=".06"/>
+    <path d="M.4 1.836H${W-.4}" stroke="#fff7d9" stroke-width=".045" stroke-linecap="round"/>
+    ${z.T ? `<path d="M.25 2.58H${W-.25}" stroke="#d49c5e" stroke-width=".026"/>` : ''}`;
+  for(let i=0;i<z.n;i++) {
+    const x=(i%m)*1.7+1.1, low=i>=m, y=low?4.35:.82, p=st.a[i];
+    const prop=Object.keys(z.th).find(k=>z.th[k]===i);
+    const waiting=p==null && st.sel!=null;
+    const label=(z.T ? (low?'아랫줄 ':'윗줄 '):'')+(i%m+1)+'번째 자리'+(p!=null?', '+seatN(z,p):'');
+    const seat=`<g transform="translate(${x} ${y})">
+      <rect x="-.716" y="-.69" width="1.432" height="1.45" rx=".38" fill="#9f6339"/>
+      <rect x="-.716" y="-.733" width="1.432" height="1.403" rx=".38" fill="${waiting?'#fff1ad':paint('cushion')}" stroke="${waiting?'#c66c14':'#b57840'}" stroke-width=".055"/>
+      ${p!=null ? frImg(z.who[p],-.665,-.71,1.33) : `<rect x="-.583" y="-.592" width="1.166" height="1.13" rx=".28" fill="none" stroke="${waiting?'#bc6725':'#bf996a'}" stroke-dasharray=".105 .075" stroke-width=".038"/>`}
+      ${st.hint===i?'<rect class="gglow" x="-.716" y="-.73" width="1.432" height="1.42" rx=".38" fill="none" stroke="#ffb300" stroke-width=".09"/>':''}
+    </g>`;
+    o+=`<g data-act="g-cell" data-i="${i}" role="button" aria-label="${label}">${seat}</g>`;
+    if(prop)o+=`<g transform="translate(${x} ${low?3:2.18})"><ellipse cy=".22" rx=".43" ry=".087" fill="#975824" opacity=".21"/><g transform="scale(1.15)">${SEAT_ART[prop]}</g></g>`;
+  }
+  return svgV(0,0,W,z.T?5.15:2.75,o);
 }
-const seatCtl = (z, st) => `<div class="gctl seatc"><ol class="clue${z.cl.length > 5 ? ' many' : ''}">${z.cl.map((c, i) => `<li><button data-act="seat-clue" data-i="${i}" class="${st.d[i] || Q.won ? 'dn' : ''}${st.bad === i ? ' bad' : ''}" aria-pressed="${!!st.d[i]}"><i>${st.d[i] || Q.won ? '✓' : i + 1}</i>${seatTxt(z, c)}</button></li>`).join('')}</ol><div class="who n${z.n}">${z.who.map((id, i) => `<button data-act="g-put" data-i="${i}" class="${st.sel === i ? 'sel' : ''}${st.a.includes(i) ? ' us' : ''}" aria-pressed="${st.sel === i}"><img src="friends/${id}-1.webp" alt="">${seatN(z, i)}</button>`).join('')}</div>${z.T ? '' : '<div class="gmsg">왼쪽과 오른쪽은 화면에서 보는 쪽이에요</div>'}</div>`;
+const seatCtl = (z, st) => `<div class="gctl seatc"><ol class="clue${z.cl.length > 5 ? ' many' : ''}">${z.cl.map((c, i) => `<li><button data-act="seat-clue" data-i="${i}" class="${st.d[i] || Q.won ? 'dn' : ''}${st.bad === i ? ' bad' : ''}" aria-pressed="${!!st.d[i]}"><i>${st.d[i] || Q.won ? '✓' : i + 1}</i>${seatTxt(z, c)}</button></li>`).join('')}</ol><div class="who n${z.n}">${z.who.map((id, i) => `<button data-act="g-put" data-i="${i}" class="${st.sel === i ? 'sel' : ''}${st.a.includes(i) ? ' us' : ''}" aria-pressed="${st.sel === i}"><img src="friends/${id}-${seatOutfit()}.webp" alt="">${seatN(z, i)}</button>`).join('')}</div>${z.T ? '' : '<div class="gmsg">왼쪽과 오른쪽은 화면에서 보는 쪽이에요</div>'}</div>`;
 const seatDone = (z, st) => !st.a.includes(null) && z.cl.every(c => seatOk(z, c, range(z.n, p => st.a.indexOf(p))));
 function seatPick(p) { const st = Q.st, at = st.a.indexOf(p); st.hint = null; if (at >= 0) { st.a[at] = null; Q.slip = 1; st.sel = p; } else st.sel = st.sel === p ? null : p; SFX.tap(); saveP(); drawG(); }
 function seatTap(i) {
@@ -3467,7 +3521,7 @@ function burSwipe(i, dx, dy) { // 밀어서 움직이기
 }
 const NEW_ICON = {
   snake: () => svgV(-.05, 0, 3.1, 2.05, snCard(0, .02, 'h', null, 3) + snCard(1, .02, 'm', 3, 1) + snCard(2, .02, 'm', 1, 0) + snCard(0, 1.02, 'm', 0, 2) + snCard(1, 1.02, 'm', 2, 4) + snCard(2, 1.02, 't', 4)),
-  tang: () => { const s = tgRead(TANG_BANK.fig.split(' ')[0].split(':')[1]); return svgV(-.2, -.2, 8.4, 7.4, s.map((p, i) => tgP(tgPoly(i, p), TGC[i], 'stroke="#fff" stroke-width=".08"')).join('')); },
+  tang: () => { const s = tgRead(TANG_BANK.fig.split(' ')[0].split(':')[1]); return svgV(-.2, -.2, 8.4, 7.4, s.map((p, i) => tangPiece(tgPoly(i, p), i)).join('')); },
   seat: () => seatSVG({ n: 6, T: 1, who: ['rabbit', 'cat', 'dog', 'bear'], th: { cake: 1, vase: 2 } }, { a: [0, null, 3, 1, null, 2] }),
   burr: () => burSVG({ l: [[2, 0]], s: [5, 19] }, { r: [16, 8], l: [2] }),
 };
