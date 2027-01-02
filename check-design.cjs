@@ -9,6 +9,10 @@ const version = html.match(/const VERSION = '([^']+)'/)[1];
 assert(worker.includes('puzzle-' + version), 'Check sw.js cache version');
 
 const required = {
+  '고누': ["paint('maple')", 'WELL_P', 'data-player='],
+  '돌 뒤집기': ["paint('felt')", 'g.last===i'],
+  '벽 세우기': ['data-act="du-post"', 'rail(duW'],
+  '네 줄 잇기': ["paint('rack')", "paint('slot')", 'DUEL.four.row(s)'],
   '뱀 잇기': ['snakeBand', 'snCard(', 'snSide('],
   '칠교': ['tangPiece(o.p, D.i)', 'tangPiece(tgPoly(i, p), i)', 'pieceCGradient'],
   '누가 어디 앉았지?': ["routePaint('seating'", 'seatOutfit()', 'SEAT_ART[prop]'],
@@ -75,6 +79,37 @@ function checkScreens() {
     vPick();
   }
   assert(!gameIcon('mirror', true).includes('data-act'), '거울 그림 메뉴 터치 충돌');
+  function checkDuels() {
+    let checked = 0;
+    for (const [k,b] of [['gonu','well'],['gonu','line'],['turn'],['wall'],['four']]) {
+      for (const level of [0,1,2,3]) {
+        const g = {k,b,two:level===0,lv:level||1,me:0,over:null,h:[],last:null};
+        const rules = duR(g);
+        g.s = rules.init(g);
+        const moves = k==='wall' ? rules.steps(g.s) : rules.moves(g.s);
+        const targets = k==='wall' ? 49 : k==='four' ? 7 : g.s.b.length;
+        const html = duBody(g);
+        assert.equal((html.match(/data-act="du-tap"/g)||[]).length, targets);
+        assert(!/NaN|undefined/.test(html), k);
+        const move = moves[0];
+        if (k==='gonu') assert(duSVG(g,[move[1]],move[0]).includes('#ffdf52'));
+        if (k==='wall') {
+          duW='h0';
+          const preview=duSVG(g);
+          assert.equal((preview.match(/data-act="du-post"/g)||[]).length,36);
+          assert(preview.includes('#168955'));
+          duW=null;
+        }
+        g.last=move;
+        g.s=rules.go(g.s,move);
+        const next=duSVG(g);
+        assert(next.includes(k==='gonu'?'stroke-dasharray':'#ffdb46'));
+        checked++;
+      }
+    }
+    console.log('겨루기 검사 통과',checked,'개 판·모드 조합');
+  }
+  checkDuels();
   let count = 0;
   for (const key of games) {
     for (let level = 1; level <= (X_MAX[key] || 10); level++) {
