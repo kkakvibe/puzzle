@@ -9,6 +9,10 @@ const version = html.match(/const VERSION = '([^']+)'/)[1];
 assert(worker.includes('puzzle-' + version), 'Check sw.js cache version');
 
 const required = {
+  '자동차 빼기': ["routePaint('garage'", 'data-drag="cars"', 'data-cell=""'],
+  '폴짝 뛰어 없애기': ["routePaint('pegboard'", 'toriAt(x,y,'],
+  '토리 집 찾아 주기': ["routePaint('meadow'", 'BUR_HOLE.map', '[1,3,5][i]'],
+  '색 물병 나누기': ["routePaint('glassware'", 'POURC[c]', 'clip-path="url(#'],
   '한 번에 지나가기': ["routePaint('trail'", 'meAt(ex, ey', 'data-drag="path"'],
   '미끄럼 길': ["routePaint('ice'", "bodyAt('penguin'", 'data-drag="slip"'],
   '물길 잇기': ["routePaint('garden'", 'pipe-flow', 'water-glint'],
@@ -47,7 +51,7 @@ const context = {
   addEventListener: noop, setInterval: noop, setTimeout: noop, clearTimeout: noop,
   matchMedia: () => ({ matches: false, addEventListener: noop }),
   innerHeight: 800, innerWidth: 400, performance, console, assert,
-  games: 'piece blocks mirror same memo simon gone set3 sudo scale nono code path slip pipe beam'.split(' ')
+  games: 'piece blocks mirror same memo simon gone set3 sudo scale nono code path slip pipe beam cars hop burr pour'.split(' ')
 };
 const source = html.split('<script>')[1].split('</script>')[0];
 new vm.Script(source);
@@ -79,6 +83,16 @@ function checkScreens() {
         screen = vGame();
         const z = qz();
         const cells = (screen.match(/data-act="g-cell"/g) || []).length;
+        if (key === 'cars') {
+          assert.equal((screen.match(/data-car="/g) || []).length, Q.st.cars.length);
+          assert(/data-cell[^>]*width="\.92"/.test(screen));
+        }
+        if (key === 'hop') assert.equal(cells, z.s * z.s);
+        if (key === 'burr') assert.equal(cells, 25);
+        if (key === 'pour') {
+          assert.equal(cells, Q.st.b.length);
+          assert.equal((screen.match(/<clipPath /g) || []).length, Q.st.b.length);
+        }
         if (key === 'path') {
           assert.equal((screen.match(/data-c="/g) || []).length, z.cells.length);
           assert(screen.includes('friends/tiger-3.webp'));

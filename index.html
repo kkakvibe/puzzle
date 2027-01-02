@@ -706,7 +706,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 #gplay.g-code .gmain.paper{border:8px solid transparent}
 .g-code .ckey{background:#fff8e6;color:#52321c;border-radius:12px;padding:4px 9px}
 .g-code .ckey i{box-sizing:border-box;text-align:center;font:900 11px/13px sans-serif;color:white}
-#play > #bw, .piece-c-mini, #gplay.g-code .gmain.paper, #gplay:is(.g-path,.g-pipe,.g-slip) .gmain.wood {
+#play > #bw, .piece-c-mini, #gplay.g-code .gmain.paper, #gplay:is(.g-path,.g-pipe,.g-slip,.g-cars,.g-hop,.g-burr) .gmain.wood {
   border-color:transparent;
   background:
     repeating-linear-gradient(3deg,#a75d1810 0 1px,transparent 1px 12px) padding-box,
@@ -779,7 +779,12 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
   background:linear-gradient(#233358,#151f3f) padding-box,linear-gradient(#536790,#304163) border-box;
   box-shadow:0 3px #172346,inset 0 0 0 2px #122046;
 }
-#gplay:is(.g-path,.g-slip,.g-pipe,.g-beam) .gmain.won {outline:4px solid #ffd54a}
+#gplay.g-pour .gmain.paper {
+  background:linear-gradient(#fffdf6,#fff2de);
+  border-color:#e7c797;
+  box-shadow:0 3px #cd995e,inset 0 0 0 3px #fffaf0;
+}
+#gplay:is(.g-path,.g-slip,.g-pipe,.g-beam,.g-cars,.g-hop,.g-burr,.g-pour) .gmain.won {outline:4px solid #ffd54a}
 @media (prefers-reduced-motion:no-preference) {
   .g-pipe .pipe-flow {animation:water-glint 1.8s ease-in-out infinite alternate}
 }
@@ -791,7 +796,7 @@ html body .st-b{padding-bottom:3px!important}html body .st-b>button:not([hidden]
 <div id="toast" role="status" hidden></div>
 <script>
 'use strict';
-const VERSION = 'v27.01.02.09.40';
+const VERSION = 'v27.01.02.09.52';
 /* ========== 퍼즐 엔진 (화면과 따로, 시험할 수 있게) ========== */
 /*ENGINE*/
 // 조각 21가지: 1~5칸으로 만들 수 있는 모양 전부 (돌리거나 뒤집어서 같은 모양은 하나로 셈)
@@ -2921,14 +2926,34 @@ function sudoSVG(z, st) {
 }
 const CARC = ['#E8483F', '#3FA7D6', '#6BBF59', '#F5B700', '#9A6CD6', '#2FB5A3', '#F08A5D', '#5C7CFA', '#E86FA6', '#8A9A5B', '#C98A4B', '#6B8FA3'];
 function carsSVG(z, cars, hint) {
-  const s = z.s, door = cars[0].y; let o = '';
-  for (let y = 0; y < s; y++) for (let x = 0; x < s; x++) o += `<rect data-cell x="${x + .04}" y="${y + .04}" width=".92" height=".92" rx=".1" fill="#FFF7E3" opacity=".8"/>`;
-  cars.forEach((c, i) => {
-    const col = CARC[i % 12], L = c.l;
-    o += `<g data-car="${i}"><rect x="${c.x}" y="${c.y}" width="${c.v ? 1 : L}" height="${c.v ? L : 1}" fill="transparent"/><g transform="translate(${c.x} ${c.y})${c.v ? ' translate(1 0) rotate(90)' : ''}"><g fill="#3A2A1E"><rect x=".28" y=".04" width=".34" height=".92" rx=".06"/><rect x="${L - .64}" y=".04" width=".34" height=".92" rx=".06"/></g><rect x=".07" y=".1" width="${L - .14}" height=".8" rx=".24" fill="${shade(col, .72)}"/><rect x=".07" y=".1" width="${L - .14}" height=".72" rx=".24" fill="${col}"/><rect x="${L * .3}" y=".22" width="${L * .42}" height=".48" rx=".12" fill="#fff" opacity=".5"/><g fill="#FFF3A6"><circle cx="${L - .17}" cy=".26" r=".07"/><circle cx="${L - .17}" cy=".7" r=".07"/></g></g>${i ? '' : `<g transform="translate(${c.x + .5} ${c.y + .02})">${faceAt(0, 0)}</g>`}${hint && hint[0] === i ? glow(c.x, c.y, c.v ? 1 : L, c.v ? L : 1) : ''}</g>`;
+  const s = z.s, door = cars[0].y;
+  const {defs, paint} = routePaint('garage', {
+    bay: ['#fff4d9', '#f7d8a4'], window: ['#f3fcff','#91c9df'],
+    ...Object.fromEntries(CARC.map((color,i) => [i,[shade(color,1.15),color]]))
+  });
+  // The drag handler measures this .92-wide cell, including on rotated screens.
+  let o = defs + range(s*s, i => `<rect data-cell="" x="${i%s+.04}" y="${Math.floor(i/s)+.04}" width=".92" height=".92" rx=".13" fill="${paint('bay')}" stroke="#d69e60" stroke-width=".02"/>`).join('');
+  cars.forEach((c,i) => {
+    const L = c.l, color = CARC[i%CARC.length], edge = shade(color,.64);
+    const wheels = [.27,L-.64].map(x => `<rect x="${x}" y=".032" width=".37" height=".936" rx=".085" fill="#473427"/>`).join('');
+    const lights = [.27,.67].map(y => `<circle cx="${L-.185}" cy="${y}" r=".077" fill="#fff6aa" stroke="#fff" stroke-width=".022"/>`).join('');
+    o += `<g data-car="${i}">
+      <rect x="${c.x}" y="${c.y}" width="${c.v?1:L}" height="${c.v?L:1}" fill="transparent"/>
+      <g transform="translate(${c.x} ${c.y})${c.v?' translate(1 0) rotate(90)':''}">
+        ${wheels}
+        <rect x=".06" y=".104" width="${L-.12}" height=".797" rx=".218" fill="${edge}"/>
+        <rect x=".065" y=".093" width="${L-.13}" height=".735" rx=".21" fill="${paint(i%CARC.length)}" stroke="${edge}" stroke-width=".028"/>
+        <path d="M.18 .26Q.2 .16 .37 .16H${L-.37}" stroke="#fff" stroke-opacity=".5" stroke-width=".045" fill="none" stroke-linecap="round"/>
+        <rect x=".315" y=".22" width="${L-.69}" height=".51" rx=".13" fill="${paint('window')}" stroke="${edge}" stroke-width=".039"/>
+        <rect x=".56" y=".196" width="${L-1.27}" height=".551" rx=".096" fill="${i?color:'#fff0c4'}" stroke="${edge}" stroke-width=".028"/>
+        ${i?`<path d="M.66 .28H${L-.81}" stroke="#fff" opacity=".36" stroke-width=".04" stroke-linecap="round"/>`:`<g transform="translate(${L/2-.425} .041) scale(.85)">${faceAt(0,0)}</g>`}
+        ${lights}
+      </g>${hint && hint[0]===i ? glow(c.x,c.y,c.v?1:L,c.v?L:1) : ''}</g>`;
   });
   if (hint) { const c = cars[hint[0]], d = hint[1]; o += `<g opacity=".8" pointer-events="none">${glow(c.x + (c.v ? 0 : d), c.y + (c.v ? d : 0), c.v ? 1 : c.l, c.v ? c.l : 1)}</g>`; }
-  return svgV(0, 0, s + .6, s, o + `<path d="M${s + .1} ${door + .5}h.36m-.17-.18l.18 .18-.18 .18" stroke="${GLOW}" stroke-width=".13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`);
+  return svgV(0,0,s+.6,s,o+`<g transform="translate(${s} ${door})">
+    <rect x=".018" y=".105" width=".55" height=".79" rx=".16" fill="#b7402e"/>
+    <path d="M.128 .5H.45M.29 .31L.45 .5L.29 .69" fill="none" stroke="#fff6da" stroke-width=".085" stroke-linecap="round" stroke-linejoin="round"/></g>`);
 }
 const TILE = ['#E9574A', '#3C86E0', '#F2B705'], TILE_NAME = ['빨간', '파란', '노란'];
 function roboSVG(z, p, got) {
@@ -3179,8 +3204,19 @@ function setSVG(z, st) {
 }
 const toriAt = (x, y, on, o = 1) => (on ? `<circle cx="${x + .5}" cy="${y + .5}" r=".48" fill="#FFD54A"/>` : '') + bodyAt('rabbit', o, x, y, 1.080);
 function hopSVG(z, st) {
-  const to = st.sel == null ? [] : hopMoves(z, st.pegs).filter(m => m[0] === st.sel).map(m => m[1]), h = st.hint || [];
-  return svgV(0, 0, z.s, z.s, range(z.s * z.s, i => { const x = i % z.s, y = Math.floor(i / z.s); return cell(i, `<circle cx="${x + .5}" cy="${y + .5}" r=".42" fill="${to.includes(i) ? '#FFE08A' : '#E9CFA6'}"/>${st.pegs.includes(i) ? toriAt(x, y, st.sel === i) : ''}${h.includes(i) ? glow(x, y) : ''}`); }).join(''));
+  const to = st.sel == null ? [] : hopMoves(z,st.pegs).filter(m => m[0]===st.sel).map(m => m[1]);
+  const {defs,paint} = routePaint('pegboard',{socket:['#a26032','#e3a666'], landing:['#ffed99','#ffca55']});
+  return svgV(0,0,z.s,z.s,defs+range(z.s*z.s,i => {
+    const x=i%z.s, y=Math.floor(i/z.s), target=to.includes(i);
+    const socket = `<g transform="translate(${x+.5} ${y+.5})">
+      <rect x="-.5" y="-.5" width="1" height="1" fill="transparent"/>
+      <circle cy=".028" r=".42" fill="#ffe9b7"/>
+      <circle r=".42" fill="${paint(target?'landing':'socket')}" stroke="${target?'#b55921':'#af6e38'}" stroke-width=".032"/>
+      <circle cy=".033" r=".335" fill="${target?'#fff2a0':'#f1c686'}"/>
+      ${target?'<circle r=".125" fill="#df7226" stroke="#fff" stroke-width=".04"/>':''}
+    </g>`;
+    return cell(i,socket+(st.pegs.includes(i)?toriAt(x,y,st.sel===i):'')+(st.hint?.includes(i)?glow(x,y):''));
+  }).join(''));
 }
 function slipSVG(z, st) {
   const { defs, paint } = routePaint('ice', { frost: ['#f5feff','#bde8fa'], blue: ['#e0f7ff','#a8d9f4'] });
@@ -3246,8 +3282,32 @@ function pipeSVG(z, a, hint) {
 let clipN = 0; // 한 화면에 병 그림이 여럿이어도 이름이 겹치지 않게
 const POURC = ['#E8483F', '#3F8FE0', '#F5B700', '#4CAF50', '#8558C9', '#F08AB8', '#7A4A1E', '#5CCFCB'];
 function pourSVG(z, B, sel, to = [], hint = []) {
-  const n = B.length, w = n > 5 ? Math.ceil(n / 2) : n, rows = Math.ceil(n / w), H = z.h * .62 + .75;
-  return svgV(-.05, 0, w * 1.12, rows * H, B.map((b, i) => { const x = i % w * 1.12 + .13, y = Math.floor(i / w) * H + (sel === i ? .08 : .35), h = z.h * .62, id = 'pb' + clipN++; return `<g data-act="g-cell" data-i="${i}"><rect x="${x - .1}" y="${y - .3}" width=".96" height="${h + .55}" fill="transparent"/><clipPath id="${id}"><path d="M${x} ${y}h.76v${h - .26}a.26 .26 0 0 1-.26 .26h-.24a.26 .26 0 0 1-.26-.26z"/></clipPath><g clip-path="url(#${id})"><rect x="${x}" y="${y}" width=".76" height="${h}" fill="#fff"/>${b.map((c, k) => `<rect x="${x}" y="${y + h - (k + 1) * .56}" width=".76" height=".57" fill="${POURC[c]}"/><circle cx="${x + .2}" cy="${y + h - k * .56 - .2}" r=".05" fill="#fff" opacity=".5"/>`).join('')}</g><path d="M${x - .05} ${y}h.86M${x} ${y}v${h - .26}a.26 .26 0 0 0 .26 .26h.24a.26 .26 0 0 0 .26-.26v${-h + .26}" fill="none" ${hint.includes(i) ? 'class="gglow" ' : ''}stroke="${sel === i ? '#E0702A' : to.includes(i) ? '#F5B700' : '#8FA9BA'}" stroke-width="${sel === i || to.includes(i) ? .09 : .06}" stroke-linecap="round"/></g>`; }).join(''));
+  const n=B.length, w=n>5?Math.ceil(n/2):n, rows=Math.ceil(n/w), h=z.h*.62, H=h+.75;
+  const {defs,paint}=routePaint('glassware',{glass:['#f9feff','#d9edf5'],rim:['#fff','#b9d9e8']});
+  const bottles=B.map((b,i)=>{
+    const x=i%w*1.12+.13, y=Math.floor(i/w)*H+(sel===i ? .08 : .35), id='pb'+clipN++;
+    const edge=sel===i?'#de5c15':to.includes(i)?'#da9912':'#678ca3';
+    const jar=`M0 0H.76V${h-.26}a.26 .26 0 0 1-.26 .26h-.24A.26 .26 0 0 1 0 ${h-.26}Z`;
+    const liquid=b.map((c,k)=>{
+      const top=h-(k+1)*.56;
+      return `<rect y="${top}" width=".76" height=".57" fill="${POURC[c]}"/>
+        <ellipse cx=".38" cy="${top}" rx=".38" ry=".057" fill="${POURC[c]}"/>
+        <ellipse cx=".38" cy="${top}" rx=".38" ry=".057" fill="white" opacity=".23"/>
+        <circle cx=".55" cy="${top+.35}" r=".041" fill="white" opacity=".5"/>`;
+    }).join('');
+    return `<g data-act="g-cell" data-i="${i}" transform="translate(${x} ${y})">
+      <rect x="-.1" y="-.3" width=".96" height="${h+.55}" fill="transparent"/>
+      <ellipse cx=".38" cy="${h+.084}" rx=".39" ry=".076" fill="#aa7444" opacity=".22"/>
+      <clipPath id="${id}"><path d="${jar}"/></clipPath>
+      <g clip-path="url(#${id})"><path d="${jar}" fill="${paint('glass')}"/>${liquid}
+        <path d="M.121 .16V${h-.31}" stroke="#fff" stroke-width=".073" stroke-linecap="round" opacity=".56"/>
+        <path d="M.688 .1V${h-.24}" stroke="#233d54" stroke-width=".078" opacity=".12"/>
+      </g>
+      <path d="${jar}" fill="none" ${hint.includes(i)?'class="gglow"':''} stroke="${edge}" stroke-width="${sel===i||to.includes(i) ? .083 : .046}"/>
+      <rect x="-.055" y="-.055" width=".87" height=".134" rx=".052" fill="${paint('rim')}" stroke="${edge}" stroke-width=".037"/>
+    </g>`;
+  }).join('');
+  return svgV(-.05,0,w*1.12,rows*H,defs+bottles);
 }
 function beamSVG(z, m, hint) {
   const s = z.s, { way, out } = beamRun(z, m), hit = beamHit(z, m), P = i => [i % s + .5, Math.floor(i / s) + .5], e = P(way[way.length - 1]), pts = way.map(P); if (out != null) pts.push([e[0] + G_DIR[out][0] * .5, e[1] + G_DIR[out][1] * .5]);
@@ -3363,10 +3423,32 @@ function seatTap(i) {
 }
 /* 토리 집 찾아 주기 */
 function burSVG(z, st) {
-  const to = st.sel == null || Q.won ? [] : burMoves(z, st).filter(m => m[0] === st.sel), h = st.hint; let o = range(25, i => { const x = i % 5, y = Math.floor(i / 5); return `<rect x="${x + .02}" y="${y + .02}" width=".96" height=".96" rx=".12" fill="${(x + y) % 2 ? '#A9D36F' : '#B9DE82'}"/>`; }).join('') + BUR_HOLE.map(i => `<ellipse cx="${i % 5 + .5}" cy="${Math.floor(i / 5) + .58}" rx=".42" ry=".33" fill="#8B5E34"/><ellipse cx="${i % 5 + .5}" cy="${Math.floor(i / 5) + .63}" rx=".33" ry=".23" fill="#4A2E17"/>`).join('');
-  o += z.s.map(i => { const x = i % 5, y = Math.floor(i / 5); return `<ellipse cx="${x + .5}" cy="${y + .72}" rx=".34" ry=".16" fill="#6B4423"/><rect x="${x + .16}" y="${y + .36}" width=".68" height=".36" fill="#8B5E34"/><ellipse cx="${x + .5}" cy="${y + .36}" rx=".34" ry=".16" fill="#E2B77C"/><ellipse cx="${x + .5}" cy="${y + .36}" rx=".2" ry=".09" fill="none" stroke="#B98549" stroke-width=".03"/>`; }).join('');
-  o += st.l.map((c, i) => { const v = z.l[i][1], on = st.sel === 10 + i; return `<g transform="translate(${c % 5 + (v ? 1 : 0)} ${Math.floor(c / 5)})${v ? ' rotate(90)' : ''}"><rect x=".1" y=".2" width="1.8" height=".6" rx=".28" fill="${on ? '#D08A3E' : '#A06A38'}" stroke="${on ? '#FFD54A' : '#6B4423'}" stroke-width=".06"/><path d="M.5 .4h1M.6 .6h.8" stroke="#7D4F27" stroke-width=".04"/><path d="M.18 .5l.13-.11v.22zM1.82 .5l-.13-.11v.22z" fill="#FFE9B8"/></g>`; }).join('');
-  o += st.r.map((c, i) => `<g>${toriAt(c % 5, Math.floor(c / 5), st.sel === i, [1, 3, 5][i])}</g>`).join('') + to.map(m => `<circle cx="${m[2] % 5 + .5}" cy="${Math.floor(m[2] / 5) + .5}" r=".2" fill="#FFE08A" stroke="#E0702A" stroke-width=".05"/>`).join('');
+  const to = st.sel == null || Q.won ? [] : burMoves(z,st).filter(m => m[0] === st.sel), h = st.hint;
+  const {defs,paint}=routePaint('meadow',{
+    leaf:['#d9edaa','#b0d67f'], moss:['#c8e79a','#9ac66c'],
+    bark:['#c88948','#8a512b'], timber:['#eab26a','#b66e34'], den:['#502d1b','#83502b']
+  });
+  const at = (i,art) => `<g transform="translate(${i%5} ${Math.floor(i/5)})">${art}</g>`;
+  let o=defs+range(25,i=>at(i,routeTile(paint(i%2?'leaf':'moss'),'#80a957')+
+    (i%3===0?'<path d="M.16 .79L.11 .68M.17 .79L.22 .63M.18 .79L.29 .73" stroke="#73a854" stroke-width=".031" stroke-linecap="round"/>':''))).join('');
+  o+=BUR_HOLE.map(i=>at(i,`<ellipse cx=".5" cy=".6" rx=".43" ry=".307" fill="#ffe0a1"/>
+    <ellipse cx=".5" cy=".55" rx=".425" ry=".312" fill="${paint('den')}" stroke="#a96c35" stroke-width=".054"/>
+    <path d="M.32 .63V.48L.5 .34L.68 .48V.63H.55V.53H.45V.63Z" fill="#ffdda0"/>`)).join('');
+  o+=z.s.map(i=>at(i,`<ellipse cx=".5" cy=".772" rx=".39" ry=".115" fill="#638645" opacity=".6"/>
+    <path d="M.19 .33V.61L.12 .74Q.5 .93 .88 .74L.81 .61V.33Z" fill="${paint('bark')}" stroke="#754322" stroke-width=".033"/>
+    <path d="M.3 .45L.26 .74M.49 .53V.8M.7 .43L.75 .72" stroke="#80431c" stroke-width=".042"/>
+    <ellipse cx=".5" cy=".33" rx=".34" ry=".185" fill="#ffd591" stroke="#8d532c" stroke-width=".04"/>
+    <ellipse cx=".5" cy=".33" rx=".218" ry=".101" fill="none" stroke="#cc8b4d" stroke-width=".035"/>`)).join('');
+  o+=st.l.map((c,i)=>{
+    const v=z.l[i][1], on=st.sel===10+i;
+    return `<g transform="translate(${c%5+(v?1:0)} ${Math.floor(c/5)})${v?' rotate(90)':''}">
+      <rect x=".09" y=".23" width="1.82" height=".61" rx=".24" fill="#744424"/>
+      <rect x=".09" y=".165" width="1.82" height=".602" rx=".245" fill="${paint('timber')}" stroke="${on?'#ffd54a':'#874623'}" stroke-width="${on ? .088 : .04}"/>
+      <path d="M.41 .33Q.66 .26 .95 .33T1.56 .33M.5 .59H1.12M1.23 .59H1.51" stroke="#945428" stroke-width=".044" fill="none" stroke-linecap="round"/>
+      <path d="M.16 .47L.32 .33V.61ZM1.84 .47L1.68 .33V.61Z" fill="#fff4ce"/></g>`;
+  }).join('');
+  o+=st.r.map((c,i)=>toriAt(c%5,Math.floor(c/5),st.sel===i,[1,3,5][i])).join('');
+  o+=to.map(m=>at(m[2],'<circle cx=".5" cy=".5" r=".187" fill="#ffe08a" stroke="#d96e22" stroke-width=".06"/>')).join('');
   if (h) { const f = h[0] < 10 ? st.r[h[0]] : st.l[h[0] - 10]; o += glow(f % 5, Math.floor(f / 5), h[0] < 10 || z.l[h[0] - 10][1] ? 1 : 2, h[0] < 10 || !z.l[h[0] - 10][1] ? 1 : 2) + glow(h[2] % 5, Math.floor(h[2] / 5)); }
   return svgV(0, 0, 5, 5, o + range(25, i => cell(i, `<rect x="${i % 5}" y="${Math.floor(i / 5)}" width="1" height="1" fill="transparent"/>`)).join(''));
 }
